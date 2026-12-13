@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard Contact – Connect with our marine conservation and oceanography team, send an enquiry, and explore our Chennai coastal-region demonstration details." />
+  <title>Contact | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-cnt-card,
+      .og-cnt-day {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+
+<body>
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1 – Contact Hero: Let's Connect With the Ocean
+         ================================================================ -->
+    <section id="contact-hero" class="og-cnt-hero">
+      <div class="og-cnt-hero-bg" aria-hidden="true"></div>
+      <div class="og-cnt-hero-overlay" aria-hidden="true"></div>
+
+      <div class="og-cnt-hero-inner og-hero-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>CONNECT WITH OCEANGUARD</span>
+        </div>
+
+        <h1 class="og-cnt-hero-title">
+          <span class="og-heading-line" style="--h-delay: 0.14s;">Every Ocean Journey</span>
+          <span class="og-heading-line" style="--h-delay: 0.36s;"><span class="og-text-gradient-reveal">Begins With a
+              Connection.</span></span>
+        </h1>
+
+        <p class="og-hero-subtitle">
+          Have a question about our marine research, conservation initiatives or ocean exploration? Connect with our team
+          and discover how we can work together towards a healthier blue planet.
+        </p>
+
+        <div class="og-cnt-hero-actions">
+          <a href="#contact-form-section" class="og-btn og-btn--white">Send an Enquiry</a>
+          <a href="#contact-location" class="og-btn og-btn--outline-light">Explore Our Location</a>
+        </div>
+
+        <a href="#contact-channels" class="og-cnt-scroll-cue" aria-label="Scroll to contact channels">
+          <span class="og-cnt-scroll-line" aria-hidden="true"></span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2 – Reach Our Ocean Team
+         ================================================================ -->
+    <section id="contact-channels" class="og-cnt-section-pad">
+      <div class="og-cnt-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>WE'RE HERE TO CONNECT</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Reach the People</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Behind
+                OceanGuard.</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Whether you're interested in ocean research, conservation activities, scientific collaboration or general
+            enquiries, our communication channels help you reach the right team.
+          </p>
+        </div>
+
+        <div class="og-cnt-cards-grid og-reveal">
+          <!-- 1. Address -->
+          <article class="og-cnt-card">
+            <div class="og-cnt-card-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></div>
+            <span class="og-cnt-card-label">Address · Demonstration Location</span>
+            <h3 id="ogCfgCentreName">OceanGuard Marine Research Centre</h3>
+            <p id="ogCfgAddress">Coastal Research Avenue, Chennai, Tamil Nadu, India.</p>
+            <a href="#contact-location" class="og-cnt-card-link">
+              <span>Explore Map</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <!-- 2. Phone -->
+          <article class="og-cnt-card">
+            <div class="og-cnt-card-icon" aria-hidden="true"><i class="bi bi-telephone"></i></div>
+            <span class="og-cnt-card-label">Phone · General Enquiries</span>
+            <h3><a href="tel:+910000000000" id="ogCfgPhone">+91 00000 00000</a></h3>
+            <p>Demonstration contact number placeholder until an official OceanGuard phone line is assigned.</p>
+            <span class="og-cnt-demo-tag">Demonstration Contact</span>
+          </article>
+
+          <!-- 3. Email -->
+          <article class="og-cnt-card">
+            <div class="og-cnt-card-icon" aria-hidden="true"><i class="bi bi-envelope"></i></div>
+            <span class="og-cnt-card-label">Email · General Communication</span>
+            <h3><a href="mailto:hello@oceanguard.example" id="ogCfgEmail">hello@oceanguard.example</a></h3>
+            <p>Reserved <code>.example</code> demonstration mailbox for general communication previews.</p>
+            <span class="og-cnt-demo-tag">Demonstration Email</span>
+          </article>
+
+          <!-- 4. Social Connections -->
+          <article class="og-cnt-card">
+            <div class="og-cnt-card-icon" aria-hidden="true"><i class="bi bi-share"></i></div>
+            <span class="og-cnt-card-label">Social Connections</span>
+            <h3>Follow the Journey</h3>
+            <p>Demonstration social channel placeholders for ocean updates and visual stories.</p>
+            <div class="og-cnt-social-row" aria-label="Demonstration Social Media Links">
+              <a href="#contact-channels" class="og-cnt-social-btn js-demo-social" data-network="Instagram"
+                aria-label="Instagram (Demonstration Placeholder)" title="Instagram (Demo)">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="#contact-channels" class="og-cnt-social-btn js-demo-social" data-network="LinkedIn"
+                aria-label="LinkedIn (Demonstration Placeholder)" title="LinkedIn (Demo)">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="#contact-channels" class="og-cnt-social-btn js-demo-social" data-network="Facebook"
+                aria-label="Facebook (Demonstration Placeholder)" title="Facebook (Demo)">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="#contact-channels" class="og-cnt-social-btn js-demo-social" data-network="YouTube"
+                aria-label="YouTube (Demonstration Placeholder)" title="YouTube (Demo)">
+                <i class="bi bi-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+            <span class="og-cnt-social-note" id="ogSocialDemoStatus" aria-live="polite"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3 – Send Us a Message: Contact Form
+         ================================================================ -->
+    <section id="contact-form-section" class="og-cnt-section-pad">
+      <div class="og-cnt-white-panel">
+        <div class="row align-items-stretch gy-5">
+          <!-- Left Column: Contact Introduction -->
+          <div class="col-lg-5 og-reveal">
+            <div class="og-cnt-form-intro">
+              <div class="og-eyebrow og-eyebrow--dark">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>START A CONVERSATION</span>
+              </div>
+              <h2 class="og-section-title-dark">
+                <span class="og-heading-line" style="--h-delay: 0.12s;">Let's Talk About</span>
+                <span class="og-heading-line" style="--h-delay: 0.32s;"><span class="og-text-gradient-dark">the Blue
+                    Planet.</span></span>
+              </h2>
+              <p class="og-cnt-intro-desc">
+                From scientific questions and research collaboration to conservation enquiries and general communication,
+                we'd love to hear what brings you to OceanGuard.
+              </p>
+
+              <div class="og-cnt-intro-visual">
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80"
+                  alt="Underwater diver exploring ocean reef ecosystem" loading="lazy" />
+                <div class="og-cnt-intro-caption">
+                  <i class="bi bi-chat-square-heart" aria-hidden="true"></i>
+                  <span>Your message helps us connect ideas, knowledge and action for ocean protection.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Glassmorphism Contact Form -->
+          <div class="col-lg-7 og-reveal">
+            <div class="og-cnt-form-panel">
+              <div class="og-cnt-form-header">
+                <h3>Send an Enquiry</h3>
+                <p>Share your message with our team.</p>
+              </div>
+
+              <form id="ogContactForm" novalidate>
+                <div class="row g-3">
+                  <!-- Full Name -->
+                  <div class="col-md-6">
+                    <label for="ogFullName" class="og-cnt-label">Full Name <span class="text-info">*</span></label>
+                    <input type="text" id="ogFullName" name="fullName" class="og-cnt-input"
+                      placeholder="Enter your full name" required autocomplete="name" />
+                    <div class="og-cnt-error" id="ogFullNameError"></div>
+                  </div>
+
+                  <!-- Email Address -->
+                  <div class="col-md-6">
+                    <label for="ogEmail" class="og-cnt-label">Email Address <span class="text-info">*</span></label>
+                    <input type="email" id="ogEmail" name="email" class="og-cnt-input"
+                      placeholder="Enter your email address" required autocomplete="email" />
+                    <div class="og-cnt-error" id="ogEmailError"></div>
+                  </div>
+
+                  <!-- Phone Number -->
+                  <div class="col-md-6">
+                    <label for="ogPhone" class="og-cnt-label">Phone Number <span
+                        class="og-cnt-optional">(Optional)</span></label>
+                    <input type="tel" id="ogPhone" name="phone" class="og-cnt-input"
+                      placeholder="Enter your contact number" autocomplete="tel" />
+                    <div class="og-cnt-error" id="ogPhoneError"></div>
+                  </div>
+
+                  <!-- Subject -->
+                  <div class="col-md-6">
+                    <label for="ogSubject" class="og-cnt-label">Subject <span class="text-info">*</span></label>
+                    <select id="ogSubject" name="subject" class="og-cnt-input og-cnt-select" required>
+                      <option value="">Select a topic...</option>
+                      <option value="General Enquiry">General Enquiry</option>
+                      <option value="Marine Research">Marine Research</option>
+                      <option value="Conservation Initiatives">Conservation Initiatives</option>
+                      <option value="Scientific Collaboration">Scientific Collaboration</option>
+                      <option value="Educational Enquiry">Educational Enquiry</option>
+                      <option value="Media &amp; Partnerships">Media &amp; Partnerships</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div class="og-cnt-error" id="ogSubjectError"></div>
+                  </div>
+
+                  <!-- Message -->
+                  <div class="col-12">
+                    <label for="ogMessage" class="og-cnt-label">Message <span class="text-info">*</span></label>
+                    <textarea id="ogMessage" name="message" rows="4" class="og-cnt-input og-cnt-textarea"
+                      placeholder="Tell us how we can help you..." required></textarea>
+                    <div class="og-cnt-error" id="ogMessageError"></div>
+                  </div>
+
+                  <!-- Consent Checkbox -->
+                  <div class="col-12">
+                    <label class="og-cnt-consent">
+                      <input type="checkbox" id="ogConsent" name="consent" required />
+                      <span>I agree to be contacted regarding this enquiry.</span>
+                    </label>
+                    <div class="og-cnt-error" id="ogConsentError"></div>
+                  </div>
+
+                  <!-- Submit -->
+                  <div class="col-12 pt-1">
+                    <button type="submit" id="ogSubmitBtn" class="og-btn og-btn--dark w-100">
+                      <span class="js-btn-text">Send Message</span>
+                      <i class="bi bi-send" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Demonstration Success State -->
+              <div id="ogFormSuccess" class="og-cnt-success d-none" role="status" aria-live="polite">
+                <div class="og-cnt-success-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></div>
+                <span class="og-cnt-demo-badge">Demonstration Submission</span>
+                <h4>Enquiry Validated (Demo Preview)</h4>
+                <p>
+                  Thank you, <strong id="ogSuccessName">Visitor</strong>. Your form passed frontend validation. Because
+                  no live mail server is connected yet, no message has been transmitted.
+                </p>
+                <button type="button" id="ogResetFormBtn" class="og-btn og-btn--outline-dark">
+                  Send Another Enquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4 – Find Our Location (Chennai Coastal Region Map)
+         ================================================================ -->
+    <section id="contact-location" class="og-cnt-section-pad">
+      <div class="og-cnt-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>VISIT OCEANGUARD</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Find Your Way to</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Our Ocean
+                Centre.</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Explore our location and discover where conversations about marine science, ocean understanding and
+            conservation can begin.
+          </p>
+        </div>
+
+        <div class="row align-items-stretch gy-4 og-reveal">
+          <!-- Left: Interactive Regional Map -->
+          <div class="col-lg-7">
+            <div class="og-cnt-map-frame">
+              <iframe
+                title="Illustrative map of the Chennai coastal region, Tamil Nadu, India"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=80.18%2C12.96%2C80.32%2C13.12&amp;layer=mapnik"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="og-cnt-map-badge">
+                <span class="og-cnt-map-pulse" aria-hidden="true"></span>
+                <span>Illustrative Regional View · Chennai Coast</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Glassmorphism Location Information Panel -->
+          <div class="col-lg-5">
+            <div class="og-cnt-location-panel">
+              <div class="og-cnt-location-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
+              <span class="og-cnt-demo-tag">Demonstration Address</span>
+              <h3>OceanGuard Marine Research Centre</h3>
+              <address class="og-cnt-address">
+                Coastal Research Avenue,<br />
+                Chennai, Tamil Nadu,<br />
+                India.
+              </address>
+              <p class="og-cnt-location-note">
+                This regional map view and centre address are illustrative demonstration details until an official
+                OceanGuard physical office location is confirmed.
+              </p>
+              <a href="https://www.openstreetmap.org/#map=12/13.04/80.26" target="_blank" rel="noopener noreferrer"
+                class="og-btn og-btn--outline-light">
+                <span>Open Map / Directions</span>
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5 – Office Hours: When to Connect
+         ================================================================ -->
+    <section id="contact-hours" class="og-cnt-section-pad">
+      <div class="og-cnt-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>OUR AVAILABILITY</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">A Good Time</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">to
+                Connect.</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Choose a convenient time to reach our team. We're available during the following communication hours.
+          </p>
+        </div>
+
+        <div class="og-cnt-hours-shell og-reveal">
+          <div class="og-cnt-hours-meta">
+            <div class="og-cnt-clock-badge">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span>Timezone: Indian Standard Time (IST)</span>
+            </div>
+            <div class="og-cnt-today-status" id="ogTodayStatus" aria-live="polite">
+              Loading illustrative schedule...
+            </div>
+          </div>
+
+          <div class="og-cnt-week-grid" id="ogWeekGrid">
+            <article class="og-cnt-day" data-day="1">
+              <span class="og-cnt-day-name">Mon</span>
+              <span class="og-cnt-day-state">Open</span>
+              <span class="og-cnt-day-time">9:00 AM – 5:30 PM</span>
+            </article>
+            <article class="og-cnt-day" data-day="2">
+              <span class="og-cnt-day-name">Tue</span>
+              <span class="og-cnt-day-state">Open</span>
+              <span class="og-cnt-day-time">9:00 AM – 5:30 PM</span>
+            </article>
+            <article class="og-cnt-day" data-day="3">
+              <span class="og-cnt-day-name">Wed</span>
+              <span class="og-cnt-day-state">Open</span>
+              <span class="og-cnt-day-time">9:00 AM – 5:30 PM</span>
+            </article>
+            <article class="og-cnt-day" data-day="4">
+              <span class="og-cnt-day-name">Thu</span>
+              <span class="og-cnt-day-state">Open</span>
+              <span class="og-cnt-day-time">9:00 AM – 5:30 PM</span>
+            </article>
+            <article class="og-cnt-day" data-day="5">
+              <span class="og-cnt-day-name">Fri</span>
+              <span class="og-cnt-day-state">Open</span>
+              <span class="og-cnt-day-time">9:00 AM – 5:30 PM</span>
+            </article>
+            <article class="og-cnt-day" data-day="6">
+              <span class="og-cnt-day-name">Sat</span>
+              <span class="og-cnt-day-state">Half Day</span>
+              <span class="og-cnt-day-time">9:00 AM – 1:00 PM</span>
+            </article>
+            <article class="og-cnt-day is-closed" data-day="0">
+              <span class="og-cnt-day-name">Sun</span>
+              <span class="og-cnt-day-state">Closed</span>
+              <span class="og-cnt-day-time">Closed</span>
+            </article>
+          </div>
+
+          <p class="og-cnt-hours-disclaimer mb-0">
+            Note: These communication hours are illustrative demonstration timings until confirmed by OceanGuard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6 – Final Contact CTA
+         ================================================================ -->
+    <section id="contact-cta" class="og-cnt-final-section">
+      <div class="og-cnt-final-bg" aria-hidden="true"></div>
+      <div class="og-cnt-final-rays" aria-hidden="true"></div>
+      <div class="og-cnt-final-fade" aria-hidden="true"></div>
+
+      <div class="og-cnt-final-panel og-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>KEEP THE CONVERSATION FLOWING</span>
+        </div>
+        <h2 class="og-cnt-final-title">
+          <span class="og-heading-line" style="--h-delay: 0.14s;">Together, We Can Make Waves</span>
+          <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">for a Better
+              Ocean.</span></span>
+        </h2>
+        <p class="og-cnt-final-desc">
+          Every question, idea and collaboration can contribute to a deeper understanding of our oceans. Take the next
+          step and stay connected with OceanGuard.
+        </p>
+        <div class="og-cnt-final-actions">
+          <a href="#contact-form-section" class="og-btn og-btn--white">Send an Enquiry</a>
+          <a href="initiatives.html" class="og-btn og-btn--outline-light">Explore Our Initiatives</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+
+</html>

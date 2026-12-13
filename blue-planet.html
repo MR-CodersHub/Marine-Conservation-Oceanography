@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard Blue Planet – Enter the Blue Planet, descend through underwater layers, rotate our interactive 3D Living Ocean Globe, and discover marine life." />
+  <title>Blue Planet | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-bp-life-panel {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/blue-planet.css" />
+</head>
+
+<body class="og-bp-body">
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1 – BLUE PLANET HEADER (5D Shark Cinematic Encounter)
+         Visual-only experience: no text, headings, or buttons.
+         ================================================================ -->
+    <section id="bp-page-header" class="og-bp-shark-header" aria-label="Underwater Shark Cinematic Entrance">
+      <div class="og-bp-shark-backdrop" aria-hidden="true"></div>
+      <canvas id="ogSharkCanvas" class="og-bp-shark-canvas" aria-hidden="true"></canvas>
+      <div class="og-bp-shark-vignette" aria-hidden="true"></div>
+      <img src="components/shark.png" alt="Great white shark approaching underwater"
+        class="og-bp-shark-reduced-fallback" />
+    </section>
+
+    <!-- ================================================================
+         SECTION 2 – THE OCEAN PORTAL: CINEMATIC 3D ENTRANCE
+         ================================================================ -->
+    <section id="bp-ocean-portal" class="og-bp-hero">
+      <video id="ogBpPortalVideo" class="og-bp-portal-video og-bg-video" autoplay muted loop playsinline
+        preload="metadata" aria-hidden="true">
+        <source src="components/blue.mp4" type="video/mp4" />
+      </video>
+
+      <div class="og-bp-hero-overlay" aria-hidden="true"></div>
+      <div class="og-bp-portal-ripple" aria-hidden="true"></div>
+
+      <div class="og-bp-parallax-stage" aria-hidden="true">
+        <div class="og-bp-hero-rays"></div>
+        <canvas id="ogBpHeroCanvas" class="og-bp-hero-canvas"></canvas>
+
+        <div class="og-bp-hero-bubbles">
+          <span style="--hb-x: 14%; --hb-s: 9px; --hb-d: 10s;"></span>
+          <span style="--hb-x: 32%; --hb-s: 13px; --hb-d: 13s;"></span>
+          <span style="--hb-x: 58%; --hb-s: 8px; --hb-d: 11s;"></span>
+          <span style="--hb-x: 77%; --hb-s: 12px; --hb-d: 14s;"></span>
+          <span style="--hb-x: 89%; --hb-s: 7px; --hb-d: 9.5s;"></span>
+        </div>
+
+        <div class="og-bp-layer og-bp-layer--mid" data-depth="0.45">
+          <div class="og-bp-glass-shard og-bp-glass-shard--1"></div>
+          <div class="og-bp-glass-shard og-bp-glass-shard--2"></div>
+          <svg class="og-bp-swim og-bp-swim--1" viewBox="0 0 180 80" fill="none">
+            <path d="M18 42c24-16 58-22 88-8 14 6 28 16 48 14-12 12-26 16-42 12-24 12-54 8-76-6-8-5-14-8-18-12z"
+              fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="og-bp-layer og-bp-layer--fg" data-depth="0.78">
+          <div class="og-bp-glass-shard og-bp-glass-shard--3"></div>
+          <svg class="og-bp-coral og-bp-coral--left" viewBox="0 0 260 180" fill="none">
+            <path d="M0 180V95c18-18 32-12 36 8 6-24 22-34 36-18 10-32 34-36 42-6 12-16 32-8 34 16 14-12 34-2 38 22 14-8 30 4 32 24v39H0z"
+              fill="currentColor" />
+          </svg>
+          <svg class="og-bp-coral og-bp-coral--right" viewBox="0 0 260 180" fill="none">
+            <path d="M260 180V88c-20-20-38-10-42 12-8-28-26-38-42-18-12-34-38-36-46-4-14-18-36-6-38 20-16-12-36 0-40 24-14-6-30 6-32 24v34h240z"
+              fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="og-bp-hero-inner og-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>THE OCEAN PORTAL</span>
+        </div>
+
+        <h2 class="og-bp-hero-title">
+          <span class="og-heading-line" style="--h-delay: 0.14s;">Enter a World</span>
+          <span class="og-heading-line" style="--h-delay: 0.36s;"><span class="og-text-gradient-reveal">Beyond the
+              Surface</span></span>
+        </h2>
+
+        <p class="og-hero-subtitle og-bp-portal-desc">
+          Step beyond the familiar and discover the extraordinary world beneath the waves. Your journey into the depths
+          of our blue planet begins here.
+        </p>
+
+        <div class="og-bp-hero-actions og-bp-portal-actions">
+          <a href="#bp-submarine" class="og-btn og-bp-btn-glass">Enter the Blue Planet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3 – DIVE INTO THE BLUE: JOURNEY INTO THE DEEP
+         (Continuous Vertical Underwater Scene: 1st.png, 2nd.png, 3rd.png)
+         ================================================================ -->
+    <section id="bp-submarine" class="og-bp-submarine-section" data-depth-stage="surface"
+      aria-label="Dive Into the Blue: Journey Into the Deep">
+      <!-- Dynamic Atmospheric Overlays (Sunlight -> Mid-Ocean -> Deep Sea Bioluminescence) -->
+      <div class="og-bp-sub-atmo" aria-hidden="true">
+        <div class="og-bp-sub-sunbeams" id="ogSubSunbeams"></div>
+        <div class="og-bp-sub-depth-tint" id="ogSubDepthTint"></div>
+        <div class="og-bp-sub-biolum" id="ogSubBiolum">
+          <span style="--bx: 18%; --by: 72%; --bd: 4.2s;"></span>
+          <span style="--bx: 74%; --by: 66%; --bd: 5.1s;"></span>
+          <span style="--bx: 42%; --by: 82%; --bd: 3.8s;"></span>
+          <span style="--bx: 84%; --by: 88%; --bd: 4.6s;"></span>
+          <span style="--bx: 26%; --by: 91%; --bd: 5.4s;"></span>
+        </div>
+      </div>
+
+      <!-- Vertical Depth Indicator -->
+      <aside class="og-bp-depth-hud" id="ogDepthHud" aria-label="Ocean Depth Indicator">
+        <div class="og-bp-depth-hud-track" aria-hidden="true">
+          <div class="og-bp-depth-hud-fill" id="ogDepthHudFill"></div>
+        </div>
+        <div class="og-bp-depth-hud-labels">
+          <span class="og-bp-depth-label is-active" data-depth-target="surface">OCEAN SURFACE</span>
+          <span class="og-bp-depth-label" data-depth-target="mid">MID-OCEAN</span>
+          <span class="og-bp-depth-label" data-depth-target="deep">DEEP OCEAN</span>
+        </div>
+      </aside>
+
+      <!-- Deep-Ocean Heading & Scroll Instruction Over Top Surface Image -->
+      <div class="og-bp-sub-overlay-head og-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>DESCENDING INTO THE UNKNOWN</span>
+        </div>
+        <h2 class="og-bp-sub-title">
+          <span class="og-heading-line" style="--h-delay: 0.14s;">Dive Deeper.</span>
+          <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Discover Another
+              World.</span></span>
+        </h2>
+        <p class="og-bp-sub-desc">
+          From the light-filled surface to the mysterious depths, every layer of the ocean reveals a world waiting to be
+          explored.
+        </p>
+
+        <div class="og-bp-sub-scroll-prompt" id="ogSubScrollPrompt">
+          <span>SCROLL TO EXPLORE THE FULL DEPTH OF THE SEA</span>
+          <i class="bi bi-arrow-down" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <!-- Continuous Seamless 3-Image Vertical Stack -->
+      <div class="og-bp-sub-stack">
+        <div class="og-bp-sub-slice og-bp-sub-slice--1" data-slice="surface">
+          <img src="components/1st.png" alt="Upper ocean sunlit surface and horizon view" class="og-bp-sub-img" />
+          <div class="og-bp-sub-seam og-bp-sub-seam--bottom" aria-hidden="true"></div>
+        </div>
+        <div class="og-bp-sub-slice og-bp-sub-slice--2" data-slice="mid">
+          <div class="og-bp-sub-seam og-bp-sub-seam--top" aria-hidden="true"></div>
+          <img src="components/2nd.png" alt="Mid-ocean sunlit water column with schooling reef fish"
+            class="og-bp-sub-img" loading="lazy" />
+          <div class="og-bp-sub-seam og-bp-sub-seam--bottom" aria-hidden="true"></div>
+        </div>
+        <div class="og-bp-sub-slice og-bp-sub-slice--3" data-slice="deep">
+          <div class="og-bp-sub-seam og-bp-sub-seam--top" aria-hidden="true"></div>
+          <img src="components/3rd.png" alt="Deep underwater coral canyon descending into the ocean depths"
+            class="og-bp-sub-img" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: The Living Ocean Globe – Rotate Our Blue Planet (WebGL 3D)
+         ================================================================ -->
+    <section id="bp-living-globe" class="og-bp-globe-section">
+      <div class="og-bp-globe-atmo" aria-hidden="true">
+        <div class="og-bp-globe-rays"></div>
+        <span class="og-bp-star" style="--sx: 8%; --sy: 16%; --sd: 3.2s;"></span>
+        <span class="og-bp-star" style="--sx: 22%; --sy: 74%; --sd: 4.1s;"></span>
+        <span class="og-bp-star" style="--sx: 84%; --sy: 18%; --sd: 3.6s;"></span>
+        <span class="og-bp-star" style="--sx: 91%; --sy: 68%; --sd: 4.5s;"></span>
+        <span class="og-bp-star" style="--sx: 46%; --sy: 10%; --sd: 3.9s;"></span>
+      </div>
+
+      <div class="og-bp-globe-shell">
+        <div class="og-bp-globe-header og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>OUR LIVING BLUE PLANET</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">One Ocean.</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">A World of
+                Connections.</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Explore the interconnected ocean that shapes our planet. Discover its currents, ecosystems and extraordinary
+            underwater environments through an interactive journey around Earth.
+          </p>
+          <p class="og-bp-globe-hint">
+            <i class="bi bi-arrows-move" aria-hidden="true"></i>
+            <span>Drag to rotate · Scroll to explore · Select a glowing point to discover</span>
+          </p>
+        </div>
+
+        <!-- 3D WebGL Globe Stage -->
+        <div class="og-bp-globe-stage og-reveal" id="ogGlobeStage">
+          <canvas id="ogEarthWebGL" class="og-bp-globe-canvas" aria-label="Interactive 3D Earth Globe"></canvas>
+          <canvas id="ogEarthOverlay" class="og-bp-globe-overlay-canvas" aria-hidden="true"></canvas>
+
+          <!-- WebGL Unavailable Fallback -->
+          <div id="ogGlobeFallback" class="og-bp-globe-fallback d-none" role="img"
+            aria-label="3D Globe fallback view">
+            <div class="og-bp-fallback-sphere"></div>
+            <p>Interactive 3D WebGL view is unavailable on this device. Select an ecosystem location below.</p>
+          </div>
+
+          <!-- Glowing Ecosystem Location Markers (Positioned dynamically in 3D->2D) -->
+          <div class="og-bp-markers-layer" id="ogGlobeMarkers">
+            <button type="button" class="og-bp-globe-marker is-active" data-loc="gbr">
+              <span class="og-bp-marker-dot" aria-hidden="true"></span>
+              <span class="og-bp-marker-label">Great Barrier Reef</span>
+            </button>
+
+            <button type="button" class="og-bp-globe-marker" data-loc="amazon">
+              <span class="og-bp-marker-dot" aria-hidden="true"></span>
+              <span class="og-bp-marker-label">Amazon River Estuary</span>
+            </button>
+
+            <button type="button" class="og-bp-globe-marker" data-loc="sargasso">
+              <span class="og-bp-marker-dot" aria-hidden="true"></span>
+              <span class="og-bp-marker-label">Sargasso Sea</span>
+            </button>
+
+            <button type="button" class="og-bp-globe-marker" data-loc="mariana">
+              <span class="og-bp-marker-dot" aria-hidden="true"></span>
+              <span class="og-bp-marker-label">Mariana Trench</span>
+            </button>
+
+            <button type="button" class="og-bp-globe-marker" data-loc="sundarbans">
+              <span class="og-bp-marker-dot" aria-hidden="true"></span>
+              <span class="og-bp-marker-label">Sundarbans</span>
+            </button>
+          </div>
+
+          <!-- Zoom Controls -->
+          <div class="og-bp-globe-controls" aria-label="Globe Zoom Controls">
+            <button type="button" id="ogGlobeZoomIn" class="og-bp-zoom-btn" aria-label="Zoom in">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="ogGlobeZoomOut" class="og-bp-zoom-btn" aria-label="Zoom out">
+              <i class="bi bi-dash-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="ogGlobeReset" class="og-bp-zoom-btn" aria-label="Reset globe view">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Compact Glassmorphism Location Info Panel -->
+          <aside class="og-bp-globe-info" id="ogGlobeInfoPanel" aria-live="polite">
+            <div class="og-bp-globe-info-head">
+              <span class="og-bp-globe-info-type" id="ogLocType">Coral Reef Ecosystem</span>
+              <button type="button" class="og-bp-globe-info-close" id="ogLocClose" aria-label="Hide location details">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h3 id="ogLocTitle">Great Barrier Reef</h3>
+            <p id="ogLocDesc">
+              The world's largest coral reef system along northeastern Australia, supporting rich marine biodiversity
+              and complex reef habitats.
+            </p>
+            <span class="og-bp-globe-info-note">Illustrative current pathways · Educational location marker</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Life Beneath the Blue – Discover Ocean Life
+         ================================================================ -->
+    <section id="bp-life-beneath" class="og-bp-life-section og-fixed-ocean-section">
+      <div class="og-bp-life-inner">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>LIFE BELOW THE SURFACE</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">A Universe of Life</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Beneath the
+                Waves.</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            From vibrant coral reefs to the mysterious deep sea, the ocean supports an extraordinary variety of life.
+            Explore the remarkable creatures that make every underwater environment unique.
+          </p>
+        </div>
+
+        <div class="og-bp-life-grid og-reveal">
+          <!-- Showcase 1: Coral Reef Residents -->
+          <article class="og-bp-life-panel js-species-open" data-group="reef" tabindex="0" role="button"
+            aria-label="Explore Coral Reef Residents">
+            <img
+              src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=1100&q=80"
+              alt="Sea turtle and reef fish above a coral reef" class="og-bp-life-img" loading="lazy" />
+            <div class="og-bp-life-overlay" aria-hidden="true"></div>
+            <div class="og-bp-life-glass">
+              <span class="og-bp-life-cat">Coral Reef Ecosystem</span>
+              <h3>Coral Reef Residents</h3>
+              <p>Clownfish, sea turtles, and vibrant reef fish thrive among sunlit coral structures.</p>
+              <div class="og-bp-life-hover-extra">
+                <span>Featured: Clownfish · Sea Turtles · Reef Fish</span>
+              </div>
+              <span class="og-bp-life-action">Explore Species <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <!-- Showcase 2: Giants of the Ocean -->
+          <article class="og-bp-life-panel js-species-open" data-group="giants" tabindex="0" role="button"
+            aria-label="Explore Giants of the Ocean">
+            <img
+              src="https://images.unsplash.com/photo-1698472505070-6d3b90afb530?auto=format&fit=crop&w=1100&q=80"
+              alt="Humpback whale swimming through deep blue water" class="og-bp-life-img" loading="lazy" />
+            <div class="og-bp-life-overlay" aria-hidden="true"></div>
+            <div class="og-bp-life-glass">
+              <span class="og-bp-life-cat">Open Ocean Pelagic Realm</span>
+              <h3>Giants of the Ocean</h3>
+              <p>Blue whales, humpback whales, and graceful manta rays migrate across vast ocean basins.</p>
+              <div class="og-bp-life-hover-extra">
+                <span>Featured: Blue Whales · Humpback Whales · Manta Rays</span>
+              </div>
+              <span class="og-bp-life-action">Explore Species <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <!-- Showcase 3: Deep-Sea Discoveries -->
+          <article class="og-bp-life-panel js-species-open" data-group="deep" tabindex="0" role="button"
+            aria-label="Explore Deep-Sea Discoveries">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Melanocetus_johnsonii.jpg"
+              alt="Deep-sea anglerfish with bioluminescent lure" class="og-bp-life-img" loading="lazy" />
+            <div class="og-bp-life-overlay" aria-hidden="true"></div>
+            <div class="og-bp-life-glass">
+              <span class="og-bp-life-cat">Bathypelagic &amp; Abyssal Zones</span>
+              <h3>Deep-Sea Discoveries</h3>
+              <p>Anglerfish, lanternfish, and giant squid reveal remarkable adaptations to perpetual darkness.</p>
+              <div class="og-bp-life-hover-extra">
+                <span>Featured: Anglerfish · Lanternfish · Giant Squid</span>
+              </div>
+              <span class="og-bp-life-action">Explore Species <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <!-- Showcase 4: Ocean Wanderers -->
+          <article class="og-bp-life-panel js-species-open" data-group="wanderers" tabindex="0" role="button"
+            aria-label="Explore Ocean Wanderers">
+            <img
+              src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1100&q=80"
+              alt="Sunlit open ocean waters home to dolphins, sharks, and jellyfish" class="og-bp-life-img"
+              loading="lazy" />
+            <div class="og-bp-life-overlay" aria-hidden="true"></div>
+            <div class="og-bp-life-glass">
+              <span class="og-bp-life-cat">Coastal &amp; Pelagic Currents</span>
+              <h3>Ocean Wanderers</h3>
+              <p>Dolphins, ocean sharks, and drifting jellyfish move with currents across interconnected seas.</p>
+              <div class="og-bp-life-hover-extra">
+                <span>Featured: Dolphins · Sea Sharks · Jellyfish</span>
+              </div>
+              <span class="og-bp-life-action">Explore Species <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Protect the Blue – The Future Starts With Us (Final CTA)
+         ================================================================ -->
+    <section id="bp-protect-cta" class="og-bp-final-section">
+      <div class="og-bp-final-bg" aria-hidden="true"></div>
+      <div class="og-bp-final-horizon" aria-hidden="true"></div>
+      <div class="og-bp-final-rays" aria-hidden="true"></div>
+      <div class="og-bp-final-fade" aria-hidden="true"></div>
+
+      <div class="og-bp-final-panel og-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>OUR BLUE PLANET, OUR RESPONSIBILITY</span>
+        </div>
+
+        <h2 class="og-bp-final-title">
+          <span class="og-heading-line" style="--h-delay: 0.14s;">The Ocean Connects Us All.</span>
+          <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Its Future
+              Depends on Us.</span></span>
+        </h2>
+
+        <p class="og-bp-final-desc">
+          Every discovery deepens our understanding. Every informed action brings us closer to a healthier ocean.
+          Continue exploring, learning and supporting the protection of our blue planet.
+        </p>
+
+        <div class="og-bp-final-actions">
+          <a href="initiatives.html" class="og-btn og-btn--white">Explore Our Initiatives</a>
+          <a href="research.html" class="og-btn og-btn--outline-light">Discover Our Research</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Expanded Species Discovery Modal -->
+  <div class="modal fade og-modal" id="ogBpSpeciesModal" tabindex="-1" aria-labelledby="ogSpeciesModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="ogSpeciesModalTitle">Ocean Species</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="ogSpeciesModalImg" src="" alt="" class="og-bp-modal-img mb-3" />
+          <p id="ogSpeciesModalCat" class="small text-info mb-2"></p>
+          <p id="ogSpeciesModalIntro" class="mb-3"></p>
+          <div id="ogSpeciesModalCards" class="og-bp-species-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="og-btn og-btn--outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/blue-planet.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard Research – Explore marine ecosystems, oceanographic processes, scientific methods, research technology, and environmental insights." />
+  <title>Research | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-res-pillar,
+      .og-res-area-card,
+      .og-res-method-step,
+      .og-res-tech-card,
+      .og-res-eco-tile,
+      .og-res-article-card {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/research.css" />
+</head>
+
+<body>
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         Section 1: Research Hero
+         ================================================================ -->
+    <section id="research-hero" class="og-res-hero">
+      <div class="og-res-hero-bg" aria-hidden="true"></div>
+      <div class="og-res-hero-overlay" aria-hidden="true"></div>
+
+      <div class="og-res-hero-inner og-hero-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>OceanGuard Research</span>
+        </div>
+
+        <h1 class="og-res-hero-title">
+          <span class="og-heading-line" style="--h-delay: 0.16s;">Exploring the Ocean.</span>
+          <span class="og-heading-line" style="--h-delay: 0.38s;"><span class="og-text-gradient-reveal">Advancing
+              Understanding.</span></span>
+        </h1>
+
+        <p class="og-hero-subtitle">
+          Discover how OceanGuard examines marine ecosystems, oceanographic processes, biodiversity, and environmental
+          change—building the scientific understanding that supports informed ocean conservation.
+        </p>
+
+        <div class="og-res-hero-actions">
+          <a href="#research-science" class="og-btn og-btn--white">Explore Our Research</a>
+          <a href="#research-areas" class="og-btn og-btn--outline-light">Research Areas</a>
+        </div>
+
+        <a href="#research-science" class="og-res-scroll-cue" aria-label="Scroll to Research Science">
+          <span class="og-res-scroll-mouse" aria-hidden="true"><span></span></span>
+          <span>Scroll to Explore</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: The Ocean Science Discovery Lab (Scientific Foundation)
+         ================================================================ -->
+    <section id="research-science" class="og-res-section-pad">
+      <div class="og-res-dark-panel og-lab-panel" id="ogDiscoveryLab">
+        <!-- Subtle Underwater Atmosphere -->
+        <div class="og-lab-atmosphere" aria-hidden="true">
+          <div class="og-lab-rays"></div>
+          <span class="og-lab-particle og-lab-particle--1"></span>
+          <span class="og-lab-particle og-lab-particle--2"></span>
+          <span class="og-lab-particle og-lab-particle--3"></span>
+          <span class="og-lab-particle og-lab-particle--4"></span>
+          <span class="og-lab-particle og-lab-particle--5"></span>
+        </div>
+
+        <!-- Top Split: Intro (Left) + Interactive Scientific Visualization (Right) -->
+        <div class="og-lab-split">
+          <div class="og-lab-intro og-reveal">
+            <div class="og-eyebrow og-eyebrow--light">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>SCIENTIFIC FOUNDATION</span>
+            </div>
+
+            <h2 class="og-section-title-light og-lab-title">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">Science Beneath</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">the
+                  Surface</span></span>
+            </h2>
+
+            <p class="og-lab-desc">
+              Understanding the ocean requires looking past the surface. Through structured observation, careful
+              measurement, environmental analysis, and scientific interpretation, researchers uncover how marine
+              ecosystems respond to shifting currents, chemistry, and coastal pressures.
+            </p>
+
+            <div class="og-lab-status" role="status" aria-live="polite">
+              <span class="og-lab-status-beacon" aria-hidden="true"></span>
+              <span class="og-lab-status-text">Exploring Ocean Systems</span>
+              <span class="og-lab-status-divider" aria-hidden="true">·</span>
+              <span class="og-lab-status-stage" id="ogLabActiveFocus">01 · Observe</span>
+            </div>
+          </div>
+
+          <!-- Interactive Underwater Scientific Visualization -->
+          <div class="og-lab-viz og-reveal" aria-label="Interactive Ocean Science Discovery Visualization">
+            <div class="og-lab-viz-frame">
+              <!-- Scanning Light Sweep -->
+              <div class="og-lab-scan-sweep" aria-hidden="true"></div>
+
+              <!-- Horizontal Depth Lines & Scale -->
+              <div class="og-lab-depth-grid" aria-hidden="true">
+                <div class="og-lab-depth-line" style="--d-top: 18%;"><span>Surface Zone</span></div>
+                <div class="og-lab-depth-line" style="--d-top: 42%;"><span>Sunlit Layer</span></div>
+                <div class="og-lab-depth-line" style="--d-top: 66%;"><span>Twilight Depth</span></div>
+                <div class="og-lab-depth-line" style="--d-top: 88%;"><span>Deep Basin</span></div>
+              </div>
+
+              <!-- Animated Current-Flow & Globe SVG -->
+              <svg class="og-lab-svg" viewBox="0 0 560 400" aria-hidden="true">
+                <defs>
+                  <radialGradient id="ogGlobeGrad" cx="42%" cy="38%" r="60%">
+                    <stop offset="0%" stop-color="#56ccf2" stop-opacity="0.32" />
+                    <stop offset="55%" stop-color="#0d4377" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#04101f" stop-opacity="0.88" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Flowing Ocean Current Paths -->
+                <path class="og-lab-current og-lab-current--1"
+                  d="M 18 112 C 120 74, 210 148, 320 112 C 410 82, 480 128, 544 96" />
+                <path class="og-lab-current og-lab-current--2"
+                  d="M 16 254 C 130 290, 230 220, 340 258 C 430 288, 490 236, 544 264" />
+                <path class="og-lab-current og-lab-current--3"
+                  d="M 40 338 C 160 310, 280 364, 400 330 C 460 314, 505 336, 535 322" />
+
+                <!-- Central Rotating Ocean Globe -->
+                <g class="og-lab-globe-group" transform="translate(280, 200)">
+                  <circle class="og-lab-globe-aura" r="118" />
+                  <circle class="og-lab-globe-sphere" r="96" fill="url(#ogGlobeGrad)" />
+                  <g class="og-lab-globe-wireframe">
+                    <ellipse rx="96" ry="34" />
+                    <ellipse rx="96" ry="68" />
+                    <ellipse rx="36" ry="96" />
+                    <ellipse rx="68" ry="96" />
+                    <line x1="-96" y1="0" x2="96" y2="0" />
+                    <line x1="0" y1="-96" x2="0" y2="96" />
+                  </g>
+                  <circle class="og-lab-globe-rim" r="96" />
+                </g>
+
+                <!-- Fine Connecting Lines to Floating Labels -->
+                <line class="og-lab-connector" x1="205" y1="138" x2="112" y2="82" />
+                <line class="og-lab-connector" x1="358" y1="138" x2="448" y2="86" />
+                <line class="og-lab-connector" x1="202" y1="264" x2="112" y2="314" />
+                <line class="og-lab-connector" x1="356" y1="264" x2="448" y2="314" />
+
+                <!-- Glowing Observation Markers -->
+                <g class="og-lab-marker is-highlighted" data-marker="observe" transform="translate(205, 138)">
+                  <circle class="og-lab-marker-pulse" r="12" />
+                  <circle class="og-lab-marker-core" r="5" />
+                </g>
+                <g class="og-lab-marker" data-marker="measure" transform="translate(358, 138)">
+                  <circle class="og-lab-marker-pulse" r="12" />
+                  <circle class="og-lab-marker-core" r="5" />
+                </g>
+                <g class="og-lab-marker" data-marker="analyze" transform="translate(202, 264)">
+                  <circle class="og-lab-marker-pulse" r="12" />
+                  <circle class="og-lab-marker-core" r="5" />
+                </g>
+                <g class="og-lab-marker" data-marker="understand" transform="translate(356, 264)">
+                  <circle class="og-lab-marker-pulse" r="12" />
+                  <circle class="og-lab-marker-core" r="5" />
+                </g>
+              </svg>
+
+              <!-- Floating Glassmorphism Research Labels -->
+              <button type="button" class="og-lab-float-label og-lab-float-label--tl is-active" data-stage="observe">
+                <i class="bi bi-water" aria-hidden="true"></i>
+                <span>Thermal Currents</span>
+              </button>
+
+              <button type="button" class="og-lab-float-label og-lab-float-label--tr" data-stage="measure">
+                <i class="bi bi-droplet-half" aria-hidden="true"></i>
+                <span>Water Chemistry</span>
+              </button>
+
+              <button type="button" class="og-lab-float-label og-lab-float-label--bl" data-stage="analyze">
+                <i class="bi bi-fish" aria-hidden="true"></i>
+                <span>Marine Biodiversity</span>
+              </button>
+
+              <button type="button" class="og-lab-float-label og-lab-float-label--br" data-stage="understand">
+                <i class="bi bi-layers" aria-hidden="true"></i>
+                <span>Habitat Mapping</span>
+              </button>
+
+              <!-- Tiny Bubbles Inside Viz -->
+              <span class="og-lab-viz-bubble og-lab-viz-bubble--1" aria-hidden="true"></span>
+              <span class="og-lab-viz-bubble og-lab-viz-bubble--2" aria-hidden="true"></span>
+              <span class="og-lab-viz-bubble og-lab-viz-bubble--3" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: Four Connected Scientific Discovery Stages -->
+        <div class="og-lab-pathway" id="ogLabPathway">
+          <div class="og-lab-pathway-track" aria-hidden="true">
+            <div class="og-lab-pathway-glow"></div>
+            <span class="og-lab-pathway-pulse"></span>
+          </div>
+
+          <div class="og-lab-pathway-grid">
+            <article class="og-lab-stage is-active" data-stage="observe" style="--s-delay: 0.08s;" tabindex="0">
+              <div class="og-lab-stage-node">
+                <span>01</span>
+              </div>
+              <div class="og-lab-stage-card">
+                <div class="og-lab-stage-head">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                  <h3>01 – Observe</h3>
+                </div>
+                <p>Study ocean environments, marine habitats, and changing environmental conditions.</p>
+              </div>
+            </article>
+
+            <article class="og-lab-stage" data-stage="measure" style="--s-delay: 0.2s;" tabindex="0">
+              <div class="og-lab-stage-node">
+                <span>02</span>
+              </div>
+              <div class="og-lab-stage-card">
+                <div class="og-lab-stage-head">
+                  <i class="bi bi-rulers" aria-hidden="true"></i>
+                  <h3>02 – Measure</h3>
+                </div>
+                <p>Collect and examine relevant oceanographic observations and environmental indicators.</p>
+              </div>
+            </article>
+
+            <article class="og-lab-stage" data-stage="analyze" style="--s-delay: 0.32s;" tabindex="0">
+              <div class="og-lab-stage-node">
+                <span>03</span>
+              </div>
+              <div class="og-lab-stage-card">
+                <div class="og-lab-stage-head">
+                  <i class="bi bi-graph-up" aria-hidden="true"></i>
+                  <h3>03 – Analyze</h3>
+                </div>
+                <p>Interpret information to identify patterns, relationships, and environmental changes.</p>
+              </div>
+            </article>
+
+            <article class="og-lab-stage" data-stage="understand" style="--s-delay: 0.44s;" tabindex="0">
+              <div class="og-lab-stage-node">
+                <span>04</span>
+              </div>
+              <div class="og-lab-stage-card">
+                <div class="og-lab-stage-head">
+                  <i class="bi bi-compass" aria-hidden="true"></i>
+                  <h3>04 – Understand</h3>
+                </div>
+                <p>Develop meaningful scientific insights that support ocean knowledge and informed conservation
+                  decisions.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Shared Continuous Underwater Environment (Sections 3–6)
+         ================================================================ -->
+    <div class="og-res-continuous-ocean">
+      <div class="og-res-continuous-atmosphere" aria-hidden="true">
+        <div class="og-res-continuous-rays"></div>
+        <span class="og-res-continuous-particle og-res-cp--1"></span>
+        <span class="og-res-continuous-particle og-res-cp--2"></span>
+        <span class="og-res-continuous-particle og-res-cp--3"></span>
+        <span class="og-res-continuous-particle og-res-cp--4"></span>
+        <span class="og-res-continuous-particle og-res-cp--5"></span>
+        <span class="og-res-continuous-particle og-res-cp--6"></span>
+      </div>
+
+    <!-- ================================================================
+         Section 3: Our Research Areas
+         ================================================================ -->
+    <section id="research-areas" class="og-res-section-pad">
+      <div class="og-res-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research Disciplines</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Discover the Many Dimensions</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">of Ocean
+                Research</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Select or hover over any discipline to explore how OceanGuard frames interconnected marine science.
+          </p>
+        </div>
+
+        <div class="og-res-areas-grid og-reveal">
+          <!-- Area 1 -->
+          <article class="og-res-area-card og-res-area--wide is-expanded" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80"
+              alt="Open ocean waves and surface currents" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">01 · Dynamics</span>
+              <h3>Physical Oceanography</h3>
+              <p>Ocean circulation, currents, temperature, waves, and changing ocean conditions.</p>
+              <div class="og-res-area-more">
+                Examines how heat transport, upwelling, and surface winds shape marine climates and coastal habitats.
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 2 -->
+          <article class="og-res-area-card" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=1000&q=80"
+              alt="Sea turtle swimming above a coral reef" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">02 · Life Systems</span>
+              <h3>Marine Biology</h3>
+              <p>Marine organisms, biodiversity, species interactions, and ecological systems.</p>
+              <div class="og-res-area-more">
+                Documents life cycles, reef-dwelling species, and adaptations across sunlit and deep habitats.
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 3 -->
+          <article class="og-res-area-card" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1000&q=80"
+              alt="Coral reef ecosystem with schooling fish" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">03 · Interactions</span>
+              <h3>Marine Ecology</h3>
+              <p>Relationships between marine organisms and their surrounding environments.</p>
+              <div class="og-res-area-more">
+                Explores food webs, symbiosis, and how habitat structure supports marine community resilience.
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 4 -->
+          <article class="og-res-area-card" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1612158560555-34306ad5e77c?auto=format&fit=crop&w=1000&q=80"
+              alt="Sunlit underwater column showing clear ocean water" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">04 · Water Chemistry</span>
+              <h3>Chemical Oceanography</h3>
+              <p>Ocean chemistry, acidity, dissolved substances, and environmental changes.</p>
+              <div class="og-res-area-more">
+                Focuses on pH balance, dissolved oxygen, nutrient cycling, and carbonate availability.
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 5 -->
+          <article class="og-res-area-card" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=1000&q=80"
+              alt="Mangrove roots and coastal estuarine water" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">05 · Land-Sea Zone</span>
+              <h3>Coastal &amp; Estuarine Research</h3>
+              <p>Coastal processes, estuaries, mangroves, and nearshore ecosystems.</p>
+              <div class="og-res-area-more">
+                Studies tidal nurseries, sediment stabilization, and freshwater-marine mixing zones.
+              </div>
+            </div>
+          </article>
+
+          <!-- Area 6 -->
+          <article class="og-res-area-card og-res-area--wide" tabindex="0">
+            <img
+              src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=1200&q=80"
+              alt="Deep ocean water surface and environmental monitoring zone" class="og-res-area-img" loading="lazy" />
+            <div class="og-res-area-overlay" aria-hidden="true"></div>
+            <div class="og-res-area-body">
+              <span class="og-res-area-tag">06 · Human Impact</span>
+              <h3>Marine Pollution Studies</h3>
+              <p>Plastic pollution, contaminants, and human impacts on marine environments.</p>
+              <div class="og-res-area-more">
+                Investigates microplastic distribution, coastal runoff pathways, and ecosystem recovery indicators.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Research Methods & Exploration
+         ================================================================ -->
+    <section id="research-methods" class="og-res-section-pad">
+      <div class="og-res-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Exploration Workflow</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">From Ocean Observation</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">to Scientific
+                Insight</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Five interconnected stages guide how marine observations are gathered, analyzed, and translated into
+            ecological understanding.
+          </p>
+        </div>
+
+        <div class="og-res-methods-wrap og-reveal" id="ogMethodsTimeline">
+          <div class="og-res-methods-track" aria-hidden="true">
+            <div class="og-res-methods-progress"></div>
+          </div>
+
+          <div class="og-res-methods-grid">
+            <article class="og-res-method-step is-active" data-method="0">
+              <div class="og-res-method-node">01</div>
+              <div class="og-res-method-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80"
+                  alt="Underwater diver conducting field observation" loading="lazy" />
+              </div>
+              <h3>Field Observation</h3>
+              <p>Observing marine ecosystems and environmental conditions directly across coastal and reef sites.</p>
+            </article>
+
+            <article class="og-res-method-step" data-method="1">
+              <div class="og-res-method-node">02</div>
+              <div class="og-res-method-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=700&q=80"
+                  alt="Clear ocean water sampling environment" loading="lazy" />
+              </div>
+              <h3>Water Sampling</h3>
+              <p>Examining water properties, salinity, nutrients, and environmental quality indicators.</p>
+            </article>
+
+            <article class="og-res-method-step" data-method="2">
+              <div class="og-res-method-node">03</div>
+              <div class="og-res-method-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=700&q=80"
+                  alt="Oceanographic monitoring across surface waves" loading="lazy" />
+              </div>
+              <h3>Oceanographic Monitoring</h3>
+              <p>Tracking changes in ocean temperature, currents, and water-column dynamics over time.</p>
+            </article>
+
+            <article class="og-res-method-step" data-method="3">
+              <div class="og-res-method-node">04</div>
+              <div class="og-res-method-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=700&q=80"
+                  alt="Deep ocean data analysis and spatial mapping" loading="lazy" />
+              </div>
+              <h3>Data Analysis &amp; Mapping</h3>
+              <p>Organizing, visualizing, and interpreting spatial and temporal environmental observations.</p>
+            </article>
+
+            <article class="og-res-method-step" data-method="4">
+              <div class="og-res-method-node">05</div>
+              <div class="og-res-method-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1698472505070-6d3b90afb530?auto=format&fit=crop&w=700&q=80"
+                  alt="Marine mammal and habitat ecosystem assessment" loading="lazy" />
+              </div>
+              <h3>Ecosystem Assessment</h3>
+              <p>Understanding the condition, resilience, and relationships of interconnected marine habitats.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Research Tools & Technology
+         ================================================================ -->
+    <section id="research-technology" class="og-res-section-pad">
+      <div class="og-res-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Scientific Instruments</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Technology That Helps Us</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Explore the
+                Blue</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Modern oceanographic tools extend human observation from satellite orbits to deep underwater habitats.
+          </p>
+        </div>
+
+        <div class="og-res-tech-showcase og-reveal">
+          <!-- Central Visual with Animated Scan Line -->
+          <div class="og-res-tech-center">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+              alt="Earth ocean observation from orbital remote sensing" loading="lazy" />
+            <div class="og-res-scan-line" aria-hidden="true"></div>
+            <div class="og-res-tech-hud" aria-hidden="true">
+              <span class="og-res-hud-dot"></span>
+              <span>OCEAN OBSERVATION INTERFACE</span>
+            </div>
+            <div class="og-res-tech-center-caption">
+              <h3>Integrated Marine Observation</h3>
+              <p>Combining orbital remote sensing, in-water sensors, and spatial mapping to study dynamic seas.</p>
+            </div>
+          </div>
+
+          <!-- Connected Tech Panels -->
+          <div class="og-res-tech-panels">
+            <article class="og-res-tech-card">
+              <span class="og-res-tech-icon" aria-hidden="true"><i class="bi bi-broadcast"></i></span>
+              <div>
+                <h4>Remote Sensing &amp; Satellite Observation</h4>
+                <p>Tracks large-scale sea surface temperature, ocean color, and coastal circulation patterns.</p>
+              </div>
+            </article>
+
+            <article class="og-res-tech-card">
+              <span class="og-res-tech-icon" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
+              <div>
+                <h4>Underwater Imaging &amp; Observation Systems</h4>
+                <p>Captures non-invasive visual records of coral reefs, benthic life, and deep-water habitats.</p>
+              </div>
+            </article>
+
+            <article class="og-res-tech-card">
+              <span class="og-res-tech-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+              <div>
+                <h4>Oceanographic Sensors &amp; Monitoring Equipment</h4>
+                <p>Measures salinity, dissolved oxygen, pH, and temperature across ocean depth profiles.</p>
+              </div>
+            </article>
+
+            <article class="og-res-tech-card">
+              <span class="og-res-tech-icon" aria-hidden="true"><i class="bi bi-map"></i></span>
+              <div>
+                <h4>Geographic Information Systems (GIS) &amp; Mapping</h4>
+                <p>Maps habitat boundaries, coastal sensitivity, and spatial environmental trends.</p>
+              </div>
+            </article>
+
+            <article class="og-res-tech-card">
+              <span class="og-res-tech-icon" aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span>
+              <div>
+                <h4>Environmental Data Visualization &amp; Analysis</h4>
+                <p>Transforms complex multi-variable marine observations into interpretable visual patterns.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: Ocean Data & Scientific Insights (Illustrative Sample Data)
+         ================================================================ -->
+    <section id="research-data" class="og-res-section-pad">
+      <div class="og-res-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Ocean Data Dashboard</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Every Observation</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Tells a
+                Story</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Oceanographic data helps researchers identify patterns, understand environmental shifts, and support
+            informed conservation decisions.
+          </p>
+        </div>
+
+        <div class="og-res-data-shell og-reveal">
+          <div class="og-res-data-tabs" role="tablist" aria-label="Research Data Indicators">
+            <button type="button" class="og-res-data-tab is-active" role="tab" aria-selected="true"
+              data-indicator="sst">Sea Surface Temperature</button>
+            <button type="button" class="og-res-data-tab" role="tab" aria-selected="false" data-indicator="ph">Ocean
+              Acidity &amp; pH</button>
+            <button type="button" class="og-res-data-tab" role="tab" aria-selected="false"
+              data-indicator="bio">Marine Biodiversity</button>
+            <button type="button" class="og-res-data-tab" role="tab" aria-selected="false"
+              data-indicator="quality">Water Quality</button>
+            <button type="button" class="og-res-data-tab" role="tab" aria-selected="false"
+              data-indicator="coastal">Coastal &amp; Habitat Change</button>
+          </div>
+
+          <div class="og-res-data-card">
+            <div class="og-res-data-head">
+              <div>
+                <span class="og-res-sample-pill">Illustrative Sample Data</span>
+                <h3 id="ogResChartTitle">Sea Surface Temperature Pattern</h3>
+                <p id="ogResChartDesc">
+                  Illustrative visualization showing how seasonal and multi-year upper-ocean warming windows are
+                  tracked across marine monitoring regions.
+                </p>
+              </div>
+              <div class="og-res-data-legend">
+                <span class="og-res-legend-dot"></span>
+                <span id="ogResChartMetric">Illustrative Relative Scale</span>
+              </div>
+            </div>
+
+            <div class="og-res-chart-wrap">
+              <svg id="ogResChartSvg" class="og-res-chart-svg" viewBox="0 0 760 270" role="img"
+                aria-labelledby="ogResChartTitle ogResChartDesc">
+                <defs>
+                  <linearGradient id="ogResAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#56ccf2" stop-opacity="0.36" />
+                    <stop offset="100%" stop-color="#56ccf2" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <g class="og-res-chart-grid">
+                  <line x1="56" y1="32" x2="728" y2="32" />
+                  <line x1="56" y1="88" x2="728" y2="88" />
+                  <line x1="56" y1="144" x2="728" y2="144" />
+                  <line x1="56" y1="200" x2="728" y2="200" />
+                  <line x1="56" y1="232" x2="728" y2="232" />
+                </g>
+                <g class="og-res-chart-axis">
+                  <text x="44" y="36" text-anchor="end">High</text>
+                  <text x="44" y="148" text-anchor="end">Mid</text>
+                  <text x="44" y="236" text-anchor="end">Low</text>
+                  <text x="64" y="256" text-anchor="middle">Phase 1</text>
+                  <text x="196" y="256" text-anchor="middle">Phase 2</text>
+                  <text x="328" y="256" text-anchor="middle">Phase 3</text>
+                  <text x="460" y="256" text-anchor="middle">Phase 4</text>
+                  <text x="592" y="256" text-anchor="middle">Phase 5</text>
+                  <text x="720" y="256" text-anchor="middle">Phase 6</text>
+                </g>
+                <path id="ogResChartArea" d="" fill="url(#ogResAreaGrad)" />
+                <path id="ogResChartLine" class="og-res-chart-line" d="" fill="none" />
+                <g id="ogResChartPoints" class="og-res-chart-points"></g>
+              </svg>
+            </div>
+
+            <p class="og-res-disclaimer mb-0">
+              Illustrative Sample Data: Displayed curves are educational examples illustrating how oceanographic
+              indicators are visualized, not verified OceanGuard measurements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================================================================
+         Section 7: Research & Conservation Connection (5-Stage Pathway)
+         ================================================================ -->
+    <section id="research-conservation" class="og-res-section-pad">
+      <div class="og-res-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research to Protection</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Where Scientific Understanding</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Supports Ocean
+                Protection</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            A clear scientific pathway connects raw field observations to conservation planning and informed ocean
+            stewardship.
+          </p>
+        </div>
+
+        <div class="og-res-pathway-grid og-reveal">
+          <article class="og-res-pathway-step">
+            <span class="og-res-pathway-badge">01</span>
+            <h3>Scientific Observations</h3>
+            <p>Field measurements and marine monitoring establish reliable baselines of ocean conditions.</p>
+          </article>
+
+          <article class="og-res-pathway-step">
+            <span class="og-res-pathway-badge">02</span>
+            <h3>Ecosystem Understanding</h3>
+            <p>Analysis clarifies how species, habitats, and physical ocean forces interact.</p>
+          </article>
+
+          <article class="og-res-pathway-step">
+            <span class="og-res-pathway-badge">03</span>
+            <h3>Environmental Awareness</h3>
+            <p>Accessible scientific storytelling helps communities recognize ocean challenges.</p>
+          </article>
+
+          <article class="og-res-pathway-step">
+            <span class="og-res-pathway-badge">04</span>
+            <h3>Conservation Planning</h3>
+            <p>Evidence-based context guides where habitat protection and monitoring are most needed.</p>
+          </article>
+
+          <article class="og-res-pathway-step">
+            <span class="og-res-pathway-badge">05</span>
+            <h3>Informed Action</h3>
+            <p>Collective stewardship translates scientific understanding into lasting marine care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 8: Research Across Marine Ecosystems
+         ================================================================ -->
+    <section id="research-ecosystems" class="og-res-ecosystems-section og-fixed-ocean-section-alt">
+      <div class="og-res-ecosystems-inner">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Marine Environments</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">One Ocean.</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Many Ecosystems
+                to Understand.</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Each marine environment presents distinct ecological dynamics and scientific questions.
+          </p>
+        </div>
+
+        <div class="og-res-eco-mosaic og-reveal">
+          <article class="og-res-eco-tile og-res-eco-tile--large">
+            <img
+              src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1200&q=80"
+              alt="Coral reef ecosystem teeming with marine biodiversity" loading="lazy" />
+            <div class="og-res-eco-overlay" aria-hidden="true"></div>
+            <div class="og-res-eco-body">
+              <span class="og-res-eco-label">Tropical &amp; Subtropical</span>
+              <h3>Coral Reef Ecosystems</h3>
+              <p>Examining reef biodiversity, thermal stress thresholds, and coral structure resilience.</p>
+            </div>
+          </article>
+
+          <article class="og-res-eco-tile">
+            <img
+              src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=900&q=80"
+              alt="Mangrove and coastal shoreline ecosystem" loading="lazy" />
+            <div class="og-res-eco-overlay" aria-hidden="true"></div>
+            <div class="og-res-eco-body">
+              <span class="og-res-eco-label">Coastal Buffers</span>
+              <h3>Mangrove &amp; Coastal Ecosystems</h3>
+              <p>Studying shoreline stabilization, blue-carbon sediments, and juvenile fish shelter.</p>
+            </div>
+          </article>
+
+          <article class="og-res-eco-tile">
+            <img
+              src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=900&q=80"
+              alt="Open ocean pelagic environment" loading="lazy" />
+            <div class="og-res-eco-overlay" aria-hidden="true"></div>
+            <div class="og-res-eco-body">
+              <span class="og-res-eco-label">Pelagic Zone</span>
+              <h3>Open Ocean Environments</h3>
+              <p>Tracking large-scale currents, plankton productivity, and migratory corridors.</p>
+            </div>
+          </article>
+
+          <article class="og-res-eco-tile">
+            <img
+              src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=900&q=80"
+              alt="Deep-sea twilight ocean environment" loading="lazy" />
+            <div class="og-res-eco-overlay" aria-hidden="true"></div>
+            <div class="og-res-eco-body">
+              <span class="og-res-eco-label">Abyssal &amp; Twilight</span>
+              <h3>Deep-Sea Ecosystems</h3>
+              <p>Investigating high-pressure biodiversity, deep currents, and carbon sequestration.</p>
+            </div>
+          </article>
+
+          <article class="og-res-eco-tile">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+              alt="Estuarine coastal habitat meeting the sea" loading="lazy" />
+            <div class="og-res-eco-overlay" aria-hidden="true"></div>
+            <div class="og-res-eco-body">
+              <span class="og-res-eco-label">Brackish Mixing</span>
+              <h3>Estuarine Habitats</h3>
+              <p>Observing nutrient exchange, salinity gradients, and coastal nursery productivity.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 9: Explore More Research
+         ================================================================ -->
+    <section id="explore-more-research" class="og-res-section-pad">
+      <div class="og-res-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research Topics</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Continue Exploring</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Ocean
+                Knowledge</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Browse sample research-topic previews introducing core themes across marine science and conservation.
+          </p>
+        </div>
+
+        <div class="og-res-articles-grid og-reveal">
+          <article class="og-res-article-card">
+            <div class="og-res-article-media">
+              <img
+                src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=80"
+                alt="Sunlit ocean currents and coral reef science" loading="lazy" />
+            </div>
+            <div class="og-res-article-body">
+              <span class="og-res-article-cat">Ocean Science &amp; Discoveries · Sample Topic</span>
+              <h3>How Ocean Currents Shape Marine Climates</h3>
+              <p>An introductory overview of thermohaline circulation, coastal upwelling, and heat distribution across
+                ocean basins.</p>
+              <button type="button" class="og-btn og-btn--dark js-explore-topic" data-topic-id="ocean-science">
+                Explore
+              </button>
+            </div>
+          </article>
+
+          <article class="og-res-article-card">
+            <div class="og-res-article-media">
+              <img
+                src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=900&q=80"
+                alt="Marine species thriving in coral reef habitat" loading="lazy" />
+            </div>
+            <div class="og-res-article-body">
+              <span class="og-res-article-cat">Marine Ecosystem Studies · Sample Topic</span>
+              <h3>Understanding Coral Reef Biodiversity</h3>
+              <p>A closer look at how reef architecture, symbiotic algae, and reef fish communities sustain marine life.</p>
+              <button type="button" class="og-btn og-btn--dark js-explore-topic" data-topic-id="ecosystem-studies">
+                Explore
+              </button>
+            </div>
+          </article>
+
+          <article class="og-res-article-card">
+            <div class="og-res-article-media">
+              <img
+                src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=900&q=80"
+                alt="Coastal water quality and environmental observation" loading="lazy" />
+            </div>
+            <div class="og-res-article-body">
+              <span class="og-res-article-cat">Environmental Research &amp; Observations · Sample Topic</span>
+              <h3>Tracking Coastal Water Quality Signals</h3>
+              <p>How temperature, pH, turbidity, and debris observations help reveal nearshore environmental trends.</p>
+              <button type="button" class="og-btn og-btn--dark js-explore-topic" data-topic-id="env-observations">
+                Explore
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 10: Final CTA (Home1 Matched)
+         ================================================================ -->
+    <section id="research-cta" class="og-final-cta-section">
+      <div class="og-final-cta-panel og-reveal">
+        <video
+          class="og-final-cta-bg"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1600&q=80"
+          aria-hidden="true"
+        >
+          <source src="components/contact.mp4" type="video/mp4" />
+        </video>
+        <div class="og-final-cta-overlay" aria-hidden="true"></div>
+
+        <div class="og-final-cta-content">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research &amp; Stewardship</span>
+          </div>
+          <h2 class="og-final-cta-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">The Future of Our Ocean</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Begins with
+                Understanding</span></span>
+          </h2>
+          <p class="og-final-cta-desc">
+            Explore ocean science, learn how marine ecosystems function, and support research-informed conservation
+            efforts for healthier seas.
+          </p>
+        </div>
+
+        <div class="og-final-cta-actions">
+          <a href="initiatives.html" class="og-btn og-btn--outline-dark">Explore Our Initiatives</a>
+          <a href="impact.html" class="og-btn og-btn--dark">Discover Our Impact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sample Topic Preview Modal -->
+  <div class="modal fade og-modal" id="ogResearchTopicModal" tabindex="-1" aria-labelledby="ogTopicModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="ogTopicModalTitle">Research Topic Preview</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="ogTopicModalMeta" class="small text-info mb-2"></p>
+          <p id="ogTopicModalBody" class="mb-0 text-white-50"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="og-btn og-btn--outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/research.js"></script>
+</body>
+
+</html>

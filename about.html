@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="About OceanGuard – Learn about our marine conservation mission, oceanographic research approach, core principles, and global ocean stewardship." />
+  <title>About Us | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-timeline-step,
+      .og-focus-card {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .og-timeline-progress {
+        transform: scaleX(1) !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+
+<body class="og-about-page">
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         Seamless Underwater Wrapper: Header (#about-hero) + Our Story (#story)
+         ================================================================ -->
+    <div class="og-about-immersive-wrap">
+      <div class="og-about-sunbeams" aria-hidden="true"></div>
+
+      <!-- ==============================================================
+           Section 1: About Page Hero (Reference-Matched)
+           ============================================================== -->
+      <section id="about-hero" class="og-about-hero">
+        <div class="og-about-hero-inner og-hero-reveal">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-7">
+              <div class="og-eyebrow og-eyebrow--light">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>About OceanGuard</span>
+              </div>
+              <h1 class="og-about-hero-title">
+                <span class="og-heading-line" style="--h-delay: 0.16s;">UNDERSTANDING OUR OCEAN.</span>
+                <span class="og-heading-line" style="--h-delay: 0.4s;"><span class="og-text-gradient-reveal">PROTECTING
+                    OUR FUTURE.</span></span>
+              </h1>
+              <p class="og-about-hero-desc">
+                OceanGuard is a marine conservation and oceanographic research platform dedicated to bridging scientific
+                inquiry, coastal observation, and global public stewardship.
+              </p>
+              <div class="og-hero-cta-wrap justify-content-start">
+                <a href="#mission" class="og-btn-pill-glow">Explore Our Mission</a>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           Section 2: Our Story (3-Card Translucent Glass Panel)
+           ============================================================== -->
+      <section id="story" class="og-story-immersive">
+        <div class="og-story-glass-shell og-reveal">
+          <div class="og-story-cards-grid">
+            <!-- Card 1: Whale -->
+            <article class="og-story-glass-card">
+              <div class="og-story-card-media">
+                <img src="https://images.unsplash.com/photo-1698472505070-6d3b90afb530?auto=format&fit=crop&w=900&q=80"
+                  alt="Humpback whale swimming underwater" loading="lazy" />
+              </div>
+              <div class="og-story-card-body">
+                <p class="og-story-card-text">
+                  OceanGuard was created to connect rigorous oceanographic observation with meaningful conservation
+                  awareness. Covering more than seventy percent of our planet, the ocean regulates global climate,
+                  sustains countless marine species, and supports coastal communities—yet much of its changing behavior
+                  remains unseen.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2: Coral Reef with Tropical Fish -->
+            <article class="og-story-glass-card">
+              <div class="og-story-card-media">
+                <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=900&q=80"
+                  alt="Colorful coral reef with tropical fish" loading="lazy" />
+              </div>
+              <div class="og-story-card-body">
+                <p class="og-story-card-text">
+                  By bringing together field researchers, marine ecologists, and ocean advocates, we translate complex
+                  ecological data into clear, accessible knowledge. Every study, habitat survey, and coastal monitoring
+                  effort helps illuminate how underwater ecosystems respond to environmental change.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3: Deep-Sea Anglerfish -->
+            <article class="og-story-glass-card">
+              <div class="og-story-card-media">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Melanocetus_johnsonii.jpg"
+                  alt="Deep-sea anglerfish with bioluminescent lure" loading="lazy" />
+              </div>
+              <div class="og-story-card-body">
+                <p class="og-story-card-text">
+                  Our commitment to open knowledge sharing ensures that scientific insight inspires practical,
+                  collaborative action—empowering communities everywhere to protect marine life with clarity and
+                  responsibility.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Centered Content Area Beneath Cards -->
+        <div class="og-story-lower-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Our Story</span>
+          </div>
+          <h2 class="og-story-lower-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Where Marine Science</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;">Meets <span class="og-text-gradient-reveal">Ocean
+                Stewardship</span></span>
+          </h2>
+          <a href="#mission" class="og-btn-pill-glow mt-3">Explore Our Mission</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           Section 3: Our Mission & Vision (Extends Shared Underwater Image)
+           ================================================================ -->
+      <section id="mission" class="og-mission-section">
+        <div class="og-mission-container">
+          <div class="og-section-header-center og-reveal">
+            <div class="og-eyebrow og-eyebrow--light">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Purpose &amp; Direction</span>
+            </div>
+            <h2 class="og-section-title-light">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">Guided by Science,</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Driven by
+                  Purpose</span></span>
+            </h2>
+          </div>
+
+          <div class="og-mission-grid og-reveal">
+            <article class="og-glass-panel">
+              <div class="og-glass-icon" aria-hidden="true">
+                <i class="bi bi-compass"></i>
+              </div>
+              <h3 class="og-glass-title">Our Mission</h3>
+              <p class="og-glass-text">
+                Support marine conservation through scientific understanding, research collaboration, ocean observation,
+                and public awareness.
+              </p>
+            </article>
+
+            <article class="og-glass-panel">
+              <div class="og-glass-icon" aria-hidden="true">
+                <i class="bi bi-eye"></i>
+              </div>
+              <h3 class="og-glass-title">Our Vision</h3>
+              <p class="og-glass-text">
+                Contribute to a future where healthy marine ecosystems and responsible ocean stewardship are a shared
+                global priority.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         Section 4: What Drives Us (4 Core Principles)
+         ================================================================ -->
+    <section id="principles" class="og-about-section-pad og-about-reef-bg">
+      <div class="og-principles-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>What Drives Us</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Core Principles Behind</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-reveal">OceanGuard</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Four foundational commitments shape how we observe marine environments, collaborate with researchers, and
+            share ocean knowledge.
+          </p>
+        </div>
+
+        <div class="og-habitats-grid og-reveal">
+          <article class="og-habitat-card" style="--card-delay: 0.08s;">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
+              alt="Deep underwater marine species in ocean currents" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Scientific Discovery</h3>
+              <p class="og-habitat-card-desc">
+                Encouraging evidence-based understanding of ocean environments.
+              </p>
+            </div>
+          </article>
+
+          <article class="og-habitat-card" style="--card-delay: 0.2s;">
+            <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=900&q=80"
+              alt="Thriving coral reef habitat underwater" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Marine Protection</h3>
+              <p class="og-habitat-card-desc">
+                Supporting the preservation of marine biodiversity and habitats.
+              </p>
+            </div>
+          </article>
+
+          <article class="og-habitat-card" style="--card-delay: 0.32s;">
+            <img src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=900&q=80"
+              alt="Clear blue sunlit ocean water column" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Knowledge Sharing</h3>
+              <p class="og-habitat-card-desc">
+                Making ocean research and information more accessible.
+              </p>
+            </div>
+          </article>
+
+          <article class="og-habitat-card" style="--card-delay: 0.44s;">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=900&q=80"
+              alt="Open ocean marine wildlife swimming together" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Collective Responsibility</h3>
+              <p class="og-habitat-card-desc">
+                Encouraging collaboration and responsible ocean stewardship.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Our Approach (Animated 4-Stage Timeline)
+         ================================================================ -->
+    <section id="approach" class="og-about-section-pad">
+      <div class="og-about-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Our Approach</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">From Observation</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;">to <span class="og-text-gradient-dark">Lasting
+                Protection</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Every conservation milestone follows a structured scientific cycle—connecting ocean observation with
+            informed, collaborative action.
+          </p>
+        </div>
+
+        <div class="og-timeline-wrap og-reveal">
+          <div class="og-timeline-track" aria-hidden="true">
+            <div class="og-timeline-progress"></div>
+          </div>
+
+          <div class="og-timeline-grid">
+            <article class="og-timeline-step">
+              <div class="og-timeline-node">01</div>
+              <h3 class="og-timeline-title">Observe</h3>
+              <p class="og-timeline-desc">
+                Understand marine environments through continuous ocean observation, reef surveys, and water-column
+                tracking.
+              </p>
+            </article>
+
+            <article class="og-timeline-step">
+              <div class="og-timeline-node">02</div>
+              <h3 class="og-timeline-title">Research</h3>
+              <p class="og-timeline-desc">
+                Study ecosystems, species interactions, and oceanographic patterns across coastal and deep-water
+                habitats.
+              </p>
+            </article>
+
+            <article class="og-timeline-step">
+              <div class="og-timeline-node">03</div>
+              <h3 class="og-timeline-title">Understand</h3>
+              <p class="og-timeline-desc">
+                Turn scientific findings into clear, useful knowledge for educators, coastal planners, and conservation
+                teams.
+              </p>
+            </article>
+
+            <article class="og-timeline-step">
+              <div class="og-timeline-node">04</div>
+              <h3 class="og-timeline-title">Protect</h3>
+              <p class="og-timeline-desc">
+                Encourage informed conservation, habitat restoration, and responsible ocean stewardship worldwide.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: Our Areas of Focus (5-Card Asymmetric Bento)
+         ================================================================ -->
+    <section id="focus-areas" class="og-about-section-pad og-about-reef-bg">
+      <div class="og-focus-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Areas of Focus</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Key Domains of</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Ocean
+                Inquiry</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            OceanGuard focuses on five interconnected pillars of marine science and habitat conservation.
+          </p>
+        </div>
+
+        <div class="og-focus-bento og-reveal">
+          <article class="og-focus-card og-focus-card--wide">
+            <img src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=1000&q=80"
+              alt="Marine biodiversity in clear ocean waters" loading="lazy" />
+            <div class="og-focus-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-focus-card-title">Marine Biodiversity</h3>
+            <p class="og-focus-card-desc">
+              Documenting species richness, migration corridors, and ecological balance across pelagic and coastal food
+              webs.
+            </p>
+          </article>
+
+          <article class="og-focus-card og-focus-card--wide">
+            <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1000&q=80"
+              alt="Coral reef ecosystem structures" loading="lazy" />
+            <div class="og-focus-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-focus-card-title">Coral Reef Ecosystems</h3>
+            <p class="og-focus-card-desc">
+              Studying reef resilience, larval recruitment, and thermal adaptation to safeguard vital marine nurseries.
+            </p>
+          </article>
+
+          <article class="og-focus-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+              alt="Oceanographic surface waves and currents" loading="lazy" />
+            <div class="og-focus-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-focus-card-title">Oceanographic Monitoring</h3>
+            <p class="og-focus-card-desc">
+              Observing currents, salinity, temperature gradients, and dissolved oxygen dynamics.
+            </p>
+          </article>
+
+          <article class="og-focus-card">
+            <img src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=900&q=80"
+              alt="Coastal mangrove and shoreline habitat" loading="lazy" />
+            <div class="og-focus-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-focus-card-title">Coastal and Marine Habitats</h3>
+            <p class="og-focus-card-desc">
+              Protecting mangroves, seagrass meadows, and estuaries that shelter juvenile marine life.
+            </p>
+          </article>
+
+          <article class="og-focus-card">
+            <img src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=900&q=80"
+              alt="Deep ocean environmental research" loading="lazy" />
+            <div class="og-focus-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-focus-card-title">Marine Environmental Research</h3>
+            <p class="og-focus-card-desc">
+              Investigating water quality, ocean acidification, and human-coastal impacts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 7: Why OceanGuard Matters
+         ================================================================ -->
+    <section id="why-matters" class="og-why-section og-about-reef-bg">
+      <div class="og-why-container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 og-reveal">
+            <div class="og-eyebrow og-eyebrow--light">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Why OceanGuard Matters</span>
+            </div>
+            <h2 class="og-stats-heading">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">Healthy Oceans Sustain</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">All Life on
+                  Earth</span></span>
+            </h2>
+
+            <ul class="og-why-list">
+              <li class="og-why-item">
+                <i class="bi bi-water" aria-hidden="true"></i>
+                <div>
+                  <strong>Marine Biodiversity &amp; Ecological Balance</strong>
+                  <span>Every species—from microscopic plankton to apex predators—maintains the resilience of ocean food
+                    webs.</span>
+                </div>
+              </li>
+              <li class="og-why-item">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <div>
+                  <strong>Healthy Coastal &amp; Ocean Habitats</strong>
+                  <span>Intact reefs, kelp forests, and coastal wetlands buffer shorelines and nurture marine
+                    populations.</span>
+                </div>
+              </li>
+              <li class="og-why-item">
+                <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                <div>
+                  <strong>Science-Led Environmental Understanding</strong>
+                  <span>Consistent oceanographic measurement reveals long-term trends before ecosystems reach critical
+                    tipping points.</span>
+                </div>
+              </li>
+              <li class="og-why-item">
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <div>
+                  <strong>Public Knowledge &amp; Collaborative Conservation</strong>
+                  <span>Accessible research empowers educators, students, and coastal communities to champion lasting
+                    ocean care.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6 og-reveal">
+            <div class="og-why-media">
+              <img src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1300&q=80"
+                alt="Sunlit deep blue ocean underwater vista" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 8: Join the Ocean Movement (Final CTA)
+         ================================================================ -->
+    <section id="join-movement" class="og-final-cta-section">
+      <div class="og-final-cta-panel og-reveal">
+        <video class="og-final-cta-bg" autoplay muted loop playsinline
+          poster="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1600&q=80"
+          aria-hidden="true">
+          <source src="components/contact.mp4" type="video/mp4" />
+        </video>
+        <div class="og-final-cta-overlay" aria-hidden="true"></div>
+
+        <div class="og-final-cta-content">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Join the Movement</span>
+          </div>
+          <h2 class="og-final-cta-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">The Future of Our Oceans</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Starts With
+                Understanding.</span></span>
+          </h2>
+          <p class="og-final-cta-desc">
+            Explore OceanGuard's research initiatives, learn about vital marine ecosystems, and join a growing community
+            committed to protecting our blue planet.
+          </p>
+        </div>
+
+        <div class="og-final-cta-actions">
+          <a href="index.html#initiatives" class="og-btn og-btn--outline-dark">
+            Explore Our Programs
+          </a>
+          <a href="index.html#contact" class="og-btn og-btn--dark">
+            Get Involved
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Main Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

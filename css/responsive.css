@@ -1,0 +1,155 @@
+/* ==========================================================================
+   OceanGuard – Responsive Breakpoints
+   Ensures clean tablet and mobile stacking with zero horizontal overflow.
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .og-initiatives-grid,
+  .og-habitats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .og-research-row {
+    grid-template-columns: 180px 1fr auto;
+    gap: 20px;
+  }
+
+  .og-research-meta {
+    grid-column: 2 / 3;
+  }
+
+  .og-research-thumb {
+    width: 180px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .og-initiatives-panel,
+  .og-research-panel,
+  .og-blue-planet-panel,
+  .og-testimonials-panel,
+  .og-final-cta-panel {
+    padding: 52px 32px;
+  }
+
+  .og-about {
+    padding: 88px 20px;
+  }
+
+  .og-stats-section {
+    padding: 80px 20px;
+  }
+
+  .og-stats-cards {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+
+  .og-initiatives-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .og-final-cta-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .og-testimonials-heading {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 991.98px), (hover: none) and (pointer: coarse) {
+  /* Mobile/touch fallback for browsers that do not support fixed attachment smoothly */
+  .og-fixed-ocean-section,
+  .og-fixed-ocean-section-alt,
+  .og-about-reef-bg {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .og-hero {
+    padding: 48px 16px 52px;
+  }
+
+  .og-video-section {
+    padding: 0 16px 40px;
+  }
+
+  .og-video-intro {
+    padding: 32px 0 26px;
+  }
+
+  .og-hero-media-frame {
+    border-radius: 18px;
+  }
+
+  .og-initiatives-section,
+  .og-research-section,
+  .og-blue-planet-section,
+  .og-testimonials-section,
+  .og-final-cta-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .og-initiatives-panel,
+  .og-research-panel,
+  .og-blue-planet-panel,
+  .og-testimonials-panel,
+  .og-final-cta-panel {
+    padding: 38px 22px;
+    border-radius: 18px;
+  }
+
+  .og-initiatives-grid,
+  .og-habitats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .og-initiative-card,
+  .og-habitat-card {
+    min-height: 280px;
+  }
+
+  .og-research-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .og-research-thumb {
+    width: 100%;
+    height: 190px;
+  }
+
+  .og-research-meta {
+    grid-column: auto;
+  }
+
+  .og-final-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .og-final-cta-actions .og-btn {
+    width: 100%;
+  }
+
+  .og-testimonial-controls {
+    justify-content: flex-start;
+  }
+
+  .og-footer {
+    padding: 44px 16px 28px;
+  }
+
+  .og-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

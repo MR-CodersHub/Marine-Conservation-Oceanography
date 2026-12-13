@@ -1,0 +1,1879 @@
+/* ==========================================================================
+   OceanGuard – Research Page Stylesheet
+   Extends css/style.css & css/animations.css while preserving OceanGuard's
+   exact visual language, Dark/Light Mode, and responsive behavior.
+   ========================================================================== */
+
+.og-res-section-pad {
+  background-color: var(--og-page-bg);
+  padding: 28px 24px 40px;
+  transition: background-color 0.3s ease;
+}
+
+.og-res-white-panel {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--og-container-max);
+  margin: 0 auto;
+  background-color: var(--og-white);
+  color: var(--og-text-dark);
+  border-radius: var(--og-radius-panel);
+  padding: 76px 56px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="light"] .og-res-white-panel {
+  border: 1px solid rgba(6, 21, 41, 0.08);
+  box-shadow: 0 18px 46px rgba(13, 67, 119, 0.08);
+}
+
+.og-res-dark-panel {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--og-container-max);
+  margin: 0 auto;
+  border-radius: var(--og-radius-panel);
+  padding: 76px 56px;
+  background: linear-gradient(180deg, #071b34 0%, #051326 100%);
+  color: var(--og-white);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .og-res-dark-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #e4f1fc 100%);
+  color: var(--og-text-dark);
+  border-color: rgba(13, 67, 119, 0.1);
+  box-shadow: 0 18px 46px rgba(13, 67, 119, 0.08);
+}
+
+[data-theme="light"] .og-res-dark-panel .og-eyebrow--light {
+  color: #3a526b;
+}
+
+[data-theme="light"] .og-res-dark-panel .og-section-title-light {
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-res-dark-panel .og-section-subtitle-light {
+  color: var(--og-text-dark-muted);
+}
+
+[data-theme="light"] .og-res-dark-panel .og-text-gradient-reveal {
+  background: linear-gradient(120deg, #061529 0%, #0d4377 50%, #155c99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.og-res-hero > *:not(.og-ambient-layer):not(.og-res-hero-bg):not(.og-res-hero-overlay),
+.og-res-white-panel > *:not(.og-ambient-layer),
+.og-res-dark-panel > *:not(.og-ambient-layer),
+.og-res-ecosystems-section > *:not(.og-ambient-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Section 1: Research Hero
+   ========================================================================== */
+.og-res-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 96px max(24px, calc((100vw - var(--og-container-max)) / 2 + 24px)) 72px;
+  background-color: #031020;
+}
+
+.og-res-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../components/research.png');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  animation: ogResHeroSlowZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes ogResHeroSlowZoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08); }
+}
+
+.og-res-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(4, 16, 31, 0.84) 0%, rgba(4, 16, 31, 0.44) 56%, rgba(4, 16, 31, 0.18) 100%),
+    linear-gradient(180deg, rgba(4, 16, 31, 0.48) 0%, rgba(4, 16, 31, 0.25) 50%, rgba(4, 16, 31, 0.78) 100%);
+}
+
+.og-res-hero-inner {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.og-res-hero .og-hero-reveal {
+  transform: translateX(-34px);
+}
+
+.og-res-hero .og-hero-reveal.is-visible {
+  transform: translateX(0);
+}
+
+.og-res-hero .og-heading-line {
+  transform: translateX(-26px);
+}
+
+.og-res-hero .og-hero-reveal.is-visible .og-heading-line {
+  transform: translateX(0);
+}
+
+.og-res-hero .og-eyebrow {
+  justify-content: flex-start;
+}
+
+.og-res-hero .og-hero-subtitle {
+  margin: 0 auto 28px 0;
+  max-width: 600px;
+}
+
+.og-res-hero-title {
+  font-size: clamp(2.45rem, 5.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--og-white);
+  margin: 0 0 22px;
+}
+
+.og-res-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.og-res-scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.og-res-scroll-cue:hover {
+  color: var(--og-aqua);
+}
+
+.og-res-scroll-mouse {
+  width: 22px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.og-res-scroll-mouse span {
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--og-aqua);
+  animation: ogScrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes ogScrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(10px); opacity: 0.2; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ==========================================================================
+   Section 2: The Ocean Science Discovery Lab (Scientific Foundation)
+   ========================================================================== */
+.og-lab-panel {
+  background: radial-gradient(circle at 72% 36%, rgba(21, 92, 153, 0.34) 0%, rgba(7, 27, 52, 0.96) 54%, #04101f 100%);
+}
+
+[data-theme="light"] .og-lab-panel {
+  background: radial-gradient(circle at 72% 36%, rgba(180, 213, 239, 0.56) 0%, #f3f9fe 56%, #e2effb 100%);
+}
+
+.og-lab-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.og-lab-rays {
+  position: absolute;
+  inset: -15% 0 auto;
+  height: 70%;
+  background: conic-gradient(from 168deg at 72% 0%, transparent 0deg, rgba(86, 204, 242, 0.11) 14deg, transparent 28deg, rgba(86, 204, 242, 0.07) 42deg, transparent 58deg);
+  filter: blur(18px);
+  opacity: 0.85;
+}
+
+[data-theme="light"] .og-lab-rays {
+  opacity: 0.32;
+}
+
+.og-lab-particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), rgba(86, 204, 242, 0.15));
+  border: 1px solid rgba(165, 232, 252, 0.4);
+  animation: ogLabFloatUp 14s linear infinite;
+}
+
+.og-lab-particle--1 { left: 12%; width: 9px; height: 9px; animation-duration: 12s; animation-delay: -2s; }
+.og-lab-particle--2 { left: 28%; width: 6px; height: 6px; animation-duration: 15s; animation-delay: -5s; }
+.og-lab-particle--3 { left: 48%; width: 11px; height: 11px; animation-duration: 13s; animation-delay: -8s; }
+.og-lab-particle--4 { left: 74%; width: 8px; height: 8px; animation-duration: 11s; animation-delay: -4s; }
+.og-lab-particle--5 { left: 90%; width: 10px; height: 10px; animation-duration: 16s; animation-delay: -10s; }
+
+@keyframes ogLabFloatUp {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  18% { opacity: 0.65; }
+  85% { opacity: 0.45; }
+  100% { transform: translateY(-620px) translateX(18px); opacity: 0; }
+}
+
+.og-lab-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 38px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.og-lab-title {
+  margin-bottom: 18px;
+}
+
+.og-lab-desc {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--og-text-light-muted);
+  margin: 0 0 24px;
+}
+
+[data-theme="light"] .og-lab-desc {
+  color: var(--og-text-dark-muted);
+}
+
+.og-lab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--og-radius-pill);
+  background: rgba(86, 204, 242, 0.12);
+  border: 1px solid rgba(86, 204, 242, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #dff7ff;
+}
+
+.og-lab-status-beacon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--og-aqua);
+  box-shadow: 0 0 0 0 rgba(86, 204, 242, 0.7);
+  animation: ogLabBeacon 2.2s ease-in-out infinite;
+}
+
+@keyframes ogLabBeacon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(86, 204, 242, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(86, 204, 242, 0); }
+}
+
+.og-lab-status-stage {
+  color: var(--og-aqua);
+  font-weight: 700;
+}
+
+[data-theme="light"] .og-lab-status {
+  background: rgba(13, 67, 119, 0.08);
+  border-color: rgba(13, 67, 119, 0.24);
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-lab-status-beacon {
+  background: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-lab-status-stage {
+  color: var(--og-blue-ocean);
+}
+
+/* Interactive Underwater Scientific Visualization */
+.og-lab-viz-frame {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10, 34, 64, 0.85) 0%, rgba(4, 16, 31, 0.96) 100%);
+  border: 1px solid rgba(86, 204, 242, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .og-lab-viz-frame {
+  background: linear-gradient(180deg, rgba(226, 241, 253, 0.92) 0%, rgba(196, 224, 247, 0.96) 100%);
+  border-color: rgba(13, 67, 119, 0.22);
+  box-shadow: 0 18px 40px rgba(13, 67, 119, 0.12);
+}
+
+.og-lab-scan-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(86, 204, 242, 0.95), transparent);
+  box-shadow: 0 0 18px rgba(86, 204, 242, 0.75);
+  z-index: 2;
+  pointer-events: none;
+  animation: ogLabScanSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes ogLabScanSweep {
+  0%, 100% { top: 10%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.95; }
+}
+
+.og-lab-depth-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.og-lab-depth-line {
+  position: absolute;
+  top: var(--d-top);
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(86, 204, 242, 0.16);
+}
+
+.og-lab-depth-line span {
+  position: absolute;
+  right: 12px;
+  top: -18px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(165, 232, 252, 0.55);
+}
+
+[data-theme="light"] .og-lab-depth-line {
+  border-top-color: rgba(13, 67, 119, 0.16);
+}
+
+[data-theme="light"] .og-lab-depth-line span {
+  color: rgba(13, 67, 119, 0.62);
+}
+
+.og-lab-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.og-lab-current {
+  fill: none;
+  stroke: rgba(86, 204, 242, 0.42);
+  stroke-width: 2;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+  animation: ogCurrentFlow 10s linear infinite;
+}
+
+.og-lab-current--2 {
+  stroke: rgba(165, 232, 252, 0.34);
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+.og-lab-current--3 {
+  stroke: rgba(86, 204, 242, 0.26);
+  animation-duration: 16s;
+}
+
+@keyframes ogCurrentFlow {
+  to { stroke-dashoffset: -180; }
+}
+
+.og-lab-globe-aura {
+  fill: none;
+  stroke: rgba(86, 204, 242, 0.24);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+  animation: ogGlobeRotate 28s linear infinite;
+}
+
+.og-lab-globe-wireframe {
+  fill: none;
+  stroke: rgba(165, 232, 252, 0.36);
+  stroke-width: 1.1;
+  animation: ogGlobeRotate 36s linear infinite reverse;
+}
+
+.og-lab-globe-rim {
+  fill: none;
+  stroke: rgba(86, 204, 242, 0.62);
+  stroke-width: 1.8;
+}
+
+@keyframes ogGlobeRotate {
+  to { transform: rotate(360deg); }
+}
+
+.og-lab-connector {
+  stroke: rgba(86, 204, 242, 0.32);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.og-lab-marker-pulse {
+  fill: rgba(86, 204, 242, 0.22);
+  animation: ogMarkerPulse 2.4s ease-in-out infinite;
+}
+
+.og-lab-marker-core {
+  fill: var(--og-aqua);
+  filter: drop-shadow(0 0 6px rgba(86, 204, 242, 0.85));
+}
+
+.og-lab-marker.is-highlighted .og-lab-marker-core {
+  fill: #ffffff;
+  r: 6.5;
+}
+
+@keyframes ogMarkerPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.7; }
+  50% { transform: scale(1.45); opacity: 0.15; }
+}
+
+/* Floating Glassmorphism Labels */
+.og-lab-float-label {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--og-radius-pill);
+  background: rgba(6, 21, 41, 0.78);
+  border: 1px solid rgba(86, 204, 242, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--og-white);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.og-lab-float-label i {
+  color: var(--og-aqua);
+}
+
+.og-lab-float-label:hover,
+.og-lab-float-label.is-active {
+  background: var(--og-aqua);
+  border-color: var(--og-aqua);
+  color: var(--og-navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(86, 204, 242, 0.45);
+}
+
+.og-lab-float-label:hover i,
+.og-lab-float-label.is-active i {
+  color: var(--og-navy-deep);
+}
+
+.og-lab-float-label--tl { top: 18px; left: 18px; }
+.og-lab-float-label--tr { top: 18px; right: 18px; }
+.og-lab-float-label--bl { bottom: 18px; left: 18px; }
+.og-lab-float-label--br { bottom: 18px; right: 18px; }
+
+[data-theme="light"] .og-lab-float-label {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(13, 67, 119, 0.24);
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-lab-float-label i {
+  color: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-lab-float-label:hover,
+[data-theme="light"] .og-lab-float-label.is-active {
+  background: var(--og-blue-ocean);
+  border-color: var(--og-blue-ocean);
+  color: var(--og-white);
+}
+
+[data-theme="light"] .og-lab-float-label:hover i,
+[data-theme="light"] .og-lab-float-label.is-active i {
+  color: var(--og-white);
+}
+
+.og-lab-viz-bubble {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(165, 232, 252, 0.5);
+  background: rgba(86, 204, 242, 0.16);
+  pointer-events: none;
+  z-index: 3;
+  animation: ogVizBubbleRise 9s linear infinite;
+}
+
+.og-lab-viz-bubble--1 { left: 22%; width: 8px; height: 8px; animation-delay: -1s; }
+.og-lab-viz-bubble--2 { left: 54%; width: 11px; height: 11px; animation-delay: -4s; }
+.og-lab-viz-bubble--3 { left: 78%; width: 7px; height: 7px; animation-delay: -7s; }
+
+@keyframes ogVizBubbleRise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-400px); opacity: 0; }
+}
+
+/* Bottom Four Connected Scientific Discovery Stages */
+.og-lab-pathway {
+  position: relative;
+  padding-top: 8px;
+}
+
+.og-lab-pathway-track {
+  position: absolute;
+  top: 30px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: rgba(86, 204, 242, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.og-lab-pathway-glow {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(86, 204, 242, 0.35), var(--og-aqua), rgba(86, 204, 242, 0.35));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.og-lab-pathway.is-visible .og-lab-pathway-glow {
+  transform: scaleX(1);
+}
+
+.og-lab-pathway-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #ffffff, var(--og-aqua), transparent);
+  animation: ogPathPulseTravel 4.8s linear infinite;
+}
+
+@keyframes ogPathPulseTravel {
+  0% { transform: translateX(-140px); }
+  100% { transform: translateX(1150px); }
+}
+
+.og-lab-pathway-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.og-lab-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--s-delay, 0s),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--s-delay, 0s);
+}
+
+.og-lab-pathway.is-visible .og-lab-stage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.og-lab-stage-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #071b34;
+  border: 2px solid rgba(86, 204, 242, 0.45);
+  color: var(--og-white);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.og-lab-stage:hover .og-lab-stage-node,
+.og-lab-stage.is-active .og-lab-stage-node {
+  background: var(--og-aqua);
+  border-color: var(--og-aqua);
+  color: var(--og-navy-deep);
+  box-shadow: 0 0 22px rgba(86, 204, 242, 0.65);
+  transform: scale(1.1);
+}
+
+.og-lab-stage-card {
+  width: 100%;
+  flex: 1;
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.og-lab-stage:hover .og-lab-stage-card,
+.og-lab-stage.is-active .og-lab-stage-card {
+  transform: translateY(-4px);
+  border-color: var(--og-aqua);
+  background: rgba(86, 204, 242, 0.1);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), var(--og-glass-aqua-glow);
+}
+
+.og-lab-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.og-lab-stage-head i {
+  font-size: 1.08rem;
+  color: var(--og-aqua);
+}
+
+.og-lab-stage-head h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--og-white);
+  margin: 0;
+}
+
+.og-lab-stage-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--og-text-light-muted);
+  margin: 0;
+}
+
+[data-theme="light"] .og-lab-pathway-track {
+  background: rgba(13, 67, 119, 0.14);
+}
+
+[data-theme="light"] .og-lab-pathway-glow {
+  background: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-lab-stage-node {
+  background: var(--og-white);
+  border-color: rgba(13, 67, 119, 0.32);
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-lab-stage:hover .og-lab-stage-node,
+[data-theme="light"] .og-lab-stage.is-active .og-lab-stage-node {
+  background: var(--og-blue-ocean);
+  border-color: var(--og-blue-ocean);
+  color: var(--og-white);
+  box-shadow: 0 8px 20px rgba(13, 67, 119, 0.25);
+}
+
+[data-theme="light"] .og-lab-stage-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(13, 67, 119, 0.14);
+}
+
+[data-theme="light"] .og-lab-stage:hover .og-lab-stage-card,
+[data-theme="light"] .og-lab-stage.is-active .og-lab-stage-card {
+  border-color: var(--og-blue-ocean);
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(13, 67, 119, 0.12);
+}
+
+[data-theme="light"] .og-lab-stage-head i {
+  color: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-lab-stage-head h3 {
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-lab-stage-card p {
+  color: var(--og-text-dark-muted);
+}
+
+/* ==========================================================================
+   Shared Continuous Underwater Environment (Sections 3–6)
+   ========================================================================== */
+.og-res-continuous-ocean {
+  position: relative;
+  overflow-x: clip;
+  background-color: #031020;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(4, 16, 31, 0.78) 0%,
+      rgba(3, 14, 28, 0.66) 50%,
+      rgba(4, 16, 31, 0.84) 100%
+    ),
+    url('https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1800&q=80');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[data-theme="light"] .og-res-continuous-ocean {
+  background-color: #e4f1fc;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(239, 247, 253, 0.72) 0%,
+      rgba(211, 231, 247, 0.64) 50%,
+      rgba(228, 241, 252, 0.78) 100%
+    ),
+    url('https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1800&q=80');
+}
+
+.og-res-continuous-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.og-res-continuous-rays {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: conic-gradient(
+    from 165deg at 50% -10%,
+    transparent 0deg,
+    rgba(86, 204, 242, 0.08) 16deg,
+    transparent 32deg,
+    rgba(86, 204, 242, 0.05) 48deg,
+    transparent 64deg
+  );
+  filter: blur(22px);
+  opacity: 0.75;
+}
+
+[data-theme="light"] .og-res-continuous-rays {
+  opacity: 0.3;
+}
+
+.og-res-continuous-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(86, 204, 242, 0.14));
+  border: 1px solid rgba(165, 232, 252, 0.35);
+  animation: ogResContinuousFloat 14s ease-in-out infinite;
+}
+
+.og-res-cp--1 { left: 7%; top: 14%; width: 9px; height: 9px; animation-delay: -1s; }
+.og-res-cp--2 { left: 92%; top: 26%; width: 7px; height: 7px; animation-delay: -4s; }
+.og-res-cp--3 { left: 5%; top: 48%; width: 11px; height: 11px; animation-delay: -7s; }
+.og-res-cp--4 { left: 94%; top: 64%; width: 8px; height: 8px; animation-delay: -2.5s; }
+.og-res-cp--5 { left: 10%; top: 82%; width: 10px; height: 10px; animation-delay: -9s; }
+.og-res-cp--6 { left: 89%; top: 88%; width: 7px; height: 7px; animation-delay: -5.5s; }
+
+@keyframes ogResContinuousFloat {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.35; }
+  50% { transform: translateY(-28px) translateX(10px); opacity: 0.78; }
+}
+
+.og-res-continuous-ocean .og-res-section-pad {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+}
+
+.og-res-continuous-ocean .og-res-white-panel {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.og-res-continuous-ocean .og-res-dark-panel {
+  background: linear-gradient(180deg, rgba(7, 27, 52, 0.76) 0%, rgba(5, 19, 38, 0.82) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+[data-theme="light"] .og-res-continuous-ocean .og-res-dark-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(228, 241, 252, 0.88) 100%);
+}
+
+/* ==========================================================================
+   Section 3: Our Research Areas (Interactive Asymmetric Grid)
+   ========================================================================== */
+.og-res-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.og-res-area-card {
+  grid-column: span 4;
+  position: relative;
+  min-height: 330px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #04101f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.35s ease;
+}
+
+.og-res-area--wide {
+  grid-column: span 8;
+}
+
+.og-res-area-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.og-res-area-card:hover .og-res-area-img,
+.og-res-area-card.is-expanded .og-res-area-img {
+  transform: scale(1.06);
+}
+
+.og-res-area-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 31, 0.1) 0%, rgba(4, 16, 31, 0.5) 48%, rgba(4, 16, 31, 0.92) 100%);
+}
+
+.og-res-area-body {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+  background: rgba(4, 16, 31, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.og-res-area-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--og-aqua);
+  margin-bottom: 6px;
+}
+
+.og-res-area-body h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--og-white);
+  margin: 0 0 6px;
+}
+
+.og-res-area-body p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.og-res-area-more {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #cff5ff;
+  transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+.og-res-area-card:hover .og-res-area-more,
+.og-res-area-card:focus-visible .og-res-area-more,
+.og-res-area-card.is-expanded .og-res-area-more {
+  max-height: 90px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   Section 4: Research Methods & Exploration (Horizontal Timeline)
+   ========================================================================== */
+.og-res-methods-wrap {
+  position: relative;
+  padding-top: 10px;
+}
+
+.og-res-methods-track {
+  position: absolute;
+  top: 32px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 0;
+}
+
+.og-res-methods-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--og-aqua), #a5e8fc);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.og-res-methods-wrap.is-visible .og-res-methods-progress {
+  transform: scaleX(1);
+}
+
+.og-res-methods-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.og-res-method-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px 18px;
+  border-radius: 16px;
+  transition: transform 0.25s ease;
+}
+
+.og-res-method-step:hover,
+.og-res-method-step.is-active {
+  transform: translateY(-4px);
+}
+
+.og-res-method-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #071b34;
+  border: 2px solid rgba(86, 204, 242, 0.45);
+  color: var(--og-white);
+  margin-bottom: 16px;
+  transition: all 0.25s ease;
+}
+
+.og-res-method-step:hover .og-res-method-node,
+.og-res-method-step.is-active .og-res-method-node {
+  background: var(--og-aqua);
+  border-color: var(--og-aqua);
+  color: var(--og-navy-deep);
+  box-shadow: 0 0 20px rgba(86, 204, 242, 0.5);
+}
+
+.og-res-method-thumb {
+  width: 100%;
+  height: 120px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.og-res-method-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.og-res-method-step:hover .og-res-method-thumb img {
+  transform: scale(1.06);
+}
+
+.og-res-method-step h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.og-res-method-step p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--og-text-light-muted);
+  margin: 0;
+}
+
+[data-theme="light"] .og-res-methods-track {
+  background: rgba(13, 67, 119, 0.14);
+}
+
+[data-theme="light"] .og-res-methods-progress {
+  background: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-res-method-node {
+  background: var(--og-white);
+  border-color: rgba(13, 67, 119, 0.35);
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-res-method-step:hover .og-res-method-node,
+[data-theme="light"] .og-res-method-step.is-active .og-res-method-node {
+  background: var(--og-blue-ocean);
+  border-color: var(--og-blue-ocean);
+  color: var(--og-white);
+}
+
+[data-theme="light"] .og-res-method-step h3 {
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-res-method-step p {
+  color: var(--og-text-dark-muted);
+}
+
+/* ==========================================================================
+   Section 5: Research Tools & Technology
+   ========================================================================== */
+.og-res-tech-showcase {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.og-res-tech-center {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  background: #04101f;
+  box-shadow: 0 20px 44px rgba(6, 21, 41, 0.18);
+}
+
+.og-res-tech-center img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.og-res-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--og-aqua), transparent);
+  box-shadow: 0 0 18px var(--og-aqua);
+  animation: ogTechScan 5s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes ogTechScan {
+  0%, 100% { top: 14%; opacity: 0.2; }
+  50% { top: 76%; opacity: 0.95; }
+}
+
+.og-res-tech-hud {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--og-radius-pill);
+  background: rgba(4, 16, 31, 0.72);
+  border: 1px solid rgba(86, 204, 242, 0.35);
+  color: #dff7ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.og-res-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--og-aqua);
+  box-shadow: 0 0 8px var(--og-aqua);
+}
+
+.og-res-tech-center-caption {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 26px;
+  background: linear-gradient(180deg, rgba(4, 16, 31, 0.1) 0%, rgba(4, 16, 31, 0.9) 100%);
+  color: var(--og-white);
+}
+
+.og-res-tech-center-caption h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.og-res-tech-center-caption p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.og-res-tech-panels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.og-res-tech-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f4f9fd;
+  border: 1px solid rgba(13, 67, 119, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.og-res-tech-card:hover {
+  transform: translateX(4px);
+  border-color: var(--og-blue-ocean);
+  box-shadow: 0 10px 24px rgba(13, 67, 119, 0.1);
+}
+
+.og-res-tech-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 67, 119, 0.1);
+  color: var(--og-blue-ocean);
+  font-size: 1.1rem;
+}
+
+.og-res-tech-card h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--og-text-dark);
+  margin: 0 0 4px;
+}
+
+.og-res-tech-card p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--og-text-dark-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Section 6: Ocean Data & Scientific Insights (Chart)
+   ========================================================================== */
+.og-res-data-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.og-res-data-tab {
+  padding: 10px 18px;
+  border-radius: var(--og-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--og-white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.og-res-data-tab:hover,
+.og-res-data-tab.is-active {
+  background: var(--og-aqua);
+  border-color: var(--og-aqua);
+  color: var(--og-navy-deep);
+}
+
+.og-res-data-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.og-res-data-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.og-res-sample-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--og-radius-pill);
+  background: rgba(86, 204, 242, 0.16);
+  color: var(--og-aqua);
+  border: 1px solid rgba(86, 204, 242, 0.3);
+  margin-bottom: 8px;
+}
+
+.og-res-data-head h3 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.og-res-data-head p {
+  font-size: 0.92rem;
+  color: var(--og-text-light-muted);
+  max-width: 640px;
+  margin: 0;
+}
+
+.og-res-data-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--og-text-light-muted);
+  white-space: nowrap;
+}
+
+.og-res-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--og-aqua);
+  box-shadow: 0 0 10px var(--og-aqua);
+}
+
+.og-res-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.og-res-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.og-res-chart-grid line {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-dasharray: 4 4;
+}
+
+.og-res-chart-axis text {
+  fill: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  font-family: var(--og-font-sans);
+}
+
+.og-res-chart-line {
+  stroke: var(--og-aqua);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(86, 204, 242, 0.45));
+}
+
+.og-res-chart-points circle {
+  fill: var(--og-navy-deep);
+  stroke: var(--og-aqua);
+  stroke-width: 3;
+}
+
+.og-res-disclaimer {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 16px;
+}
+
+[data-theme="light"] .og-res-data-tab {
+  background: rgba(13, 67, 119, 0.06);
+  border-color: rgba(13, 67, 119, 0.18);
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-res-data-tab:hover,
+[data-theme="light"] .og-res-data-tab.is-active {
+  background: var(--og-blue-ocean);
+  border-color: var(--og-blue-ocean);
+  color: var(--og-white);
+}
+
+[data-theme="light"] .og-res-data-card {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(13, 67, 119, 0.14);
+}
+
+[data-theme="light"] .og-res-sample-pill {
+  background: rgba(13, 67, 119, 0.1);
+  color: var(--og-blue-rich);
+  border-color: rgba(13, 67, 119, 0.22);
+}
+
+[data-theme="light"] .og-res-data-head h3 {
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-res-data-head p,
+[data-theme="light"] .og-res-data-legend,
+[data-theme="light"] .og-res-disclaimer {
+  color: var(--og-text-dark-muted);
+}
+
+[data-theme="light"] .og-res-chart-grid line {
+  stroke: rgba(13, 67, 119, 0.14);
+}
+
+[data-theme="light"] .og-res-chart-axis text {
+  fill: var(--og-text-dark-muted);
+}
+
+[data-theme="light"] .og-res-chart-line {
+  stroke: var(--og-blue-ocean);
+  filter: none;
+}
+
+[data-theme="light"] .og-res-chart-points circle {
+  fill: var(--og-white);
+  stroke: var(--og-blue-ocean);
+}
+
+/* ==========================================================================
+   Section 7: Research & Conservation Connection (5-Stage Pathway)
+   ========================================================================== */
+.og-res-pathway-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.og-res-pathway-step {
+  position: relative;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: #f4f9fd;
+  border: 1px solid rgba(13, 67, 119, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.og-res-pathway-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -13px;
+  top: 28px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--og-blue-ocean);
+  color: var(--og-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.og-res-pathway-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--og-blue-ocean);
+  box-shadow: 0 12px 26px rgba(13, 67, 119, 0.1);
+}
+
+.og-res-pathway-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(13, 67, 119, 0.1);
+  color: var(--og-blue-ocean);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.og-res-pathway-step h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--og-text-dark);
+  margin: 0 0 8px;
+}
+
+.og-res-pathway-step p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--og-text-dark-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Section 8: Research Across Marine Ecosystems (Mosaic)
+   ========================================================================== */
+.og-res-ecosystems-section {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 24px;
+}
+
+.og-res-ecosystems-inner {
+  max-width: var(--og-container-max);
+  margin: 0 auto;
+}
+
+.og-res-eco-mosaic {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
+
+.og-res-eco-tile {
+  grid-column: span 2;
+  position: relative;
+  min-height: 290px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #04101f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.og-res-eco-tile--large {
+  grid-column: span 4;
+  min-height: 330px;
+}
+
+.og-res-eco-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.og-res-eco-tile:hover img {
+  transform: scale(1.06);
+}
+
+.og-res-eco-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 31, 0.1) 0%, rgba(4, 16, 31, 0.45) 45%, rgba(4, 16, 31, 0.92) 100%);
+}
+
+.og-res-eco-body {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+}
+
+.og-res-eco-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--og-aqua);
+  margin-bottom: 6px;
+}
+
+.og-res-eco-body h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--og-white);
+  margin: 0 0 6px;
+}
+
+.og-res-eco-body p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Section 9: Explore More Research (3 Article Previews)
+   ========================================================================== */
+.og-res-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.og-res-article-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f4f9fd;
+  border: 1px solid rgba(13, 67, 119, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.og-res-article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(13, 67, 119, 0.12);
+}
+
+.og-res-article-media {
+  height: 210px;
+  overflow: hidden;
+}
+
+.og-res-article-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.og-res-article-card:hover .og-res-article-media img {
+  transform: scale(1.06);
+}
+
+.og-res-article-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+}
+
+.og-res-article-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--og-blue-ocean);
+  margin-bottom: 8px;
+}
+
+.og-res-article-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--og-text-dark);
+  margin: 0 0 10px;
+}
+
+.og-res-article-body p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--og-text-dark-muted);
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .og-res-pathway-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .og-res-pathway-step::after {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .og-res-continuous-ocean {
+    background-attachment: scroll;
+  }
+
+  .og-res-hero {
+    padding: 84px 32px 64px;
+  }
+
+  .og-res-hero-inner {
+    max-width: 580px;
+  }
+
+  .og-lab-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .og-lab-pathway-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .og-lab-pathway-track {
+    display: none;
+  }
+  .og-res-white-panel,
+  .og-res-dark-panel {
+    padding: 52px 32px;
+  }
+
+  .og-res-areas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .og-res-area-card,
+  .og-res-area--wide {
+    grid-column: span 1;
+  }
+
+  .og-res-methods-track {
+    top: 24px;
+    bottom: 24px;
+    left: 22px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .og-res-methods-progress {
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .og-res-methods-wrap.is-visible .og-res-methods-progress {
+    transform: scaleY(1);
+  }
+
+  .og-res-methods-grid {
+    grid-template-columns: 1fr;
+    padding-left: 52px;
+  }
+
+  .og-res-method-step {
+    position: relative;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .og-res-method-node {
+    position: absolute;
+    left: -52px;
+    top: 0;
+  }
+
+  .og-res-tech-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .og-res-data-head {
+    flex-direction: column;
+  }
+
+  .og-res-eco-mosaic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .og-res-eco-tile,
+  .og-res-eco-tile--large {
+    grid-column: span 1;
+  }
+
+  .og-res-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .og-res-section-pad {
+    padding: 20px 16px 28px;
+  }
+
+  .og-res-hero {
+    min-height: 520px;
+    padding: 72px 16px 56px;
+  }
+
+  .og-res-hero-inner {
+    max-width: 100%;
+  }
+
+  .og-res-hero-actions {
+    width: 100%;
+  }
+
+  .og-res-white-panel,
+  .og-res-dark-panel {
+    padding: 36px 20px;
+    border-radius: 18px;
+  }
+
+  .og-lab-viz-frame {
+    min-height: 310px;
+  }
+
+  .og-lab-float-label {
+    padding: 6px 10px;
+    font-size: 0.68rem;
+  }
+
+  .og-lab-pathway-track {
+    display: block;
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .og-lab-pathway-glow {
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .og-lab-pathway.is-visible .og-lab-pathway-glow {
+    transform: scaleY(1);
+  }
+
+  .og-lab-pathway-pulse {
+    display: none;
+  }
+
+  .og-lab-pathway-grid {
+    grid-template-columns: 1fr;
+    padding-left: 54px;
+  }
+
+  .og-lab-stage {
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .og-lab-stage-node {
+    position: absolute;
+    left: -54px;
+    top: 12px;
+    margin-bottom: 0;
+  }
+
+  .og-res-areas-grid,
+  .og-res-pathway-grid,
+  .og-res-eco-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .og-res-ecosystems-section {
+    padding: 64px 16px;
+  }
+
+  .og-res-data-card {
+    padding: 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-res-hero-bg,
+  .og-res-scroll-mouse span,
+  .og-res-scan-line,
+  .og-lab-particle,
+  .og-lab-status-beacon,
+  .og-lab-scan-sweep,
+  .og-lab-current,
+  .og-lab-globe-aura,
+  .og-lab-globe-wireframe,
+  .og-lab-marker-pulse,
+  .og-lab-viz-bubble,
+  .og-lab-pathway-pulse,
+  .og-res-continuous-particle {
+    animation: none !important;
+  }
+
+  .og-res-methods-progress,
+  .og-lab-pathway-glow,
+  .og-lab-stage {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

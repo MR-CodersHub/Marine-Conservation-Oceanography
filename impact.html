@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard Impact – Explore how marine research, environmental observation, ecosystem stewardship, and conservation awareness support healthier ocean ecosystems." />
+  <title>Impact | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-imp-indicator-card,
+      .og-imp-ecosystem-card,
+      .og-imp-research-node,
+      .og-imp-alt-row {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/impact.css" />
+</head>
+
+<body>
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         Section 1: Impact Hero
+         ================================================================ -->
+    <section id="impact-hero" class="og-imp-hero og-fixed-ocean-section">
+      <div class="og-imp-hero-depth" aria-hidden="true">
+        <span class="og-imp-depth-ring og-imp-depth-ring--1"></span>
+        <span class="og-imp-depth-ring og-imp-depth-ring--2"></span>
+        <span class="og-imp-depth-ring og-imp-depth-ring--3"></span>
+        <span class="og-imp-depth-core"></span>
+      </div>
+
+      <div class="og-imp-hero-inner og-hero-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>OUR OCEAN IMPACT</span>
+        </div>
+
+        <h1 class="og-imp-hero-title">
+          <span class="og-heading-line" style="--h-delay: 0.16s;">Measuring Change.</span>
+          <span class="og-heading-line" style="--h-delay: 0.38s;"><span class="og-text-gradient-reveal">Inspiring Ocean
+              Protection.</span></span>
+        </h1>
+
+        <p class="og-hero-subtitle">
+          Explore the importance of marine research, environmental awareness, and conservation efforts in understanding
+          and supporting healthier ocean ecosystems.
+        </p>
+
+        <div class="og-hero-cta-wrap">
+          <a href="#understanding-impact" class="og-btn og-btn--outline-light">Explore Our Impact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: Understanding Our Impact (Editorial Split Layout)
+         ================================================================ -->
+    <section id="understanding-impact" class="og-imp-section-pad">
+      <div class="og-imp-white-panel">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 og-reveal">
+            <div class="og-imp-split-media">
+              <img
+                src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1200&q=80"
+                alt="Sunlight filtering through clear blue ocean water above a coral reef" loading="lazy" />
+              <div class="og-imp-media-caption">
+                <i class="bi bi-compass" aria-hidden="true"></i>
+                <span>Observation · Documentation · Public Stewardship</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 og-reveal">
+            <div class="og-eyebrow og-eyebrow--dark">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Understanding Our Impact</span>
+            </div>
+            <h2 class="og-section-title-dark">
+              <span class="og-heading-line" style="--h-delay: 0.12s;">Why Ocean Insight</span>
+              <span class="og-heading-line" style="--h-delay: 0.3s;"><span class="og-text-gradient-dark">Shapes
+                  Stewardship</span></span>
+            </h2>
+            <p class="og-imp-lead-text">
+              At OceanGuard, impact begins with clear observation. Before coastal communities or conservation teams can
+              respond to marine change, ecosystems must be understood with scientific care.
+            </p>
+
+            <div class="og-imp-insight-list">
+              <div class="og-imp-insight-item">
+                <span class="og-imp-insight-icon" aria-hidden="true"><i class="bi bi-activity"></i></span>
+                <div>
+                  <h3>Monitoring Ocean Health</h3>
+                  <p>Tracking water clarity, temperature shifts, and habitat conditions helps reveal early signals of
+                    environmental stress.</p>
+                </div>
+              </div>
+
+              <div class="og-imp-insight-item">
+                <span class="og-imp-insight-icon" aria-hidden="true"><i class="bi bi-binoculars"></i></span>
+                <div>
+                  <h3>Scientific Observations</h3>
+                  <p>Consistent field observations turn scattered coastal sightings into structured environmental
+                    understanding.</p>
+                </div>
+              </div>
+
+              <div class="og-imp-insight-item">
+                <span class="og-imp-insight-icon" aria-hidden="true"><i class="bi bi-journal-richtext"></i></span>
+                <div>
+                  <h3>Biodiversity Documentation</h3>
+                  <p>Recording marine species and ecological relationships establishes essential baselines for long-term
+                    habitat care.</p>
+                </div>
+              </div>
+
+              <div class="og-imp-insight-item">
+                <span class="og-imp-insight-icon" aria-hidden="true"><i class="bi bi-globe2"></i></span>
+                <div>
+                  <h3>Conservation Awareness</h3>
+                  <p>Translating research knowledge into accessible insights encourages informed, responsible ocean
+                    stewardship.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: Ocean Impact Indicators (Glassmorphism Dashboard)
+         ================================================================ -->
+    <section id="impact-indicators" class="og-imp-section-pad">
+      <div class="og-imp-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Environmental Lens</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Ocean Impact</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-reveal">Indicators</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Five core environmental indicators that frame how OceanGuard communicates marine health, habitat
+            resilience, and ecological awareness.
+          </p>
+        </div>
+
+        <div class="og-imp-dashboard-grid og-reveal" id="ogImpactDashboard">
+          <!-- Indicator 1 -->
+          <article class="og-imp-indicator-card" style="--ring-progress: 82;">
+            <div class="og-imp-ring-wrap" aria-hidden="true">
+              <svg class="og-imp-ring-svg" viewBox="0 0 120 120">
+                <circle class="og-imp-ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="og-imp-ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="og-imp-ring-center">
+                <i class="bi bi-fish"></i>
+                <span>Focus</span>
+              </div>
+            </div>
+            <h3 class="og-imp-indicator-title">Marine Biodiversity</h3>
+            <p class="og-imp-indicator-desc">Understanding species diversity and ecosystem relationships across coastal
+              and pelagic habitats.</p>
+            <span class="og-imp-indicator-tag">Informational Indicator</span>
+          </article>
+
+          <!-- Indicator 2 -->
+          <article class="og-imp-indicator-card" style="--ring-progress: 76;">
+            <div class="og-imp-ring-wrap" aria-hidden="true">
+              <svg class="og-imp-ring-svg" viewBox="0 0 120 120">
+                <circle class="og-imp-ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="og-imp-ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="og-imp-ring-center">
+                <i class="bi bi-water"></i>
+                <span>Focus</span>
+              </div>
+            </div>
+            <h3 class="og-imp-indicator-title">Coral Reef Health</h3>
+            <p class="og-imp-indicator-desc">Exploring reef conditions, thermal sensitivity, and long-term habitat
+              resilience.</p>
+            <span class="og-imp-indicator-tag">Informational Indicator</span>
+          </article>
+
+          <!-- Indicator 3 -->
+          <article class="og-imp-indicator-card" style="--ring-progress: 70;">
+            <div class="og-imp-ring-wrap" aria-hidden="true">
+              <svg class="og-imp-ring-svg" viewBox="0 0 120 120">
+                <circle class="og-imp-ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="og-imp-ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="og-imp-ring-center">
+                <i class="bi bi-thermometer-half"></i>
+                <span>Focus</span>
+              </div>
+            </div>
+            <h3 class="og-imp-indicator-title">Ocean Conditions</h3>
+            <p class="og-imp-indicator-desc">Observing changes in marine temperature, circulation, and water-column
+              properties.</p>
+            <span class="og-imp-indicator-tag">Informational Indicator</span>
+          </article>
+
+          <!-- Indicator 4 -->
+          <article class="og-imp-indicator-card" style="--ring-progress: 78;">
+            <div class="og-imp-ring-wrap" aria-hidden="true">
+              <svg class="og-imp-ring-svg" viewBox="0 0 120 120">
+                <circle class="og-imp-ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="og-imp-ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="og-imp-ring-center">
+                <i class="bi bi-tree"></i>
+                <span>Focus</span>
+              </div>
+            </div>
+            <h3 class="og-imp-indicator-title">Coastal Ecosystems</h3>
+            <p class="og-imp-indicator-desc">Understanding mangrove, estuary, and shoreline environments that shelter
+              marine life.</p>
+            <span class="og-imp-indicator-tag">Informational Indicator</span>
+          </article>
+
+          <!-- Indicator 5 -->
+          <article class="og-imp-indicator-card" style="--ring-progress: 74;">
+            <div class="og-imp-ring-wrap" aria-hidden="true">
+              <svg class="og-imp-ring-svg" viewBox="0 0 120 120">
+                <circle class="og-imp-ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="og-imp-ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="og-imp-ring-center">
+                <i class="bi bi-shield-exclamation"></i>
+                <span>Focus</span>
+              </div>
+            </div>
+            <h3 class="og-imp-indicator-title">Marine Pollution</h3>
+            <p class="og-imp-indicator-desc">Monitoring awareness of plastic waste, runoff, and ocean contamination
+              concerns.</p>
+            <span class="og-imp-indicator-tag">Informational Indicator</span>
+          </article>
+        </div>
+
+        <p class="og-imp-disclaimer text-center mb-0">
+          Note: Indicators represent thematic areas of environmental study rather than verified project metrics or
+          empirical scores.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Impact Through Research (Interactive Hub Storytelling)
+         ================================================================ -->
+    <section id="impact-research" class="og-imp-section-pad">
+      <div class="og-imp-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research Storytelling</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Impact Through</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-dark">Research</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Select any research pillar below to explore how structured inquiry builds clearer understanding of marine
+            environments.
+          </p>
+        </div>
+
+        <div class="og-imp-research-hub og-reveal">
+          <div class="og-imp-research-visual">
+            <img
+              src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1100&q=80"
+              alt="Marine researcher observing underwater reef environment" loading="lazy" />
+            <div class="og-imp-research-overlay">
+              <span class="og-imp-research-badge" id="ogResearchPillarBadge">01 · Field Observation</span>
+              <h3 id="ogResearchPillarTitle">Marine Ecosystem Observations</h3>
+              <p id="ogResearchPillarDesc">
+                Direct underwater and coastal observations capture how species interact with reefs, currents, and
+                seasonal habitat shifts.
+              </p>
+            </div>
+          </div>
+
+          <div class="og-imp-research-nodes" role="tablist" aria-label="Research Impact Pillars">
+            <button type="button" class="og-imp-research-node is-active" role="tab" aria-selected="true"
+              data-pillar="observations">
+              <span class="og-imp-node-num">01</span>
+              <span class="og-imp-node-body">
+                <strong>Marine Ecosystem Observations</strong>
+                <small>Tracking habitat interactions and underwater conditions</small>
+              </span>
+              <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="og-imp-research-node" role="tab" aria-selected="false"
+              data-pillar="biodiversity">
+              <span class="og-imp-node-num">02</span>
+              <span class="og-imp-node-body">
+                <strong>Biodiversity Documentation</strong>
+                <small>Cataloging species richness and ecological roles</small>
+              </span>
+              <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="og-imp-research-node" role="tab" aria-selected="false"
+              data-pillar="monitoring">
+              <span class="og-imp-node-num">03</span>
+              <span class="og-imp-node-body">
+                <strong>Oceanographic Monitoring</strong>
+                <small>Observing temperature, salinity, and current dynamics</small>
+              </span>
+              <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="og-imp-research-node" role="tab" aria-selected="false"
+              data-pillar="interpretation">
+              <span class="og-imp-node-num">04</span>
+              <span class="og-imp-node-body">
+                <strong>Environmental Data Interpretation</strong>
+                <small>Connecting raw marine signals to ecosystem context</small>
+              </span>
+              <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="og-imp-research-node" role="tab" aria-selected="false" data-pillar="sharing">
+              <span class="og-imp-node-num">05</span>
+              <span class="og-imp-node-body">
+                <strong>Scientific Knowledge Sharing</strong>
+                <small>Making ocean insights accessible to communities</small>
+              </span>
+              <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Ecosystems That Matter (Asymmetric Photographic Grid)
+         ================================================================ -->
+    <section id="ecosystems-matter" class="og-imp-ecosystems-section og-fixed-ocean-section-alt">
+      <div class="og-imp-ecosystems-inner">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Marine Environments</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Ecosystems That</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-reveal">Matter</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Four interconnected marine environments whose stability underpins global ocean biodiversity and coastal
+            resilience.
+          </p>
+        </div>
+
+        <div class="og-imp-eco-grid og-reveal">
+          <!-- Card 1: Coral Reefs (Large Feature) -->
+          <article class="og-imp-ecosystem-card og-imp-eco--featured">
+            <img
+              src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1200&q=80"
+              alt="Vibrant coral reef ecosystem with tropical marine fish" class="og-imp-eco-img" loading="lazy" />
+            <div class="og-imp-eco-overlay" aria-hidden="true"></div>
+            <div class="og-imp-eco-body">
+              <span class="og-imp-eco-importance">Importance: High-biodiversity marine nurseries &amp; wave buffers</span>
+              <h3>Coral Reefs</h3>
+              <p>Biodiversity-rich habitats that support marine life, shelter juvenile fish, and protect adjacent
+                coastlines from wave energy.</p>
+              <a href="initiatives.html#ecosystems" class="og-imp-eco-link">
+                <span>Explore Marine Ecosystems</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Mangrove Forests -->
+          <article class="og-imp-ecosystem-card">
+            <img
+              src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=1000&q=80"
+              alt="Coastal mangrove roots submerged in clear shoreline water" class="og-imp-eco-img" loading="lazy" />
+            <div class="og-imp-eco-overlay" aria-hidden="true"></div>
+            <div class="og-imp-eco-body">
+              <span class="og-imp-eco-importance">Importance: Shoreline stabilization &amp; natural filtration</span>
+              <h3>Mangrove Forests</h3>
+              <p>Coastal ecosystems that support biodiversity, trap sediment, and strengthen shoreline stability between
+                land and sea.</p>
+              <a href="initiatives.html#ecosystems" class="og-imp-eco-link">
+                <span>Explore Marine Ecosystems</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Open Oceans -->
+          <article class="og-imp-ecosystem-card">
+            <img
+              src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=1000&q=80"
+              alt="Deep blue open ocean water illuminated by surface light" class="og-imp-eco-img" loading="lazy" />
+            <div class="og-imp-eco-overlay" aria-hidden="true"></div>
+            <div class="og-imp-eco-body">
+              <span class="og-imp-eco-importance">Importance: Global climate &amp; pelagic migration corridors</span>
+              <h3>Open Oceans</h3>
+              <p>Vast marine environments with interconnected ecological systems that regulate heat, oxygen exchange,
+                and pelagic food webs.</p>
+              <a href="initiatives.html#ecosystems" class="og-imp-eco-link">
+                <span>Explore Marine Ecosystems</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Deep-Sea Ecosystems (Wide Bottom) -->
+          <article class="og-imp-ecosystem-card og-imp-eco--wide">
+            <img
+              src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1200&q=80"
+              alt="Deep ocean water column descending into twilight depths" class="og-imp-eco-img" loading="lazy" />
+            <div class="og-imp-eco-overlay" aria-hidden="true"></div>
+            <div class="og-imp-eco-body">
+              <span class="og-imp-eco-importance">Importance: Specialized benthic &amp; twilight-zone biodiversity</span>
+              <h3>Deep-Sea Ecosystems</h3>
+              <p>Unique environments that reveal important aspects of marine biodiversity, deep-water nutrient cycling,
+                and planetary ocean history.</p>
+              <a href="initiatives.html#ecosystems" class="og-imp-eco-link">
+                <span>Explore Marine Ecosystems</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: Understanding Change Over Time (Interactive Illustrative Chart)
+         ================================================================ -->
+    <section id="change-over-time" class="og-imp-section-pad">
+      <div class="og-imp-dark-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Illustrative Data Storytelling</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Understanding Change</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Over
+                Time</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Explore how oceanographic and ecological patterns are visualized across multi-year observation windows.
+          </p>
+        </div>
+
+        <div class="og-imp-chart-shell og-reveal">
+          <div class="og-imp-chart-controls" role="tablist" aria-label="Ocean Trend Topics">
+            <button type="button" class="og-imp-chart-tab is-active" role="tab" aria-selected="true"
+              data-topic="temperature">Sea Surface Temperature</button>
+            <button type="button" class="og-imp-chart-tab" role="tab" aria-selected="false" data-topic="acidity">Ocean
+              Acidity</button>
+            <button type="button" class="og-imp-chart-tab" role="tab" aria-selected="false"
+              data-topic="biodiversity">Biodiversity Observations</button>
+            <button type="button" class="og-imp-chart-tab" role="tab" aria-selected="false"
+              data-topic="coastal">Coastal Ecosystem Changes</button>
+            <button type="button" class="og-imp-chart-tab" role="tab" aria-selected="false"
+              data-topic="pollution">Marine Pollution Trends</button>
+          </div>
+
+          <div class="og-imp-chart-panel">
+            <div class="og-imp-chart-meta">
+              <div>
+                <span class="og-imp-sample-badge">Illustrative Sample Data</span>
+                <h3 id="ogChartTitle">Sea Surface Temperature Pattern</h3>
+                <p id="ogChartSummary">
+                  Illustrative curve showing how gradual upper-ocean warming can influence thermal stress windows across
+                  sensitive reef and coastal zones.
+                </p>
+              </div>
+              <div class="og-imp-chart-legend">
+                <span class="og-imp-legend-dot"></span>
+                <span id="ogChartUnit">Relative Illustrative Index</span>
+              </div>
+            </div>
+
+            <div class="og-imp-svg-wrap">
+              <svg id="ogTrendChart" class="og-imp-chart-svg" viewBox="0 0 760 280" role="img"
+                aria-labelledby="ogChartTitle ogChartSummary">
+                <defs>
+                  <linearGradient id="ogChartAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#56ccf2" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#56ccf2" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal Grid Lines -->
+                <g class="og-imp-chart-grid">
+                  <line x1="56" y1="36" x2="728" y2="36" />
+                  <line x1="56" y1="92" x2="728" y2="92" />
+                  <line x1="56" y1="148" x2="728" y2="148" />
+                  <line x1="56" y1="204" x2="728" y2="204" />
+                  <line x1="56" y1="238" x2="728" y2="238" />
+                </g>
+                <!-- Y Axis Labels -->
+                <g class="og-imp-chart-axis" id="ogChartYLabels">
+                  <text x="44" y="40" text-anchor="end">High</text>
+                  <text x="44" y="152" text-anchor="end">Mid</text>
+                  <text x="44" y="242" text-anchor="end">Low</text>
+                </g>
+                <!-- X Axis Labels -->
+                <g class="og-imp-chart-axis">
+                  <text x="64" y="264" text-anchor="middle">Year 1</text>
+                  <text x="196" y="264" text-anchor="middle">Year 2</text>
+                  <text x="328" y="264" text-anchor="middle">Year 3</text>
+                  <text x="460" y="264" text-anchor="middle">Year 4</text>
+                  <text x="592" y="264" text-anchor="middle">Year 5</text>
+                  <text x="720" y="264" text-anchor="middle">Year 6</text>
+                </g>
+                <!-- Area + Line + Points -->
+                <path id="ogChartArea" class="og-imp-chart-area" d="" fill="url(#ogChartAreaGrad)" />
+                <path id="ogChartLine" class="og-imp-chart-line" d="" fill="none" />
+                <g id="ogChartPoints" class="og-imp-chart-points"></g>
+              </svg>
+            </div>
+
+            <p class="og-imp-disclaimer mb-0">
+              Disclaimer: Curves and index positions shown above are illustrative sample visualizations created to
+              explain environmental concepts, not actual OceanGuard field measurements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 7: Conservation and Community Awareness (Alternating Layout)
+         ================================================================ -->
+    <section id="community-awareness" class="og-imp-section-pad">
+      <div class="og-imp-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Shared Stewardship</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Conservation &amp;</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Community
+                Awareness</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Connecting scientific understanding with everyday coastal responsibility and collaborative ocean education.
+          </p>
+        </div>
+
+        <div class="og-imp-alt-list">
+          <!-- Row 1 -->
+          <article class="og-imp-alt-row og-reveal">
+            <div class="og-imp-alt-media">
+              <img
+                src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=1000&q=80"
+                alt="Clear coastal waves and sunlit shoreline ecosystem" loading="lazy" />
+            </div>
+            <div class="og-imp-alt-content">
+              <span class="og-imp-alt-tag">Education &amp; Ocean Literacy</span>
+              <h3>Marine Conservation Education &amp; Ocean Awareness</h3>
+              <p>
+                Accessible marine education helps students, coastal residents, and visitors understand how ocean
+                systems work—turning complex oceanography into practical awareness of why reefs, estuaries, and open
+                waters matter.
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 2 (Reversed) -->
+          <article class="og-imp-alt-row og-imp-alt-row--reverse og-reveal">
+            <div class="og-imp-alt-media">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+                alt="Clean sandy shoreline meeting calm ocean water" loading="lazy" />
+            </div>
+            <div class="og-imp-alt-content">
+              <span class="og-imp-alt-tag">Coastal Stewardship</span>
+              <h3>Responsible Coastal Practices &amp; Knowledge Sharing</h3>
+              <p>
+                Reducing single-use plastics, respecting reef habitats during recreation, and sharing local coastal
+                observations empower communities to protect shoreline balance together.
+              </p>
+            </div>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="og-imp-alt-row og-reveal">
+            <div class="og-imp-alt-media">
+              <img
+                src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80"
+                alt="Deep blue ocean swells reflecting sky light" loading="lazy" />
+            </div>
+            <div class="og-imp-alt-content">
+              <span class="og-imp-alt-tag">Collective Care</span>
+              <h3>Collaborative Environmental Responsibility</h3>
+              <p>
+                Healthy oceans depend on shared stewardship across researchers, educators, and everyday citizens working
+                with respect for marine ecosystems.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 8: A Connected Ocean Future (Immersive Continuous Cycle)
+         ================================================================ -->
+    <section id="connected-future" class="og-imp-section-pad">
+      <div class="og-imp-dark-panel og-imp-cycle-panel">
+        <!-- Decorative Underwater Atmosphere & Marine Silhouettes -->
+        <div class="og-imp-cycle-atmosphere" aria-hidden="true">
+          <div class="og-imp-cycle-rays"></div>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--1"></span>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--2"></span>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--3"></span>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--4"></span>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--5"></span>
+          <span class="og-imp-cycle-bubble og-imp-cycle-bubble--6"></span>
+          <svg class="og-imp-cycle-silhouette og-imp-cycle-silhouette--left" viewBox="0 0 180 120" fill="none">
+            <path d="M18 68c28-22 64-28 96-10 14 8 28 20 46 18-14 14-28 20-44 16-24 14-56 10-80-8-8-6-14-10-18-16z"
+              fill="currentColor" />
+            <circle cx="48" cy="60" r="2.5" fill="currentColor" opacity="0.6" />
+          </svg>
+          <svg class="og-imp-cycle-silhouette og-imp-cycle-silhouette--right" viewBox="0 0 160 120" fill="none">
+            <path d="M142 52c-26-20-58-22-86-6-12 7-24 16-38 14 10 12 22 18 36 14 22 14 50 10 72-6 7-5 12-10 16-16z"
+              fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Continuous Cycle</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">A Connected</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Ocean
+                Future</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Research, understanding, awareness, and action form an ongoing marine stewardship loop—each stage
+            strengthening the next.
+          </p>
+        </div>
+
+        <div class="og-imp-cycle-stage" id="ogConnectedCycle">
+          <!-- Orbital SVG Pathways, Flowing Light Trail & Directional Arrows -->
+          <svg class="og-imp-cycle-svg" viewBox="0 0 820 660" aria-hidden="true">
+            <defs>
+              <linearGradient id="ogCycleTrailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#56ccf2" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#a5e8fc" stop-opacity="1" />
+                <stop offset="100%" stop-color="#56ccf2" stop-opacity="0.2" />
+              </linearGradient>
+              <marker id="ogCycleArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6"
+                orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="currentColor" />
+              </marker>
+            </defs>
+
+            <!-- Outer & Inner Sonar Rings -->
+            <circle class="og-imp-cycle-ring-outer" cx="410" cy="330" r="245"></circle>
+            <circle class="og-imp-cycle-ring-inner" cx="410" cy="330" r="158"></circle>
+
+            <!-- Continuous Flowing Light Orbit -->
+            <circle class="og-imp-cycle-flow-ring" cx="410" cy="330" r="215" stroke="url(#ogCycleTrailGrad)"></circle>
+
+            <!-- 4 Curved Quadrant Pathways (Clockwise: Research -> Understanding -> Awareness -> Action -> Research) -->
+            <path id="ogCycleArcResearch" class="og-imp-cycle-arc is-highlighted" data-arc="research"
+              d="M 442 117 A 215 215 0 0 1 623 298" marker-end="url(#ogCycleArrow)"></path>
+            <path id="ogCycleArcUnderstanding" class="og-imp-cycle-arc" data-arc="understanding"
+              d="M 623 362 A 215 215 0 0 1 442 543" marker-end="url(#ogCycleArrow)"></path>
+            <path id="ogCycleArcAwareness" class="og-imp-cycle-arc" data-arc="awareness"
+              d="M 378 543 A 215 215 0 0 1 197 362" marker-end="url(#ogCycleArrow)"></path>
+            <path id="ogCycleArcAction" class="og-imp-cycle-arc" data-arc="action"
+              d="M 197 298 A 215 215 0 0 1 378 117" marker-end="url(#ogCycleArrow)"></path>
+
+            <!-- Radial Spokes from Hub to Each Stage -->
+            <line class="og-imp-cycle-spoke is-highlighted" data-spoke="research" x1="410" y1="220" x2="410" y2="145"></line>
+            <line class="og-imp-cycle-spoke" data-spoke="understanding" x1="520" y1="330" x2="595" y2="330"></line>
+            <line class="og-imp-cycle-spoke" data-spoke="awareness" x1="410" y1="440" x2="410" y2="515"></line>
+            <line class="og-imp-cycle-spoke" data-spoke="action" x1="300" y1="330" x2="225" y2="330"></line>
+
+            <!-- Orbit Data Points -->
+            <circle class="og-imp-cycle-dot" cx="562" cy="178" r="4"></circle>
+            <circle class="og-imp-cycle-dot" cx="562" cy="482" r="4"></circle>
+            <circle class="og-imp-cycle-dot" cx="258" cy="482" r="4"></circle>
+            <circle class="og-imp-cycle-dot" cx="258" cy="178" r="4"></circle>
+          </svg>
+
+          <!-- Central Medallion -->
+          <div class="og-imp-cycle-hub">
+            <div class="og-imp-cycle-hub-glow" aria-hidden="true"></div>
+            <div class="og-imp-cycle-hub-inner">
+              <span class="og-imp-cycle-hub-emblem" aria-hidden="true">
+                <i class="bi bi-compass"></i>
+              </span>
+              <span class="og-imp-cycle-hub-kicker">The Continuous Cycle</span>
+              <h3 class="og-imp-cycle-hub-title">A Connected Ocean Future</h3>
+              <span class="og-imp-cycle-hub-active" id="ogCycleActiveLabel">01 · Research</span>
+            </div>
+          </div>
+
+          <!-- Stage 1: Research (Top) -->
+          <button type="button" class="og-imp-cycle-card og-imp-cycle-card--top is-active" data-cycle="research"
+            style="--c-delay: 0.1s; --float-delay: 0s;">
+            <span class="og-imp-cycle-node-pulse" aria-hidden="true"></span>
+            <div class="og-imp-cycle-card-head">
+              <span class="og-imp-cycle-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+              <span class="og-imp-cycle-step">01 · Stage</span>
+            </div>
+            <h4>Research</h4>
+            <p>Discovering ocean conditions through scientific observation.</p>
+          </button>
+
+          <!-- Stage 2: Understanding (Right) -->
+          <button type="button" class="og-imp-cycle-card og-imp-cycle-card--right" data-cycle="understanding"
+            style="--c-delay: 0.24s; --float-delay: -1.5s;">
+            <span class="og-imp-cycle-node-pulse" aria-hidden="true"></span>
+            <div class="og-imp-cycle-card-head">
+              <span class="og-imp-cycle-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+              <span class="og-imp-cycle-step">02 · Stage</span>
+            </div>
+            <h4>Understanding</h4>
+            <p>Interpreting findings to understand marine ecosystems.</p>
+          </button>
+
+          <!-- Stage 3: Awareness (Bottom) -->
+          <button type="button" class="og-imp-cycle-card og-imp-cycle-card--bottom" data-cycle="awareness"
+            style="--c-delay: 0.38s; --float-delay: -3s;">
+            <span class="og-imp-cycle-node-pulse" aria-hidden="true"></span>
+            <div class="og-imp-cycle-card-head">
+              <span class="og-imp-cycle-icon" aria-hidden="true"><i class="bi bi-megaphone"></i></span>
+              <span class="og-imp-cycle-step">03 · Stage</span>
+            </div>
+            <h4>Awareness</h4>
+            <p>Sharing knowledge and encouraging ocean responsibility.</p>
+          </button>
+
+          <!-- Stage 4: Action (Left) -->
+          <button type="button" class="og-imp-cycle-card og-imp-cycle-card--left" data-cycle="action"
+            style="--c-delay: 0.52s; --float-delay: -4.5s;">
+            <span class="og-imp-cycle-node-pulse" aria-hidden="true"></span>
+            <div class="og-imp-cycle-card-head">
+              <span class="og-imp-cycle-icon" aria-hidden="true"><i class="bi bi-heart-pulse"></i></span>
+              <span class="og-imp-cycle-step">04 · Stage</span>
+            </div>
+            <h4>Action</h4>
+            <p>Supporting informed conservation efforts.</p>
+          </button>
+
+          <!-- Mobile Loop Indicator -->
+          <div class="og-imp-cycle-mobile-loop" aria-hidden="true">
+            <i class="bi bi-arrow-repeat"></i>
+            <span>Continuous Loop: Action informs new Research</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 9: Make a Difference (Closing CTA - Home Page Matched)
+         ================================================================ -->
+    <section id="make-a-difference" class="og-final-cta-section">
+      <div class="og-final-cta-panel og-reveal">
+        <video
+          class="og-final-cta-bg"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1600&q=80"
+          aria-hidden="true"
+        >
+          <source src="components/contact.mp4" type="video/mp4" />
+        </video>
+        <div class="og-final-cta-overlay" aria-hidden="true"></div>
+
+        <div class="og-final-cta-content">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Make a Difference</span>
+          </div>
+          <h2 class="og-final-cta-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Every Insight Can Inspire</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">a Better Ocean
+                Future.</span></span>
+          </h2>
+          <p class="og-final-cta-desc">
+            Understanding our oceans is an important step toward protecting marine environments. Explore opportunities
+            to learn, participate, and support responsible ocean stewardship.
+          </p>
+        </div>
+
+        <div class="og-final-cta-actions">
+          <a href="index.html#research" class="og-btn og-btn--outline-dark">
+            Explore Our Research
+          </a>
+          <a href="index.html#contact" class="og-btn og-btn--dark">
+            Get Involved
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/impact.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard – Marine Conservation and Oceanography Research Platform dedicated to protecting marine biodiversity, restoring coral reefs, and advancing ocean science." />
+  <title>OceanGuard | Marine Conservation &amp; Oceanography Research</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      #ogSplash { display: none !important; }
+      .og-reveal, .og-hero-reveal, .og-heading-line { opacity: 1 !important; filter: none !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+  <!-- Animated Underwater Splash Screen: "The Ocean Awakens" (once per session) -->
+  <div id="ogSplash" class="og-splash" role="status" aria-live="polite" aria-label="Loading OceanGuard">
+    <div class="og-splash-rays" aria-hidden="true"></div>
+    <div class="og-splash-caustics" aria-hidden="true"></div>
+    <div class="og-splash-center-bubble" aria-hidden="true"></div>
+    <div class="og-splash-ripple" aria-hidden="true"></div>
+    <div class="og-splash-ripple og-splash-ripple--delayed" aria-hidden="true"></div>
+    <div class="og-splash-particles" aria-hidden="true">
+      <span style="--sp-x: 18%; --sp-y: 34%; --sp-size: 4px; --sp-dur: 5s;"></span>
+      <span style="--sp-x: 32%; --sp-y: 66%; --sp-size: 5px; --sp-dur: 6s;"></span>
+      <span style="--sp-x: 68%; --sp-y: 28%; --sp-size: 4px; --sp-dur: 5.5s;"></span>
+      <span style="--sp-x: 80%; --sp-y: 62%; --sp-size: 6px; --sp-dur: 6.5s;"></span>
+    </div>
+    <div class="og-splash-bubbles" aria-hidden="true">
+      <span style="--sb-x: 12%; --sb-size: 8px; --sb-dur: 3.4s; --sb-del: 0.1s;"></span>
+      <span style="--sb-x: 24%; --sb-size: 13px; --sb-dur: 3.8s; --sb-del: 0.3s;"></span>
+      <span style="--sb-x: 37%; --sb-size: 7px; --sb-dur: 3.0s; --sb-del: 0.55s;"></span>
+      <span style="--sb-x: 49%; --sb-size: 12px; --sb-dur: 3.5s; --sb-del: 0.15s;"></span>
+      <span style="--sb-x: 62%; --sb-size: 15px; --sb-dur: 4.1s; --sb-del: 0.45s;"></span>
+      <span style="--sb-x: 74%; --sb-size: 9px; --sb-dur: 3.2s; --sb-del: 0.25s;"></span>
+      <span style="--sb-x: 86%; --sb-size: 12px; --sb-dur: 3.6s; --sb-del: 0.5s;"></span>
+      <span style="--sb-x: 93%; --sb-size: 7px; --sb-dur: 2.9s; --sb-del: 0.35s;"></span>
+    </div>
+    <div class="og-splash-content">
+      <div class="og-splash-brand">
+        <span class="og-brand-mark og-splash-mark" aria-hidden="true">
+          <img src="components/logo.png" alt="" class="og-brand-logo-img" />
+        </span>
+        <span class="og-splash-title">OceanGuard</span>
+      </div>
+      <p class="og-splash-tagline">
+        <span class="og-splash-tagline-line" style="--st-del: 1.35s;">Protecting Our Oceans,</span>
+        <span class="og-splash-tagline-line" style="--st-del: 1.65s;">Preserving Our Future.</span>
+      </p>
+      <div class="og-splash-progress" aria-hidden="true">
+        <div class="og-splash-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || sessionStorage.getItem('oceanguard-splash-seen') === '1') {
+        var el = document.getElementById('ogSplash');
+        if (el) el.style.display = 'none';
+      }
+    })();
+  </script>
+
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+           Section 1: Header / Hero Introduction (Fixed Underwater Image)
+           ================================================================ -->
+    <section id="hero" class="og-hero og-fixed-ocean-section">
+      <div class="og-hero-header og-hero-reveal">
+        <div class="og-eyebrow og-eyebrow--light">
+          <span class="og-eyebrow-dot" aria-hidden="true"></span>
+          <span>Marine Conservation &amp; Oceanography</span>
+        </div>
+        <h1 class="og-hero-title">
+          <span class="og-heading-line" style="--h-delay: 0.2s;">Protecting Our Oceans</span>
+          <span class="og-heading-line" style="--h-delay: 0.48s;">Through <span class="og-text-gradient-reveal">Science &amp; Conservation</span></span>
+        </h1>
+        <p class="og-hero-subtitle">
+          OceanGuard unites oceanographers, marine biologists, and coastal communities to monitor ecosystems, restore
+          coral reefs, and safeguard marine life.
+        </p>
+        <div class="og-hero-cta-wrap">
+          <a href="#initiatives" class="og-btn og-btn--outline-light">Explore Initiatives</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Separate Underwater Video Section
+           ================================================================ -->
+    <section class="og-video-section" aria-label="Underwater marine life video showcase">
+      <div class="og-video-intro og-reveal">
+        <p class="og-video-quote">
+          <span class="og-quote-line" style="--line-delay: 0.05s;">
+            “The ocean is not just <span class="og-quote-highlight">our home</span>.
+          </span>
+          <span class="og-quote-line" style="--line-delay: 0.22s;">
+            It is <span class="og-quote-highlight og-quote-underline">our responsibility</span>.”
+          </span>
+        </p>
+        <p class="og-video-subquote">
+          Discover the beauty beneath the waves and the importance of protecting our blue planet.
+        </p>
+      </div>
+
+      <div class="og-hero-media-frame og-reveal">
+        <video class="og-bg-video" autoplay muted loop playsinline
+          poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80"
+          aria-label="Underwater marine life and coral reef habitat footage">
+          <source src="components/home.mp4" type="video/mp4" />
+        </video>
+        <div class="og-hero-media-overlay" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Section 2: About OceanGuard (Same Fixed Underwater Image)
+           ================================================================ -->
+    <section id="about" class="og-about og-fixed-ocean-section">
+      <div class="og-about-container og-reveal">
+        <div class="row align-items-start gy-4">
+          <div class="col-lg-5">
+            <div class="og-eyebrow og-eyebrow--light">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>About</span>
+            </div>
+            <h2 class="og-about-heading">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">The Heart of Ocean</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;">Conservation &amp; Research</span>
+            </h2>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1">
+            <p class="og-about-copy">
+              At OceanGuard, we believe protecting the ocean requires more than observation—it demands rigorous
+              scientific research, long-term habitat stewardship, and open collaboration across coastal ecosystems. Our
+              multidisciplinary teams study marine biodiversity, ocean chemistry, and reef resilience to guide effective
+              conservation action.
+            </p>
+            <p class="og-about-copy">
+              From shallow coral nurseries to deep-water acoustic and thermal monitoring stations, our field programs
+              generate actionable insights that help communities, policymakers, and conservationists protect vulnerable
+              marine species and restore ocean health.
+            </p>
+            <a href="#research" class="og-btn og-btn--outline-light">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="og-photo-credit">OceanGuard Field Archive</div>
+    </section>
+
+    <!-- ================================================================
+           Section 3: Our Ocean Initiatives
+           ================================================================ -->
+    <section id="initiatives" class="og-initiatives-section">
+      <div class="og-initiatives-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>What We Do</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Our Ocean</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Initiatives</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            From coral reef restoration and biodiversity surveys to ocean pollution tracking, we lead science-driven
+            programs built for lasting marine protection.
+          </p>
+        </div>
+
+        <div class="og-initiatives-grid og-reveal">
+          <!-- Card 1 -->
+          <article class="og-initiative-card">
+            <img src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=900&q=80"
+              alt="Sea turtle swimming over a coral reef" class="og-initiative-card-img" loading="lazy" />
+            <div class="og-initiative-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-initiative-card-title">Marine Biodiversity</h3>
+            <p class="og-initiative-card-desc">
+              Protecting ocean species and preserving their natural habitats across coastal and pelagic ecosystems.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="og-initiative-card">
+            <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=900&q=80"
+              alt="Healthy coral reef ecosystem underwater" class="og-initiative-card-img" loading="lazy" />
+            <div class="og-initiative-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-initiative-card-title">Coral Reef Restoration</h3>
+            <p class="og-initiative-card-desc">
+              Restoring damaged reef ecosystems through coral nurseries, thermal resilience studies, and active reef
+              care.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="og-initiative-card">
+            <img src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=900&q=80"
+              alt="Deep blue ocean water column" class="og-initiative-card-img" loading="lazy" />
+            <div class="og-initiative-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-initiative-card-title">Ocean Pollution Monitoring</h3>
+            <p class="og-initiative-card-desc">
+              Tracking marine pollution, microplastics, and water quality indicators to support cleaner oceans.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="og-initiative-card">
+            <img src="https://images.unsplash.com/photo-1682686581030-7fa4ea2b96c3?auto=format&fit=crop&w=900&q=80"
+              alt="Underwater researcher exploring marine environment" class="og-initiative-card-img" loading="lazy" />
+            <div class="og-initiative-card-overlay" aria-hidden="true"></div>
+            <h3 class="og-initiative-card-title">Marine Research &amp; Discovery</h3>
+            <p class="og-initiative-card-desc">
+              Advancing scientific understanding of ocean environments through oceanographic expeditions and open data.
+            </p>
+          </article>
+        </div>
+
+        <div class="og-initiatives-bottom og-reveal">
+          <p class="og-initiatives-bottom-text">
+            From reef restoration labs to deep-ocean acoustic arrays, OceanGuard connects field science with community
+            action to defend marine life year-round.
+          </p>
+          <a href="#research" class="og-btn og-btn--dark">See All Initiatives</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Section 4: Ocean Impact Statistics
+           ================================================================ -->
+    <section id="impact" class="og-stats-section og-fixed-ocean-section-alt">
+      <div class="og-stats-container og-reveal">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-4">
+            <div class="og-eyebrow og-eyebrow--light">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Sample Metrics</span>
+            </div>
+            <h2 class="og-stats-heading">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">A Growing Footprint</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;">in <span class="og-text-gradient-reveal">Ocean Science</span></span>
+            </h2>
+            <p class="og-stats-sample-note">
+              Sample placeholder figures shown for layout demonstration until live project data is connected.
+            </p>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="og-stats-cards">
+              <div class="og-stat-card">
+                <div class="og-stat-number">120+</div>
+                <div class="og-stat-label">Marine Research Projects</div>
+                <p class="og-stat-desc">
+                  Sample count representing ongoing field studies across reef ecology, ocean temperature, and marine
+                  species monitoring.
+                </p>
+              </div>
+
+              <div class="og-stat-card">
+                <div class="og-stat-number">35+</div>
+                <div class="og-stat-label">Conservation Initiatives</div>
+                <p class="og-stat-desc">
+                  Sample count representing collaborative habitat protection, coastal restoration, and pollution
+                  reduction programs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Section 5: Featured Ocean Research
+           ================================================================ -->
+    <section id="research" class="og-research-section og-fixed-ocean-section-alt">
+      <div class="og-research-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Research &amp; Fieldwork</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Ocean Research &amp;</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Discoveries</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Explore sample oceanographic studies, ecological assessments, and marine monitoring programs led by
+            OceanGuard researchers.
+          </p>
+        </div>
+
+        <div class="og-research-list og-reveal">
+          <!-- Row 1 -->
+          <article class="og-research-row">
+            <div class="og-research-thumb">
+              <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=600&q=80"
+                alt="Coral reef ecosystem under assessment" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="og-research-title">Coral Reef Health Assessment</h3>
+              <p class="og-research-desc">
+                Longitudinal photogrammetry and bleaching resilience surveys across tropical and subtropical reef
+                systems.
+              </p>
+              <button type="button" class="og-research-readmore js-view-research" data-research-id="coral-reef">
+                Read More
+              </button>
+            </div>
+            <div class="og-research-meta">
+              <strong>Sample Study</strong>
+              <span>Field Monitoring</span>
+            </div>
+            <div>
+              <button type="button" class="og-btn og-btn--white js-view-research" data-research-id="coral-reef">
+                View Research
+              </button>
+            </div>
+          </article>
+
+          <!-- Row 2 -->
+          <article class="og-research-row">
+            <div class="og-research-thumb">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80"
+                alt="Deep-sea marine organism in dark ocean water" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="og-research-title">Deep-Sea Biodiversity Study</h3>
+              <p class="og-research-desc">
+                Acoustic and ROV-assisted observation mapping benthic habitats and deep-water species distributions.
+              </p>
+              <button type="button" class="og-research-readmore js-view-research" data-research-id="deep-sea">
+                Read More
+              </button>
+            </div>
+            <div class="og-research-meta">
+              <strong>Sample Study</strong>
+              <span>Pelagic &amp; Benthic</span>
+            </div>
+            <div>
+              <button type="button" class="og-btn og-btn--white js-view-research" data-research-id="deep-sea">
+                View Research
+              </button>
+            </div>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="og-research-row">
+            <div class="og-research-thumb">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+                alt="Ocean surface waves and coastal current boundary" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="og-research-title">Ocean Temperature &amp; Climate Research</h3>
+              <p class="og-research-desc">
+                Tracking sea surface warming trends, thermocline shifts, and dissolved oxygen across coastal currents.
+              </p>
+              <button type="button" class="og-research-readmore js-view-research" data-research-id="climate-temp">
+                Read More
+              </button>
+            </div>
+            <div class="og-research-meta">
+              <strong>Sample Study</strong>
+              <span>Sensor Arrays</span>
+            </div>
+            <div>
+              <button type="button" class="og-btn og-btn--white js-view-research" data-research-id="climate-temp">
+                View Research
+              </button>
+            </div>
+          </article>
+
+          <!-- Row 4 -->
+          <article class="og-research-row">
+            <div class="og-research-thumb">
+              <img src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=600&q=80"
+                alt="Clear blue underwater column for pollution sampling" loading="lazy" />
+            </div>
+            <div>
+              <h3 class="og-research-title">Marine Plastic Pollution Analysis</h3>
+              <p class="og-research-desc">
+                Sampling microplastic concentrations and surface debris pathways to inform coastal cleanup strategies.
+              </p>
+              <button type="button" class="og-research-readmore js-view-research" data-research-id="plastic-analysis">
+                Read More
+              </button>
+            </div>
+            <div class="og-research-meta">
+              <strong>Sample Study</strong>
+              <span>Water Quality</span>
+            </div>
+            <div>
+              <button type="button" class="og-btn og-btn--white js-view-research" data-research-id="plastic-analysis">
+                View Research
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Section 5B: Explore Our Blue Planet
+           ================================================================ -->
+    <section id="blue-planet" class="og-blue-planet-section">
+      <div class="og-blue-planet-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Discover the Ocean</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Explore the Wonders</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;">Beneath the <span class="og-text-gradient-reveal">Waves</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Discover the extraordinary habitats, marine species, and underwater environments that make our oceans
+            essential to life on Earth.
+          </p>
+        </div>
+
+        <div class="og-habitats-grid og-reveal">
+          <!-- Habitat 1 -->
+          <article class="og-habitat-card" style="--card-delay: 0.05s;">
+            <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=900&q=80"
+              alt="Vibrant coral reef ecosystem underwater" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Coral Reef Ecosystems</h3>
+              <p class="og-habitat-card-desc">
+                Explore vibrant coral habitats and the diverse marine life they support.
+              </p>
+            </div>
+          </article>
+
+          <!-- Habitat 2 -->
+          <article class="og-habitat-card" style="--card-delay: 0.14s;">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
+              alt="Deep-sea underwater marine environment" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Deep Sea Discoveries</h3>
+              <p class="og-habitat-card-desc">
+                Discover mysterious deep-ocean environments and fascinating species.
+              </p>
+            </div>
+          </article>
+
+          <!-- Habitat 3 -->
+          <article class="og-habitat-card" style="--card-delay: 0.23s;">
+            <img src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=900&q=80"
+              alt="Coastal mangrove forest roots and clear water" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Mangrove Forests</h3>
+              <p class="og-habitat-card-desc">
+                Learn how coastal mangroves protect marine biodiversity and shorelines.
+              </p>
+            </div>
+          </article>
+
+          <!-- Habitat 4 -->
+          <article class="og-habitat-card" style="--card-delay: 0.32s;">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=900&q=80"
+              alt="Open ocean pelagic marine life" class="og-habitat-card-img" loading="lazy" />
+            <div class="og-habitat-card-overlay" aria-hidden="true"></div>
+            <div class="og-habitat-card-body">
+              <h3 class="og-habitat-card-title">Open Ocean Life</h3>
+              <p class="og-habitat-card-desc">
+                Discover the marine species that inhabit the vast open ocean.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="og-blue-planet-cta og-reveal">
+          <a href="marine-ecosystems.html" class="og-btn og-btn--outline-light">
+            Explore Marine Ecosystems
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+           Section 6: Testimonials / Community Voices
+           ================================================================ -->
+    <section id="voices" class="og-testimonials-section">
+      <div class="og-testimonials-panel og-reveal">
+        <div class="row align-items-start gy-4">
+          <div class="col-lg-4">
+            <div class="og-eyebrow og-eyebrow--dark">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Community Voices</span>
+            </div>
+            <h2 class="og-testimonials-heading">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">Voices for</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Our Oceans</span></span>
+            </h2>
+          </div>
+
+          <div class="col-lg-7 offset-lg-1">
+            <blockquote class="mb-0" aria-live="polite">
+              <p id="ogQuoteHeadline" class="og-testimonial-quote">
+                “Open oceanographic data turns local conservation into measurable global progress.”
+              </p>
+              <p id="ogQuoteDetail" class="og-testimonial-detail">
+                Collaborative reef monitoring and transparent field reporting help coastal teams respond faster to
+                warming events and habitat shifts.
+              </p>
+            </blockquote>
+
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+              <div>
+                <div id="ogQuoteAuthor" class="og-testimonial-author">Dr. Elena Vance (Sample Quote)</div>
+                <div id="ogQuoteRole" class="og-testimonial-role">Marine Ecologist &amp; Coastal Advisor</div>
+              </div>
+
+              <div class="og-testimonial-controls">
+                <button type="button" id="ogPrevTestimonial" class="og-circle-btn"
+                  aria-label="Previous community voice">
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="ogNextTestimonial" class="og-circle-btn" aria-label="Next community voice">
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ================================================================
+           Section 8: Final CTA
+           ================================================================ -->
+    <section id="contact" class="og-final-cta-section">
+      <div class="og-final-cta-panel og-reveal">
+        <video
+          class="og-final-cta-bg"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1600&q=80"
+          aria-hidden="true"
+        >
+          <source src="components/contact.mp4" type="video/mp4" />
+        </video>
+        <div class="og-final-cta-overlay" aria-hidden="true"></div>
+
+        <div class="og-final-cta-content">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Contact</span>
+          </div>
+          <h2 class="og-final-cta-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Ready to Protect</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Our Oceans?</span></span>
+          </h2>
+          <p class="og-final-cta-desc">
+            Whether you are a marine researcher, educator, or ocean advocate, join OceanGuard's conservation programs,
+            field expeditions, and community initiatives.
+          </p>
+        </div>
+
+        <div class="og-final-cta-actions">
+          <a href="mailto:research@oceanguard.org" class="og-btn og-btn--outline-dark">
+            Contact Our Team
+          </a>
+          <a href="#newsletter" class="og-btn og-btn--dark">
+            Get Involved
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Research Detail Modal -->
+  <div class="modal fade og-modal" id="ogResearchModal" tabindex="-1" aria-labelledby="ogResearchModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ogResearchModalTitle">Research Overview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="ogResearchModalMeta" class="small text-info mb-2"></p>
+          <p id="ogResearchModalBody" class="mb-0 text-white-50"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="og-btn og-btn--outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Main Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

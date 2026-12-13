@@ -1,0 +1,846 @@
+/* ==========================================================================
+   OceanGuard – Motion & Accessibility Fallbacks
+   Subtle scroll-reveal transitions + reduced-motion & reduced-transparency.
+   ========================================================================== */
+
+/* ==========================================================================
+   Animated Underwater Splash Screen – "The Ocean Awakens"
+   ========================================================================== */
+.og-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 20%, #0e4378 0%, #051830 50%, #020b17 100%);
+  color: #ffffff;
+  overflow: hidden;
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.78s ease,
+              visibility 0.78s ease;
+}
+
+.og-splash--hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: brightness(1.25);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.og-splash-rays {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 90%;
+  background:
+    conic-gradient(
+      from 165deg at 50% 0%,
+      transparent 0deg,
+      rgba(125, 211, 252, 0.14) 12deg,
+      transparent 26deg,
+      rgba(86, 204, 242, 0.1) 42deg,
+      transparent 58deg
+    );
+  filter: blur(20px);
+  pointer-events: none;
+  animation: ogSplashRays 6s ease-in-out infinite alternate;
+}
+
+.og-splash-caustics {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 24% at 35% 32%, rgba(86, 204, 242, 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 22% at 68% 48%, rgba(165, 243, 252, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  animation: ogSplashCaustics 5s ease-in-out infinite alternate;
+}
+
+@keyframes ogSplashCaustics {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateY(10px) scale(1.06);
+  }
+}
+
+@keyframes ogSplashRays {
+  0% {
+    opacity: 0.6;
+    transform: translateX(-2.5%) scale(1);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateX(2.5%) scale(1.05);
+  }
+}
+
+/* Central Translucent Water Bubble framing the Logo */
+.og-splash-center-bubble {
+  position: absolute;
+  width: min(300px, 74vw);
+  height: min(300px, 74vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(165, 243, 252, 0.08) 32%,
+    rgba(86, 204, 242, 0.03) 68%,
+    rgba(86, 204, 242, 0.14) 100%
+  );
+  border: 1px solid rgba(186, 242, 255, 0.28);
+  box-shadow:
+    inset 0 2px 14px rgba(255, 255, 255, 0.22),
+    0 0 48px rgba(86, 204, 242, 0.16);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.55);
+  animation: ogSplashCenterBubble 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+@keyframes ogSplashCenterBubble {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.og-splash-ripple {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  box-shadow: 0 0 36px rgba(86, 204, 242, 0.16);
+  pointer-events: none;
+  opacity: 0;
+  animation: ogSplashRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.95s infinite;
+}
+
+.og-splash-ripple--delayed {
+  animation-delay: 1.9s;
+}
+
+@keyframes ogSplashRipple {
+  0% {
+    opacity: 0.62;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+.og-splash-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.og-splash-particles span {
+  position: absolute;
+  left: var(--sp-x, 50%);
+  top: var(--sp-y, 50%);
+  width: var(--sp-size, 4px);
+  height: var(--sp-size, 4px);
+  border-radius: 50%;
+  background: rgba(165, 243, 252, 0.78);
+  box-shadow: 0 0 10px rgba(86, 204, 242, 0.65);
+  animation: ogAmbientParticleDrift var(--sp-dur, 5.5s) ease-in-out infinite alternate;
+}
+
+.og-splash-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.og-splash-bubbles span {
+  position: absolute;
+  bottom: -24px;
+  left: var(--sb-x, 50%);
+  width: var(--sb-size, 10px);
+  height: var(--sb-size, 10px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(86, 204, 242, 0.28));
+  border: 1px solid rgba(186, 242, 255, 0.45);
+  animation: ogSplashBubbleUp var(--sb-dur, 3.2s) ease-in var(--sb-del, 0s) infinite;
+}
+
+@keyframes ogSplashBubbleUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95vh) scale(1.1);
+  }
+}
+
+.og-splash-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+}
+
+.og-splash-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.9) translateY(10px);
+  animation: ogSplashLogoReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+
+.og-splash-mark {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 0 20px rgba(86, 204, 242, 0.35);
+}
+
+.og-splash-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 26px rgba(86, 204, 242, 0.55);
+}
+
+.og-splash-tagline {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0 0 26px;
+}
+
+.og-splash-tagline-line {
+  display: block;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(12px);
+  animation: ogSplashTagline 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--st-del, 1.35s) forwards;
+}
+
+@keyframes ogSplashLogoReveal {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ogSplashTagline {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.og-splash-progress {
+  width: 210px;
+  height: 3px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.og-splash-progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #56ccf2 0%, #a5f3fc 100%);
+  box-shadow: 0 0 12px rgba(86, 204, 242, 0.65);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: ogSplashLoad 2.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes ogSplashLoad {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveals, Cinematic Text Blur-to-Sharp & Card Staggers
+   ========================================================================== */
+.og-reveal,
+.og-hero-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(26px);
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.og-reveal.is-visible,
+.og-hero-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Line-by-line Slow-Motion Heading Reveal */
+.og-heading-line {
+  display: block;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(30px);
+  transition: opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--h-delay, 0.14s),
+              filter 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--h-delay, 0.14s),
+              transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--h-delay, 0.14s);
+}
+
+.og-reveal.is-visible .og-heading-line,
+.og-hero-reveal.is-visible .og-heading-line {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Highlighted Ocean-Blue Gradient Text */
+.og-text-gradient-reveal {
+  background: linear-gradient(120deg, #ffffff 0%, #a5f3fc 48%, #56ccf2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.og-text-gradient-dark,
+[data-theme="light"] .og-research-panel .og-text-gradient-reveal,
+[data-theme="light"] .og-blue-planet-panel .og-text-gradient-reveal {
+  background: linear-gradient(120deg, #061529 0%, #0d4377 50%, #155c99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Video Showcase Frame Scale Entrance */
+.og-hero-media-frame.og-reveal {
+  transform: translateY(28px) scale(0.95);
+  transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.og-hero-media-frame.og-reveal.is-visible {
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered Child Elements inside Revealed Sections */
+.og-reveal .og-eyebrow,
+.og-hero-reveal .og-eyebrow,
+.og-hero-reveal .og-hero-subtitle,
+.og-hero-reveal .og-hero-cta-wrap,
+.og-reveal .og-about-copy,
+.og-reveal .og-section-subtitle-dark,
+.og-reveal .og-section-subtitle-light,
+.og-reveal .og-stats-sample-note,
+.og-reveal .og-newsletter-desc,
+.og-reveal .og-final-cta-desc {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(20px);
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.og-reveal.is-visible .og-eyebrow,
+.og-hero-reveal.is-visible .og-eyebrow {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: 0.06s;
+}
+
+.og-hero-reveal.is-visible .og-hero-subtitle {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: 0.78s;
+}
+
+.og-hero-reveal.is-visible .og-hero-cta-wrap {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: 1.02s;
+}
+
+.og-reveal.is-visible .og-about-copy,
+.og-reveal.is-visible .og-section-subtitle-dark,
+.og-reveal.is-visible .og-section-subtitle-light,
+.og-reveal.is-visible .og-stats-sample-note,
+.og-reveal.is-visible .og-newsletter-desc,
+.og-reveal.is-visible .og-final-cta-desc {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: 0.52s;
+}
+
+/* Staggered Card Entrances (Initiatives, Stats, Research Rows, Habitats) */
+.og-initiatives-grid .og-initiative-card,
+.og-stats-container .og-stat-card,
+.og-research-list .og-research-row,
+.og-habitats-grid .og-habitat-card {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(28px) scale(0.95);
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.og-initiatives-grid.is-visible .og-initiative-card,
+.og-stats-container.is-visible .og-stat-card,
+.og-research-list.is-visible .og-research-row,
+.og-habitats-grid.is-visible .og-habitat-card {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.og-initiatives-grid.is-visible .og-initiative-card:nth-child(1),
+.og-stats-container.is-visible .og-stat-card:nth-child(1),
+.og-research-list.is-visible .og-research-row:nth-child(1),
+.og-habitats-grid.is-visible .og-habitat-card:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.og-initiatives-grid.is-visible .og-initiative-card:nth-child(2),
+.og-stats-container.is-visible .og-stat-card:nth-child(2),
+.og-research-list.is-visible .og-research-row:nth-child(2),
+.og-habitats-grid.is-visible .og-habitat-card:nth-child(2) {
+  transition-delay: 0.22s;
+}
+
+.og-initiatives-grid.is-visible .og-initiative-card:nth-child(3),
+.og-research-list.is-visible .og-research-row:nth-child(3),
+.og-habitats-grid.is-visible .og-habitat-card:nth-child(3) {
+  transition-delay: 0.36s;
+}
+
+.og-initiatives-grid.is-visible .og-initiative-card:nth-child(4),
+.og-research-list.is-visible .og-research-row:nth-child(4),
+.og-habitats-grid.is-visible .og-habitat-card:nth-child(4) {
+  transition-delay: 0.5s;
+}
+
+.og-research-thumb img {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.og-research-list.is-visible .og-research-thumb img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.og-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(4, 16, 31, 0.3), 0 0 20px rgba(86, 204, 242, 0.18);
+}
+
+/* Testimonial Quote Smooth Transition */
+#ogQuoteHeadline,
+#ogQuoteDetail,
+#ogQuoteAuthor,
+#ogQuoteRole {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.og-quote-switching #ogQuoteHeadline,
+.og-quote-switching #ogQuoteDetail,
+.og-quote-switching #ogQuoteAuthor,
+.og-quote-switching #ogQuoteRole {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ==========================================================================
+   Visible Ambient Underwater Elements (Bubbles, Particles & Light Rays)
+   ========================================================================== */
+.og-hero,
+.og-about,
+.og-stats-section,
+.og-initiatives-panel,
+.og-research-panel,
+.og-blue-planet-panel,
+.og-testimonials-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.og-hero-header,
+.og-about-container,
+.og-stats-container,
+.og-initiatives-panel > *:not(.og-ambient-layer),
+.og-research-panel > *:not(.og-ambient-layer),
+.og-blue-planet-panel > *:not(.og-ambient-layer),
+.og-testimonials-panel > *:not(.og-ambient-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+.og-ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.og-ambient-rays {
+  position: absolute;
+  inset: -15% -10% auto;
+  height: 90%;
+  background: conic-gradient(
+    from 168deg at 50% 0%,
+    transparent 0deg,
+    rgba(125, 211, 252, 0.08) 12deg,
+    transparent 24deg,
+    rgba(86, 204, 242, 0.06) 40deg,
+    transparent 56deg
+  );
+  filter: blur(22px);
+  animation: ogAmbientRaysSway 9s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .og-ambient-rays {
+  background: conic-gradient(
+    from 168deg at 50% 0%,
+    transparent 0deg,
+    rgba(21, 92, 153, 0.07) 12deg,
+    transparent 24deg,
+    rgba(86, 204, 242, 0.08) 40deg,
+    transparent 56deg
+  );
+}
+
+@keyframes ogAmbientRaysSway {
+  0% {
+    opacity: 0.55;
+    transform: translateX(-2.5%) scale(1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateX(2.5%) scale(1.05);
+  }
+}
+
+.og-ambient-bubble {
+  position: absolute;
+  bottom: -36px;
+  left: var(--ab-x, 50%);
+  width: var(--ab-size, 14px);
+  height: var(--ab-size, 14px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(165, 243, 252, 0.35) 32%,
+    rgba(86, 204, 242, 0.14) 70%,
+    rgba(86, 204, 242, 0.42) 100%
+  );
+  border: 1px solid rgba(186, 242, 255, 0.48);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    0 0 10px rgba(86, 204, 242, 0.22);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ogAmbientBubbleRise var(--ab-dur, 14s) linear var(--ab-del, 0s) infinite;
+}
+
+/* Light-surface panels & Light Mode bubble contrast */
+.og-initiatives-panel .og-ambient-bubble,
+.og-testimonials-panel .og-ambient-bubble,
+[data-theme="light"] .og-research-panel .og-ambient-bubble,
+[data-theme="light"] .og-blue-planet-panel .og-ambient-bubble {
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(125, 211, 252, 0.36) 35%,
+    rgba(21, 92, 153, 0.14) 72%,
+    rgba(13, 67, 119, 0.34) 100%
+  );
+  border-color: rgba(13, 95, 166, 0.34);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 8px rgba(13, 67, 119, 0.14);
+}
+
+@keyframes ogAmbientBubbleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  12% {
+    opacity: var(--ab-op, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--ab-drift, 18px), -340px, 0) scale(1);
+  }
+  88% {
+    opacity: var(--ab-op, 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--ab-drift, 18px) * -0.6), -720px, 0) scale(1.08);
+  }
+}
+
+.og-ambient-particle {
+  position: absolute;
+  left: var(--ap-x, 50%);
+  top: var(--ap-y, 50%);
+  width: var(--ap-size, 5px);
+  height: var(--ap-size, 5px);
+  border-radius: 50%;
+  background: rgba(165, 243, 252, 0.72);
+  box-shadow: 0 0 12px rgba(86, 204, 242, 0.65);
+  opacity: 0.4;
+  animation: ogAmbientParticleDrift var(--ap-dur, 12s) ease-in-out var(--ap-del, 0s) infinite alternate;
+}
+
+.og-initiatives-panel .og-ambient-particle,
+.og-testimonials-panel .og-ambient-particle,
+[data-theme="light"] .og-research-panel .og-ambient-particle,
+[data-theme="light"] .og-blue-planet-panel .og-ambient-particle {
+  background: rgba(21, 92, 153, 0.42);
+  box-shadow: 0 0 10px rgba(21, 92, 153, 0.25);
+}
+
+@keyframes ogAmbientParticleDrift {
+  0% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(var(--ap-dx, 24px), var(--ap-dy, -36px), 0) scale(1.25);
+  }
+}
+
+/* Staggered line-by-line reveal for video intro quote */
+.og-video-intro .og-quote-line,
+.og-video-intro .og-video-subquote {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0s),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0s);
+}
+
+.og-video-intro .og-video-subquote {
+  --line-delay: 0.38s;
+}
+
+.og-video-intro.is-visible .og-quote-line,
+.og-video-intro.is-visible .og-video-subquote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.og-habitats-grid .og-habitat-card {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(28px) scale(0.95);
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0s),
+              filter 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0s),
+              transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0s),
+              border-color 0.32s ease,
+              box-shadow 0.32s ease;
+}
+
+.og-habitats-grid.is-visible .og-habitat-card {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   Interactive Underwater Bubble Layer (Mouse & Scroll)
+   ========================================================================== */
+.og-bubble-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.og-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--bubble-size, 10px);
+  height: var(--bubble-size, 10px);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(165, 243, 252, 0.32) 28%,
+    rgba(86, 204, 242, 0.14) 68%,
+    rgba(86, 204, 242, 0.42) 100%
+  );
+  border: 1px solid rgba(186, 242, 255, 0.48);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    0 0 8px rgba(86, 204, 242, 0.22);
+  animation: ogBubbleRise var(--bubble-duration, 1.8s) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+
+/* Light Mode Bubble Contrast */
+[data-theme="light"] .og-bubble {
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(125, 211, 252, 0.38) 32%,
+    rgba(21, 92, 153, 0.14) 70%,
+    rgba(13, 67, 119, 0.36) 100%
+  );
+  border-color: rgba(13, 95, 166, 0.42);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 2px 8px rgba(13, 67, 119, 0.18);
+}
+
+@keyframes ogBubbleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  15% {
+    opacity: var(--bubble-opacity, 0.78);
+    transform: translate3d(calc(var(--drift-x, 12px) * 0.25), -14px, 0) scale(1);
+  }
+  70% {
+    opacity: var(--bubble-opacity, 0.72);
+    transform: translate3d(calc(var(--drift-x, 12px) * 0.8), calc(var(--rise-y, -95px) * 0.72), 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), var(--rise-y, -95px), 0) scale(0.85);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .og-bubble-layer,
+  .og-splash,
+  .og-ambient-layer {
+    display: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .og-reveal,
+  .og-hero-reveal,
+  .og-heading-line,
+  .og-reveal .og-eyebrow,
+  .og-hero-reveal .og-eyebrow,
+  .og-hero-reveal .og-hero-subtitle,
+  .og-hero-reveal .og-hero-cta-wrap,
+  .og-reveal .og-about-copy,
+  .og-reveal .og-section-subtitle-dark,
+  .og-reveal .og-section-subtitle-light,
+  .og-reveal .og-stats-sample-note,
+  .og-reveal .og-newsletter-desc,
+  .og-reveal .og-final-cta-desc,
+  .og-initiatives-grid .og-initiative-card,
+  .og-stats-container .og-stat-card,
+  .og-research-list .og-research-row,
+  .og-research-thumb img,
+  .og-video-intro .og-quote-line,
+  .og-video-intro .og-video-subquote,
+  .og-habitats-grid .og-habitat-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .og-quote-underline::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .og-initiative-card,
+  .og-initiative-card-img,
+  .og-habitat-card,
+  .og-habitat-card-img,
+  .og-habitat-card-body,
+  .og-research-thumb img,
+  .og-btn,
+  .og-nav-cta {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Reduced Transparency Fallback for Glassmorphism */
+@media (prefers-reduced-transparency: reduce) {
+  .og-navbar {
+    background: #04101f;
+    backdrop-filter: none;
+  }
+
+  .og-nav-cta,
+  .og-theme-toggle,
+  .og-btn--outline-light {
+    background: #0b2444;
+    backdrop-filter: none;
+  }
+
+  [data-theme="light"] .og-navbar {
+    background: #ffffff;
+  }
+
+  [data-theme="light"] .og-nav-cta,
+  [data-theme="light"] .og-theme-toggle {
+    background: #e1effb;
+  }
+
+  .og-btn--outline-dark {
+    background: #e1effb;
+    backdrop-filter: none;
+  }
+
+  .og-habitat-card-body {
+    background: rgba(4, 16, 31, 0.92);
+    backdrop-filter: none;
+  }
+}

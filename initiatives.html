@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard Initiatives – Explore our conservation priorities, initiative themes, ecosystem approaches, and science-driven marine stewardship." />
+  <title>Initiatives | OceanGuard – Marine Conservation &amp; Oceanography</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-priority-card,
+      .og-init-step,
+      .og-ecosystem-card,
+      .og-principle-glass-card {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .og-init-timeline-progress {
+        transform: scaleX(1) !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif + Display Serif for Initiatives Hero -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/initiatives.css" />
+</head>
+
+<body>
+  <!-- Reusable Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- ================================================================
+         Section 1: Initiatives Page Header (Cinematic Reference Recreation)
+         ================================================================ -->
+    <section id="initiatives-hero" class="og-init-hero og-hero-reveal">
+      <!-- Layer 1 & 2: Full-bleed underwater background, light rays & atmospheric depth -->
+      <div class="og-init-scene-stage" aria-hidden="true">
+        <img src="components/header.png" alt="" class="og-init-scene-bg" />
+        <div class="og-init-scene-overlay"></div>
+        <div class="og-init-light-rays"></div>
+        <div class="og-init-particles og-init-particles--back">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Layer 3: Oversized Display Heading (behind foreground creature) -->
+        <div class="og-init-display-wrap">
+          <h1 class="og-init-hero-title">
+            <span class="og-init-hero-kicker">OceanGuard</span>
+            <span class="og-init-hero-display">Initiatives</span>
+          </h1>
+        </div>
+
+        <!-- Layer 4: Mid-depth atmospheric particles -->
+        <div class="og-init-particles og-init-particles--mid">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Layer 5: Foreground crocodile cutout overlapping display typography -->
+        <div class="og-init-crocodile-wrap">
+          <img src="components/crocodile.png" alt="" class="og-init-crocodile-img" />
+        </div>
+      </div>
+
+      <!-- Layer 6: Foreground UI Content (Eyebrow, Supporting Text, CTA, Bottom Highlights) -->
+      <div class="og-init-hero-inner">
+        <div class="og-init-hero-top">
+          <div class="og-init-eyebrow-lines">
+            <span class="og-init-line" aria-hidden="true"></span>
+            <span class="og-init-eyebrow-text">Marine Conservation &amp; Oceanography</span>
+            <span class="og-init-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="og-init-hero-bottom">
+          <p class="og-hero-subtitle">
+            Explore our conservation priorities, initiative themes, ecosystem approaches, and science-driven marine
+            stewardship.
+          </p>
+          <div class="og-hero-cta-wrap">
+            <a href="#priorities" class="og-btn og-init-hero-cta">
+              <span>Explore Initiatives</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Bottom Feature Highlights (Authentic OceanGuard Initiatives Sections) -->
+          <nav class="og-init-hero-features" aria-label="Initiatives overview">
+            <a href="#priorities" class="og-init-feature-item">
+              <i class="bi bi-shield-check og-init-feature-icon" aria-hidden="true"></i>
+              <span class="og-init-feature-label">Conservation<br />Priorities</span>
+            </a>
+            <span class="og-init-feature-sep" aria-hidden="true"></span>
+            <a href="#featured-initiatives" class="og-init-feature-item">
+              <i class="bi bi-compass og-init-feature-icon" aria-hidden="true"></i>
+              <span class="og-init-feature-label">Featured<br />Initiatives</span>
+            </a>
+            <span class="og-init-feature-sep" aria-hidden="true"></span>
+            <a href="#ecosystems" class="og-init-feature-item">
+              <i class="bi bi-water og-init-feature-icon" aria-hidden="true"></i>
+              <span class="og-init-feature-label">Marine<br />Ecosystems</span>
+            </a>
+            <span class="og-init-feature-sep" aria-hidden="true"></span>
+            <a href="#research-support" class="og-init-feature-item">
+              <i class="bi bi-journal-text og-init-feature-icon" aria-hidden="true"></i>
+              <span class="og-init-feature-label">Research<br />Support</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: Our Conservation Priorities (5-Card Asymmetric Bento)
+         ================================================================ -->
+    <section id="priorities" class="og-init-section-pad">
+      <div class="og-priorities-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Conservation Priorities</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Where OceanGuard</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Focuses
+                Attention</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Five interconnected priority areas guide our scientific communication, habitat awareness, and marine
+            conservation focus.
+          </p>
+        </div>
+
+        <div class="og-priorities-bento og-reveal">
+          <!-- Priority 1 -->
+          <article class="og-priority-card og-priority-card--wide">
+            <img src="https://images.unsplash.com/photo-1572443490709-e57345f45939?auto=format&fit=crop&w=1000&q=80"
+              alt="Sea turtle swimming over coral reef" class="og-priority-card-img" loading="lazy" />
+            <div class="og-priority-card-overlay" aria-hidden="true"></div>
+            <div class="og-priority-card-body">
+              <h3 class="og-priority-card-title">Marine Biodiversity Protection</h3>
+              <p class="og-priority-card-desc">
+                Support awareness and understanding of marine species, ecological relationships, and biodiversity
+                conservation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Priority 2 -->
+          <article class="og-priority-card og-priority-card--wide">
+            <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1000&q=80"
+              alt="Coral reef colony thriving underwater" class="og-priority-card-img" loading="lazy" />
+            <div class="og-priority-card-overlay" aria-hidden="true"></div>
+            <div class="og-priority-card-body">
+              <h3 class="og-priority-card-title">Coral Reef Conservation</h3>
+              <p class="og-priority-card-desc">
+                Highlight the importance of coral reef ecosystems, their ecological value, and the need for responsible
+                protection.
+              </p>
+            </div>
+          </article>
+
+          <!-- Priority 3 -->
+          <article class="og-priority-card">
+            <img src="https://images.unsplash.com/photo-1612158560555-34306ad5e77c?auto=format&fit=crop&w=900&q=80"
+              alt="Clear ocean water with sunlight rays" class="og-priority-card-img" loading="lazy" />
+            <div class="og-priority-card-overlay" aria-hidden="true"></div>
+            <div class="og-priority-card-body">
+              <h3 class="og-priority-card-title">Ocean Health Monitoring</h3>
+              <p class="og-priority-card-desc">
+                Encourage observation and understanding of marine environmental conditions and oceanographic changes.
+              </p>
+            </div>
+          </article>
+
+          <!-- Priority 4 -->
+          <article class="og-priority-card">
+            <img src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=900&q=80"
+              alt="Coastal mangrove roots and shoreline water" class="og-priority-card-img" loading="lazy" />
+            <div class="og-priority-card-overlay" aria-hidden="true"></div>
+            <div class="og-priority-card-body">
+              <h3 class="og-priority-card-title">Coastal Habitat Preservation</h3>
+              <p class="og-priority-card-desc">
+                Focus on the importance of mangroves, estuaries, coastal ecosystems, and their role in marine
+                environmental balance.
+              </p>
+            </div>
+          </article>
+
+          <!-- Priority 5 -->
+          <article class="og-priority-card">
+            <img src="https://images.unsplash.com/photo-1511168836158-bb7074a169eb?auto=format&fit=crop&w=900&q=80"
+              alt="Deep blue open ocean water" class="og-priority-card-img" loading="lazy" />
+            <div class="og-priority-card-overlay" aria-hidden="true"></div>
+            <div class="og-priority-card-body">
+              <h3 class="og-priority-card-title">Marine Pollution Awareness</h3>
+              <p class="og-priority-card-desc">
+                Promote awareness of marine pollution, plastic waste, and responsible practices that help reduce ocean
+                contamination.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: Featured Conservation Initiatives (Alternating Editorial)
+         ================================================================ -->
+    <section id="featured-initiatives" class="og-init-section-pad">
+      <div class="og-init-white-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Initiative Themes</span>
+          </div>
+          <h2 class="og-section-title-dark">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Featured Conservation</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-dark">Initiatives</span></span>
+          </h2>
+          <p class="og-section-subtitle-dark">
+            Three core OceanGuard initiative themes designed to connect scientific research with ecosystem-specific
+            conservation awareness.
+          </p>
+        </div>
+
+        <div class="og-featured-list">
+          <!-- Initiative 1: Reef Guardians -->
+          <article class="og-featured-row og-reveal">
+            <div class="og-featured-media">
+              <img src="https://images.unsplash.com/photo-1764831007634-772ea781ce50?auto=format&fit=crop&w=1100&q=80"
+                alt="Coral reef biodiversity and reef fish habitat" loading="lazy" />
+            </div>
+            <div class="og-featured-content">
+              <span class="og-featured-badge">Coral &amp; Biodiversity Theme</span>
+              <h3 class="og-featured-title">Reef Guardians</h3>
+              <p class="og-featured-desc">
+                Reef Guardians focuses on coral reef ecosystems and marine biodiversity awareness. Coral reefs support
+                roughly a quarter of all marine species while buffering coastlines from wave energy. This initiative
+                theme highlights reef ecology, thermal stress indicators, and responsible practices that help protect
+                delicate coral habitats.
+              </p>
+              <div class="og-featured-tags">
+                <span class="og-featured-tag">Coral Resilience</span>
+                <span class="og-featured-tag">Reef Biodiversity</span>
+                <span class="og-featured-tag">Habitat Stewardship</span>
+              </div>
+              <button type="button" class="og-btn og-btn--dark js-explore-initiative" data-init-id="reef-guardians">
+                Explore Initiative
+              </button>
+            </div>
+          </article>
+
+          <!-- Initiative 2: Blue Coast Initiative (Reversed) -->
+          <article class="og-featured-row og-featured-row--reverse og-reveal">
+            <div class="og-featured-media">
+              <img src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=1100&q=80"
+                alt="Coastal mangrove ecosystem and clear water" loading="lazy" />
+            </div>
+            <div class="og-featured-content">
+              <span class="og-featured-badge">Coastal &amp; Mangrove Theme</span>
+              <h3 class="og-featured-title">Blue Coast Initiative</h3>
+              <p class="og-featured-desc">
+                The Blue Coast Initiative centers on coastal ecosystem protection, mangrove forests, and shoreline
+                awareness. Mangroves, seagrass meadows, and estuaries serve as vital nurseries for juvenile fish, filter
+                coastal runoff, and stabilize shorelines—making their preservation essential to ocean-land balance.
+              </p>
+              <div class="og-featured-tags">
+                <span class="og-featured-tag">Mangrove Protection</span>
+                <span class="og-featured-tag">Estuary Nurseries</span>
+                <span class="og-featured-tag">Shoreline Balance</span>
+              </div>
+              <button type="button" class="og-btn og-btn--dark js-explore-initiative" data-init-id="blue-coast">
+                Explore Initiative
+              </button>
+            </div>
+          </article>
+
+          <!-- Initiative 3: Ocean Watch -->
+          <article class="og-featured-row og-reveal">
+            <div class="og-featured-media">
+              <img src="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1100&q=80"
+                alt="Deep blue ocean water column observation" loading="lazy" />
+            </div>
+            <div class="og-featured-content">
+              <span class="og-featured-badge">Monitoring &amp; Ocean Health Theme</span>
+              <h3 class="og-featured-title">Ocean Watch</h3>
+              <p class="og-featured-desc">
+                Ocean Watch concentrates on marine environmental observation and ocean health awareness. By exploring
+                how temperature shifts, ocean acidification, and pollution indicators are measured, this theme shows how
+                consistent scientific observation helps communities understand long-term oceanic change.
+              </p>
+              <div class="og-featured-tags">
+                <span class="og-featured-tag">Water Quality</span>
+                <span class="og-featured-tag">Climate Trends</span>
+                <span class="og-featured-tag">Open Observation</span>
+              </div>
+              <button type="button" class="og-btn og-btn--dark js-explore-initiative" data-init-id="ocean-watch">
+                Explore Initiative
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: How Our Initiatives Work (4-Stage Timeline)
+         ================================================================ -->
+    <section id="process" class="og-init-section-pad">
+      <div class="og-process-panel">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Our Process</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">How Our Initiatives</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-reveal">Work</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            A structured four-stage cycle connects environmental observation with research insight and responsible ocean
+            stewardship.
+          </p>
+        </div>
+
+        <div class="og-init-timeline-wrap og-reveal">
+          <div class="og-init-timeline-track" aria-hidden="true">
+            <div class="og-init-timeline-progress"></div>
+          </div>
+
+          <div class="og-init-timeline-grid">
+            <article class="og-init-step">
+              <div class="og-init-node">01</div>
+              <h3 class="og-init-step-title">Identify</h3>
+              <p class="og-init-step-desc">
+                Understand environmental challenges and conservation priorities across vulnerable marine regions.
+              </p>
+            </article>
+
+            <article class="og-init-step">
+              <div class="og-init-node">02</div>
+              <h3 class="og-init-step-title">Investigate</h3>
+              <p class="og-init-step-desc">
+                Gather relevant scientific information, ecological baselines, and oceanographic research insights.
+              </p>
+            </article>
+
+            <article class="og-init-step">
+              <div class="og-init-node">03</div>
+              <h3 class="og-init-step-title">Collaborate</h3>
+              <p class="og-init-step-desc">
+                Encourage knowledge sharing and coordinated conservation awareness across communities and researchers.
+              </p>
+            </article>
+
+            <article class="og-init-step">
+              <div class="og-init-node">04</div>
+              <h3 class="og-init-step-title">Advance</h3>
+              <p class="og-init-step-desc">
+                Support informed action, habitat protection, and responsible ocean stewardship for the long term.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Conservation Across Marine Ecosystems
+         ================================================================ -->
+    <section id="ecosystems" class="og-ecosystems-section">
+      <div class="og-ecosystems-container">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Ecosystem Approach</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Conservation Across</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Marine
+                Ecosystems</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Every marine zone faces distinct pressures and requires tailored scientific observation and conservation
+            awareness.
+          </p>
+        </div>
+
+        <div class="og-ecosystems-grid og-reveal">
+          <!-- Ecosystem 1 -->
+          <article class="og-ecosystem-card">
+            <img src="https://images.unsplash.com/photo-1573062940355-8cd2fe0c99a4?auto=format&fit=crop&w=1000&q=80"
+              alt="Coral reef environment underwater" loading="lazy" />
+            <div class="og-ecosystem-overlay" aria-hidden="true"></div>
+            <div class="og-ecosystem-body">
+              <h3 class="og-ecosystem-title">Coral Reef Environments</h3>
+              <div class="og-ecosystem-meta">
+                <div><strong>Importance:</strong> High-biodiversity nurseries sheltering thousands of reef species.
+                </div>
+                <div><strong>Concerns:</strong> Ocean warming, bleaching stress, and coastal sedimentation.</div>
+                <div><strong>OceanGuard Focus:</strong> Reef resilience awareness and ecological condition tracking.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ecosystem 2 -->
+          <article class="og-ecosystem-card">
+            <img src="https://images.unsplash.com/photo-1717292741426-d050f4f25503?auto=format&fit=crop&w=1000&q=80"
+              alt="Mangrove and coastal habitat" loading="lazy" />
+            <div class="og-ecosystem-overlay" aria-hidden="true"></div>
+            <div class="og-ecosystem-body">
+              <h3 class="og-ecosystem-title">Mangrove &amp; Coastal Habitats</h3>
+              <div class="og-ecosystem-meta">
+                <div><strong>Importance:</strong> Natural shoreline buffers, carbon sinks, and juvenile fish refuges.
+                </div>
+                <div><strong>Concerns:</strong> Coastal development, nutrient runoff, and habitat fragmentation.</div>
+                <div><strong>OceanGuard Focus:</strong> Blue Coast awareness and estuarine preservation education.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ecosystem 3 -->
+          <article class="og-ecosystem-card">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1000&q=80"
+              alt="Open ocean pelagic marine life" loading="lazy" />
+            <div class="og-ecosystem-overlay" aria-hidden="true"></div>
+            <div class="og-ecosystem-body">
+              <h3 class="og-ecosystem-title">Open Ocean Ecosystems</h3>
+              <div class="og-ecosystem-meta">
+                <div><strong>Importance:</strong> Vast pelagic corridors regulating global heat and carbon exchange.
+                </div>
+                <div><strong>Concerns:</strong> Surface plastic debris, shifting currents, and pelagic habitat pressure.
+                </div>
+                <div><strong>OceanGuard Focus:</strong> Pelagic species awareness and pollution-pathway observation.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ecosystem 4 -->
+          <article class="og-ecosystem-card">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80"
+              alt="Deep-sea underwater environment" loading="lazy" />
+            <div class="og-ecosystem-overlay" aria-hidden="true"></div>
+            <div class="og-ecosystem-body">
+              <h3 class="og-ecosystem-title">Deep-Sea Environments</h3>
+              <div class="og-ecosystem-meta">
+                <div><strong>Importance:</strong> Earth's largest habitat, home to slow-growing benthic communities.
+                </div>
+                <div><strong>Concerns:</strong> Limited baseline data, deep-water warming, and seafloor disturbance.
+                </div>
+                <div><strong>OceanGuard Focus:</strong> Deep-ocean discovery literacy and precautionary stewardship.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: Research Supporting Conservation
+         ================================================================ -->
+    <section id="research-support" class="og-init-section-pad">
+      <div class="og-init-white-panel">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 og-reveal">
+            <div class="og-research-support-media">
+              <img src="https://images.unsplash.com/photo-1682686581030-7fa4ea2b96c3?auto=format&fit=crop&w=1200&q=80"
+                alt="Marine researcher conducting underwater observation" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="col-lg-6 og-reveal">
+            <div class="og-eyebrow og-eyebrow--dark">
+              <span class="og-eyebrow-dot" aria-hidden="true"></span>
+              <span>Science &amp; Action</span>
+            </div>
+            <h2 class="og-section-title-dark">
+              <span class="og-heading-line" style="--h-delay: 0.14s;">Research Supporting</span>
+              <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">Effective
+                  Conservation</span></span>
+            </h2>
+            <p class="og-story-copy">
+              Effective marine conservation depends on accurate, continuous scientific understanding. OceanGuard bridges
+              oceanographic observation with public communication so environmental decisions are grounded in real
+              ecological evidence.
+            </p>
+            <ul class="og-research-pillars">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Marine ecosystem observation across
+                  coastal and pelagic zones</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Oceanographic data and environmental trend
+                  understanding</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Biodiversity documentation and habitat
+                  sensitivity mapping</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Research-based conservation awareness and
+                  open communication</span></li>
+            </ul>
+            <a href="index.html#research" class="og-btn og-btn--dark">Explore Ocean Research</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 7: Our Conservation Principles
+         ================================================================ -->
+    <section id="conservation-principles" class="og-principles-section">
+      <div class="og-principles-container">
+        <div class="og-section-header-center og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Guiding Values</span>
+          </div>
+          <h2 class="og-section-title-light">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Our Conservation</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span
+                class="og-text-gradient-reveal">Principles</span></span>
+          </h2>
+          <p class="og-section-subtitle-light">
+            Core values that shape every initiative theme and educational resource across the OceanGuard platform.
+          </p>
+        </div>
+
+        <div class="og-principles-cards og-reveal">
+          <article class="og-principle-glass-card">
+            <div class="og-principle-icon" aria-hidden="true">
+              <i class="bi bi-microscope"></i>
+            </div>
+            <h3 class="og-principle-title">Science First</h3>
+            <p class="og-principle-desc">
+              Promote evidence-based understanding grounded in oceanographic observation and marine biology.
+            </p>
+          </article>
+
+          <article class="og-principle-glass-card">
+            <div class="og-principle-icon" aria-hidden="true">
+              <i class="bi bi-diagram-3"></i>
+            </div>
+            <h3 class="og-principle-title">Ecosystem Thinking</h3>
+            <p class="og-principle-desc">
+              Recognize the vital connections linking coastal habitats, open-ocean currents, and marine biodiversity.
+            </p>
+          </article>
+
+          <article class="og-principle-glass-card">
+            <div class="og-principle-icon" aria-hidden="true">
+              <i class="bi bi-globe2"></i>
+            </div>
+            <h3 class="og-principle-title">Shared Responsibility</h3>
+            <p class="og-principle-desc">
+              Encourage collective awareness and responsible participation among researchers, educators, and
+              communities.
+            </p>
+          </article>
+
+          <article class="og-principle-glass-card">
+            <div class="og-principle-icon" aria-hidden="true">
+              <i class="bi bi-hourglass-split"></i>
+            </div>
+            <h3 class="og-principle-title">Long-Term Stewardship</h3>
+            <p class="og-principle-desc">
+              Support sustained attention to ocean health and conservation across generations.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 8: Take Part in Ocean Conservation (Final CTA)
+         ================================================================ -->
+    <section id="take-part" class="og-final-cta-section">
+      <div class="og-final-cta-panel og-reveal">
+        <video class="og-final-cta-bg" autoplay muted loop playsinline
+          poster="https://images.unsplash.com/photo-1588443980446-c66dabfb278f?auto=format&fit=crop&w=1600&q=80"
+          aria-hidden="true">
+          <source src="components/contact.mp4" type="video/mp4" />
+        </video>
+        <div class="og-final-cta-overlay" aria-hidden="true"></div>
+
+        <div class="og-final-cta-content">
+          <div class="og-eyebrow og-eyebrow--dark">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>Take Part</span>
+          </div>
+          <h2 class="og-final-cta-heading">
+            <span class="og-heading-line" style="--h-delay: 0.14s;">Every Ocean Deserves</span>
+            <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-dark">a Future Worth
+                Protecting.</span></span>
+          </h2>
+          <p class="og-final-cta-desc">
+            Explore how knowledge, awareness, and responsible participation can contribute to a healthier marine
+            environment.
+          </p>
+        </div>
+
+        <div class="og-final-cta-actions">
+          <a href="index.html#contact" class="og-btn og-btn--dark">
+            Get Involved
+          </a>
+          <a href="index.html#research" class="og-btn og-btn--outline-dark">
+            Explore Our Research
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Initiative Theme Detail Modal -->
+  <div class="modal fade og-modal" id="ogInitiativeModal" tabindex="-1" aria-labelledby="ogInitiativeModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ogInitiativeModalTitle">Initiative Theme Overview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="ogInitiativeModalMeta" class="small text-info mb-2"></p>
+          <p id="ogInitiativeModalBody" class="mb-0 text-white-50"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="og-btn og-btn--outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Reusable Components & Main Interactivity -->
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var initiativeDetails = {
+        'reef-guardians': {
+          title: 'Reef Guardians',
+          meta: 'OceanGuard Initiative Theme · Coral & Biodiversity',
+          body: 'Focuses on coral reef ecosystems, biodiversity awareness, and understanding how thermal stress and water quality affect reef resilience.',
+        },
+        'blue-coast': {
+          title: 'Blue Coast Initiative',
+          meta: 'OceanGuard Initiative Theme · Coastal & Mangrove Habitats',
+          body: 'Highlights the ecological importance of mangroves, estuaries, and shoreline ecosystems as marine nurseries and natural coastal buffers.',
+        },
+        'ocean-watch': {
+          title: 'Ocean Watch',
+          meta: 'OceanGuard Initiative Theme · Monitoring & Ocean Health',
+          body: 'Explores how oceanographic observation, temperature tracking, and water-quality monitoring help illuminate long-term marine environmental changes.',
+        },
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var modalEl = document.getElementById('ogInitiativeModal');
+        if (!modalEl || typeof bootstrap === 'undefined') return;
+        var modal = new bootstrap.Modal(modalEl);
+        var titleEl = document.getElementById('ogInitiativeModalTitle');
+        var metaEl = document.getElementById('ogInitiativeModalMeta');
+        var bodyEl = document.getElementById('ogInitiativeModalBody');
+
+        document.querySelectorAll('.js-explore-initiative').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = initiativeDetails[btn.getAttribute('data-init-id')];
+            if (!item) return;
+            titleEl.textContent = item.title;
+            metaEl.textContent = item.meta;
+            bodyEl.textContent = item.body;
+            modal.show();
+          });
+        });
+      });
+    })();
+
+    // Ensure Initiatives Hero reveal triggers reliably + subtle desktop parallax
+    (function () {
+      var hero = document.getElementById('initiatives-hero');
+      if (!hero) return;
+      requestAnimationFrame(function () {
+        hero.classList.add('is-visible');
+      });
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (prefersReduced || !finePointer) return;
+
+      var rafId = null;
+      var targetX = 0;
+      var targetY = 0;
+
+      function applyParallax() {
+        rafId = null;
+        hero.style.setProperty('--px-bg-x', (targetX * -4).toFixed(2) + 'px');
+        hero.style.setProperty('--px-bg-y', (targetY * -3).toFixed(2) + 'px');
+        hero.style.setProperty('--px-text-x', (targetX * 7).toFixed(2) + 'px');
+        hero.style.setProperty('--px-text-y', (targetY * 4).toFixed(2) + 'px');
+        hero.style.setProperty('--px-croc-x', (targetX * 11).toFixed(2) + 'px');
+        hero.style.setProperty('--px-croc-y', (targetY * 6).toFixed(2) + 'px');
+      }
+
+      hero.addEventListener('mousemove', function (e) {
+        if (window.innerWidth < 992) return;
+        var rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (!rafId) rafId = requestAnimationFrame(applyParallax);
+      });
+
+      hero.addEventListener('mouseleave', function () {
+        targetX = 0;
+        targetY = 0;
+        if (!rafId) rafId = requestAnimationFrame(applyParallax);
+      });
+    })();
+  </script>
+</body>
+
+</html>
