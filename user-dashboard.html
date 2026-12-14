@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="OceanGuard – Marine Research Command Centre: Interactive Research Dashboard for managing research projects, oceanographic observations, conservation activities, survey records, and environmental datasets." />
+  <title>Research Dashboard | OceanGuard – Marine Research Command Centre</title>
+  <link rel="icon" type="image/png" href="components/logo.png" />
+
+  <!-- Restore saved theme before first paint (Dark Mode default) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <noscript>
+    <style>
+      .og-reveal,
+      .og-hero-reveal,
+      .og-heading-line,
+      .og-dash-metric-card,
+      .og-dash-activity-card {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <!-- Google Fonts: Clean modern sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- OceanGuard Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/user-dashboard.css" />
+</head>
+
+<body class="og-dash-body">
+  <!-- Dedicated Research Dashboard Workspace Header (No Website Navbar) -->
+  <header class="og-dash-topbar" role="banner">
+    <div class="og-dash-topbar-left">
+      <button type="button" id="ogDashMobileOpen" class="og-dash-collapse-btn d-lg-none"
+        aria-controls="ogDashSidebar" aria-expanded="false" aria-label="Open workspace menu">
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+      </button>
+      <a href="index.html" class="og-brand" aria-label="OceanGuard Home">
+        <span class="og-brand-mark" aria-hidden="true">
+          <img src="components/logo.png" alt="" class="og-brand-logo-img" />
+        </span>
+        <span>OceanGuard</span>
+      </a>
+      <span class="og-dash-topbar-sep d-none d-sm-inline" aria-hidden="true">/</span>
+      <span class="og-dash-topbar-title d-none d-sm-inline">Research Dashboard</span>
+    </div>
+
+    <div class="og-dash-topbar-right">
+      <span class="og-dash-date-pill d-none d-md-inline-flex" id="ogDashTopDate">Loading...</span>
+      <button type="button" id="ogDashThemeToggle" class="og-theme-toggle" aria-label="Switch Theme"
+        title="Toggle Dark / Light Mode">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="ogDashLogoutBtn" class="og-btn og-btn--outline-light og-dash-logout-btn">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+  <div id="ogDashBackdrop" class="og-dash-backdrop d-lg-none" aria-hidden="true"></div>
+
+  <div class="og-dash-layout" id="ogDashLayout">
+    <!-- Collapsible Glassmorphism Dashboard Sidebar -->
+    <aside id="ogDashSidebar" class="og-dash-sidebar" aria-label="Research Workspace Navigation">
+      <div class="og-dash-sidebar-head">
+        <div class="og-dash-sidebar-brand">
+          <i class="bi bi-compass" aria-hidden="true"></i>
+          <span class="og-dash-sidebar-label">Research Dashboard</span>
+        </div>
+        <button type="button" id="ogSidebarCollapse" class="og-dash-collapse-btn d-none d-lg-inline-flex"
+          aria-label="Toggle sidebar width" title="Collapse / Expand Sidebar">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="ogDashMobileClose" class="og-dash-collapse-btn d-lg-none"
+          aria-label="Close workspace menu">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="og-dash-nav">
+        <a href="#dash-overview" class="og-dash-nav-link is-active" data-section="dash-overview">
+          <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#dash-projects" class="og-dash-nav-link" data-section="dash-projects">
+          <i class="bi bi-folder2-open" aria-hidden="true"></i>
+          <span>Research Projects</span>
+        </a>
+        <a href="#dash-observations" class="og-dash-nav-link" data-section="dash-observations">
+          <i class="bi bi-activity" aria-hidden="true"></i>
+          <span>Ocean Observations</span>
+        </a>
+        <a href="#dash-conservation" class="og-dash-nav-link" data-section="dash-conservation">
+          <i class="bi bi-shield-check" aria-hidden="true"></i>
+          <span>Conservation Activities</span>
+        </a>
+        <a href="#dash-surveys" class="og-dash-nav-link" data-section="dash-surveys">
+          <i class="bi bi-clipboard-data" aria-hidden="true"></i>
+          <span>Survey Records</span>
+        </a>
+        <a href="#dash-datasets" class="og-dash-nav-link" data-section="dash-datasets">
+          <i class="bi bi-database" aria-hidden="true"></i>
+          <span>Environmental Datasets</span>
+        </a>
+        <a href="#dash-analytics" class="og-dash-nav-link" data-section="dash-analytics">
+          <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+          <span>Research Analytics</span>
+        </a>
+        <a href="#dash-activity" class="og-dash-nav-link" data-section="dash-activity">
+          <i class="bi bi-clock-history" aria-hidden="true"></i>
+          <span>Recent Activity</span>
+        </a>
+      </nav>
+
+      <div class="og-dash-sidebar-foot">
+        <span class="og-dash-demo-pill w-100 text-center">Sample Demonstration Data</span>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="og-dash-main">
+      <!-- ==============================================================
+           SECTION 1 – Research Dashboard Welcome Header
+           ============================================================== -->
+      <section id="dash-welcome" class="og-dash-section">
+        <div class="og-dash-welcome-panel">
+          <div class="og-dash-welcome-bg" aria-hidden="true"></div>
+          <div class="og-dash-welcome-overlay" aria-hidden="true"></div>
+          <div class="og-dash-welcome-content og-hero-reveal">
+            <div class="og-dash-welcome-top">
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>OCEANGUARD RESEARCH CENTRE</span>
+              </div>
+              <div class="og-dash-meta-pills">
+                <span class="og-dash-status-pill">
+                  <span class="og-dash-status-dot" aria-hidden="true"></span>
+                  <span>Marine Research Workspace · Demo Mode</span>
+                </span>
+                <span class="og-dash-date-pill" id="ogDashDatePill">Loading date...</span>
+              </div>
+            </div>
+
+            <div class="row align-items-center gy-4">
+              <div class="col-lg-8">
+                <h1 class="og-dash-welcome-title">
+                  <span class="og-heading-line" style="--h-delay: 0.14s;">Marine Research</span>
+                  <span class="og-heading-line" style="--h-delay: 0.34s;"><span class="og-text-gradient-reveal">Command
+                      Centre</span></span>
+                </h1>
+                <p class="og-dash-welcome-desc">
+                  Monitor ongoing research, explore oceanographic observations, organize field surveys and understand
+                  environmental changes through one connected research workspace.
+                </p>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="og-dash-depth-viz" aria-hidden="true">
+                  <div class="og-dash-depth-ring og-dash-depth-ring--1"></div>
+                  <div class="og-dash-depth-ring og-dash-depth-ring--2"></div>
+                  <div class="og-dash-depth-core">
+                    <span id="ogDashMonthYear">DEC 2026</span>
+                    <small>Workspace Active</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 2 – Research Overview (6 Metric Cards)
+           ============================================================== -->
+      <section id="dash-overview" class="og-dash-section">
+        <div class="og-dash-section-head og-reveal">
+          <div>
+            <span class="og-dash-kicker">WORKSPACE SUMMARY · SAMPLE DATA</span>
+            <h2>Research Overview</h2>
+          </div>
+          <span class="og-dash-sample-note">Counts update automatically with demonstration records</span>
+        </div>
+
+        <div class="og-dash-metrics-grid og-reveal" id="ogMetricsGrid">
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="projects">0</div>
+            <h3>Active Research Projects</h3>
+            <p>Illustrative study tracks currently open in workspace</p>
+          </article>
+
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-activity" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="observations">0</div>
+            <h3>Ocean Observations</h3>
+            <p>Sample oceanographic parameter series tracked</p>
+          </article>
+
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="activities">0</div>
+            <h3>Conservation Activities</h3>
+            <p>Documented sample conservation entries</p>
+          </article>
+
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="surveys">0</div>
+            <h3>Survey Records</h3>
+            <p>Stored demonstration marine survey logs</p>
+          </article>
+
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-database" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="datasets">0</div>
+            <h3>Environmental Datasets</h3>
+            <p>Sample &amp; locally queued data packages</p>
+          </article>
+
+          <article class="og-dash-metric-card">
+            <div class="og-dash-metric-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
+            <div class="og-dash-metric-val" data-metric="pending">0</div>
+            <h3>Pending Reviews</h3>
+            <p>Sample records awaiting review or planning</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 3 – Research Projects Management (CRUD)
+           ============================================================== -->
+      <section id="dash-projects" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>RESEARCH OPERATIONS</span>
+              </div>
+              <h2 class="og-dash-panel-title">Explore and Manage Research Projects.</h2>
+            </div>
+            <button type="button" id="ogAddProjectBtn" class="og-btn og-btn--white">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>Add New Project</span>
+            </button>
+          </div>
+
+          <!-- Search / Filter / Sort Controls -->
+          <div class="og-dash-toolbar">
+            <input type="search" id="ogProjectSearch" class="og-dash-input" placeholder="Search projects by title, ID, or region..."
+              aria-label="Search research projects" />
+            <select id="ogProjectCatFilter" class="og-dash-input og-dash-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Coral Reef Ecology">Coral Reef Ecology</option>
+              <option value="Coastal Water Quality">Coastal Water Quality</option>
+              <option value="Marine Biodiversity">Marine Biodiversity</option>
+              <option value="Physical Oceanography">Physical Oceanography</option>
+              <option value="Marine Pollution">Marine Pollution</option>
+              <option value="Deep-Sea Exploration">Deep-Sea Exploration</option>
+            </select>
+            <select id="ogProjectStatusFilter" class="og-dash-input og-dash-select" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="Planning">Planning</option>
+              <option value="Active">Active</option>
+              <option value="Data Collection">Data Collection</option>
+              <option value="Analysis">Analysis</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="ogProjectSort" class="og-dash-input og-dash-select" aria-label="Sort projects">
+              <option value="newest">Sort: Start Date (Newest)</option>
+              <option value="oldest">Sort: Start Date (Oldest)</option>
+              <option value="title">Sort: Title (A–Z)</option>
+            </select>
+          </div>
+
+          <div id="ogProjectsGrid" class="og-dash-projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 4 – Oceanographic Observations (Interactive Sample Chart)
+           ============================================================== -->
+      <section id="dash-observations" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>OCEAN MONITORING</span>
+              </div>
+              <h2 class="og-dash-panel-title">Understanding the Ocean Through Observations.</h2>
+            </div>
+            <span class="og-dash-sample-pill">Illustrative Sample Observations</span>
+          </div>
+
+          <div class="og-dash-obs-controls">
+            <div class="og-dash-obs-tabs" id="ogObsParamTabs" role="tablist" aria-label="Observation Parameters">
+              <button type="button" class="og-dash-tab is-active" data-param="sst">Sea Surface Temperature</button>
+              <button type="button" class="og-dash-tab" data-param="salinity">Ocean Salinity</button>
+              <button type="button" class="og-dash-tab" data-param="oxygen">Dissolved Oxygen</button>
+              <button type="button" class="og-dash-tab" data-param="ph">Ocean pH</button>
+              <button type="button" class="og-dash-tab" data-param="depth">Water Depth</button>
+              <button type="button" class="og-dash-tab" data-param="current">Current Velocity</button>
+            </div>
+            <select id="ogObsRange" class="og-dash-input og-dash-select og-dash-select--sm" aria-label="Time range">
+              <option value="6m">Sample Window: 6 Months</option>
+              <option value="12m">Sample Window: 12 Months</option>
+            </select>
+          </div>
+
+          <div class="og-dash-obs-summary" id="ogObsSummaryCards"></div>
+
+          <div class="og-dash-chart-box">
+            <div class="og-dash-chart-head">
+              <div>
+                <h3 id="ogObsChartTitle">Sea Surface Temperature (Illustrative)</h3>
+                <p id="ogObsChartDesc">Sample seasonal surface temperature pattern for demonstration visualization.</p>
+              </div>
+              <div id="ogObsTooltip" class="og-dash-tooltip">Hover over a point to inspect sample value</div>
+            </div>
+            <svg id="ogObsChartSvg" class="og-dash-svg" viewBox="0 0 760 250" role="img"
+              aria-labelledby="ogObsChartTitle"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 5 – Conservation Activities Management (CRUD)
+           ============================================================== -->
+      <section id="dash-conservation" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>CONSERVATION OPERATIONS</span>
+              </div>
+              <h2 class="og-dash-panel-title">Tracking Actions for a Healthier Ocean.</h2>
+            </div>
+            <button type="button" id="ogAddActivityBtn" class="og-btn og-btn--white">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>Add Activity</span>
+            </button>
+          </div>
+
+          <div class="og-dash-toolbar">
+            <input type="search" id="ogActivitySearch" class="og-dash-input"
+              placeholder="Search activities by name, ID, or location..." aria-label="Search conservation activities" />
+            <select id="ogActivityCatFilter" class="og-dash-input og-dash-select" aria-label="Filter activity category">
+              <option value="all">All Categories</option>
+              <option value="Coral Reef Monitoring">Coral Reef Monitoring</option>
+              <option value="Mangrove Ecosystem Assessment">Mangrove Ecosystem Assessment</option>
+              <option value="Coastal Cleanup Documentation">Coastal Cleanup Documentation</option>
+              <option value="Marine Biodiversity Surveys">Marine Biodiversity Surveys</option>
+              <option value="Habitat Restoration Monitoring">Habitat Restoration Monitoring</option>
+              <option value="Marine Pollution Observation">Marine Pollution Observation</option>
+            </select>
+            <select id="ogActivityStatusFilter" class="og-dash-input og-dash-select" aria-label="Filter activity status">
+              <option value="all">All Statuses</option>
+              <option value="Planned">Planned</option>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Documented">Documented</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div id="ogActivitiesGrid" class="og-dash-activities-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 6 – Marine Survey Records (Table + CRUD)
+           ============================================================== -->
+      <section id="dash-surveys" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>FIELD RESEARCH RECORDS</span>
+              </div>
+              <h2 class="og-dash-panel-title">Organize Every Field Observation.</h2>
+            </div>
+            <button type="button" id="ogAddSurveyBtn" class="og-btn og-btn--white">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>Add New Survey</span>
+            </button>
+          </div>
+
+          <div class="og-dash-toolbar">
+            <input type="search" id="ogSurveySearch" class="og-dash-input"
+              placeholder="Search surveys by ID, name, or observer..." aria-label="Search survey records" />
+            <select id="ogSurveyTypeFilter" class="og-dash-input og-dash-select" aria-label="Filter by survey type">
+              <option value="all">All Survey Types</option>
+              <option value="Marine Biodiversity Survey">Marine Biodiversity Survey</option>
+              <option value="Coral Reef Survey">Coral Reef Survey</option>
+              <option value="Coastal Water Quality Survey">Coastal Water Quality Survey</option>
+              <option value="Marine Pollution Survey">Marine Pollution Survey</option>
+              <option value="Habitat Assessment">Habitat Assessment</option>
+              <option value="Oceanographic Field Survey">Oceanographic Field Survey</option>
+            </select>
+            <select id="ogSurveyStatusFilter" class="og-dash-input og-dash-select" aria-label="Filter by survey status">
+              <option value="all">All Statuses</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Logged">Logged</option>
+              <option value="Verified">Verified (Demo)</option>
+            </select>
+            <select id="ogSurveySort" class="og-dash-input og-dash-select" aria-label="Sort surveys">
+              <option value="newest">Sort: Date (Newest)</option>
+              <option value="oldest">Sort: Date (Oldest)</option>
+            </select>
+          </div>
+
+          <div class="og-dash-table-wrap">
+            <table class="og-dash-table">
+              <thead>
+                <tr>
+                  <th>Survey ID</th>
+                  <th>Survey Name</th>
+                  <th>Type</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Project</th>
+                  <th>Observer</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ogSurveysTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 7 – Environmental Datasets & Upload Interface
+           ============================================================== -->
+      <section id="dash-datasets" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>ENVIRONMENTAL DATA LIBRARY</span>
+              </div>
+              <h2 class="og-dash-panel-title">Explore the Data Behind Ocean Science.</h2>
+            </div>
+            <span class="og-dash-sample-pill">Sample &amp; Local Demo Datasets</span>
+          </div>
+
+          <div class="og-dash-toolbar">
+            <input type="search" id="ogDatasetSearch" class="og-dash-input"
+              placeholder="Search datasets by name, ID, or region..." aria-label="Search datasets" />
+            <select id="ogDatasetCatFilter" class="og-dash-input og-dash-select" aria-label="Filter dataset category">
+              <option value="all">All Categories</option>
+              <option value="Sea Surface Temperature">Sea Surface Temperature</option>
+              <option value="Ocean Salinity">Ocean Salinity</option>
+              <option value="Dissolved Oxygen">Dissolved Oxygen</option>
+              <option value="Ocean Acidity">Ocean Acidity</option>
+              <option value="Marine Biodiversity">Marine Biodiversity</option>
+              <option value="Coastal Water Quality">Coastal Water Quality</option>
+              <option value="Ocean Current Data">Ocean Current Data</option>
+              <option value="Marine Pollution Observations">Marine Pollution Observations</option>
+            </select>
+          </div>
+
+          <div id="ogDatasetsGrid" class="og-dash-datasets-grid mb-4"></div>
+
+          <!-- Upload Dataset Interface (Local Demo Validation) -->
+          <div class="og-dash-upload-box" id="ogUploadDropZone">
+            <input type="file" id="ogDatasetFileInput" class="d-none" accept=".csv,.json,.geojson" />
+            <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+            <h3>Upload Environmental Dataset (Local Demo Preview)</h3>
+            <p>Drag &amp; drop a <code>.csv</code>, <code>.json</code>, or <code>.geojson</code> file here, or browse
+              from your device. Files are validated locally and added as demonstration entries without server upload.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" id="ogDatasetBrowseBtn" class="og-btn og-btn--outline-light">Select File</button>
+            </div>
+            <div id="ogUploadStatus" class="og-dash-upload-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 8 – Research Analytics & Insights (Dynamic SVG Charts)
+           ============================================================== -->
+      <section id="dash-analytics" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>SCIENTIFIC INSIGHTS</span>
+              </div>
+              <h2 class="og-dash-panel-title">Discover Patterns Across Marine Research.</h2>
+            </div>
+            <span class="og-dash-sample-pill">Live Demo Record Breakdown</span>
+          </div>
+
+          <div class="og-dash-analytics-grid">
+            <div class="og-dash-chart-card">
+              <h3>1. Research Projects by Category</h3>
+              <div id="ogChartProjectsCat" class="og-dash-bar-chart"></div>
+            </div>
+
+            <div class="og-dash-chart-card">
+              <h3>2. Ocean Observations Over Time (Sample)</h3>
+              <svg id="ogChartObsTrend" class="og-dash-svg" viewBox="0 0 380 170"></svg>
+            </div>
+
+            <div class="og-dash-chart-card">
+              <h3>3. Conservation Activities by Status</h3>
+              <div id="ogChartActStatus" class="og-dash-doughnut-wrap"></div>
+            </div>
+
+            <div class="og-dash-chart-card">
+              <h3>4. Survey Records by Type</h3>
+              <div id="ogChartSurveyType" class="og-dash-bar-chart"></div>
+            </div>
+
+            <div class="og-dash-chart-card og-dash-chart-card--wide">
+              <h3>5. Environmental Dataset Distribution</h3>
+              <div id="ogChartDatasetDist" class="og-dash-bar-chart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 9 – Recent Research Activity
+           ============================================================== -->
+      <section id="dash-activity" class="og-dash-section">
+        <div class="og-dash-panel og-reveal">
+          <div class="og-dash-panel-top">
+            <div>
+              <div class="og-eyebrow og-eyebrow--light mb-2">
+                <span class="og-eyebrow-dot" aria-hidden="true"></span>
+                <span>WORKSPACE ACTIVITY</span>
+              </div>
+              <h2 class="og-dash-panel-title">Latest Research Updates.</h2>
+            </div>
+            <button type="button" id="ogResetDemoBtn" class="og-btn og-btn--outline-light btn-sm">
+              Reset Sample Workspace
+            </button>
+          </div>
+
+          <div id="ogActivityTimeline" class="og-dash-timeline"></div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 10 – Research Quick Actions
+           ============================================================== -->
+      <section id="dash-quick-actions" class="og-dash-section">
+        <div class="og-dash-section-head og-reveal">
+          <div>
+            <span class="og-dash-kicker">COMMAND SHORTCUTS</span>
+            <h2>Research Quick Actions</h2>
+          </div>
+        </div>
+
+        <div class="og-dash-actions-grid og-reveal">
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="new-project">
+            <i class="bi bi-folder-plus" aria-hidden="true"></i>
+            <strong>Create Research Project</strong>
+            <small>Open project creation modal</small>
+          </button>
+
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="goto-obs">
+            <i class="bi bi-thermometer-half" aria-hidden="true"></i>
+            <strong>Record Ocean Observation</strong>
+            <small>Inspect observation parameters</small>
+          </button>
+
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="new-activity">
+            <i class="bi bi-shield-plus" aria-hidden="true"></i>
+            <strong>Add Conservation Activity</strong>
+            <small>Document conservation action</small>
+          </button>
+
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="new-survey">
+            <i class="bi bi-clipboard-plus" aria-hidden="true"></i>
+            <strong>Create Survey Record</strong>
+            <small>Log a marine field survey</small>
+          </button>
+
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="upload-dataset">
+            <i class="bi bi-cloud-upload" aria-hidden="true"></i>
+            <strong>Upload Environmental Dataset</strong>
+            <small>Jump to local dataset uploader</small>
+          </button>
+
+          <button type="button" class="og-dash-action-card js-quick-action" data-action="goto-analytics">
+            <i class="bi bi-pie-chart" aria-hidden="true"></i>
+            <strong>View Research Analytics</strong>
+            <small>Explore live record charts</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 11 – Final Research CTA
+           ============================================================== -->
+      <section id="dash-cta" class="og-dash-cta-section">
+        <div class="og-dash-cta-panel og-reveal">
+          <div class="og-eyebrow og-eyebrow--light">
+            <span class="og-eyebrow-dot" aria-hidden="true"></span>
+            <span>ADVANCING OCEAN KNOWLEDGE</span>
+          </div>
+          <h2>Every Observation Brings Us Closer to Understanding the Ocean.</h2>
+          <p>
+            Connect research projects, field observations and environmental information to build a deeper understanding
+            of our changing marine ecosystems.
+          </p>
+          <a href="research.html" class="og-btn og-btn--white">Explore OceanGuard Research</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reusable CRUD & View Modal -->
+  <div class="modal fade og-modal" id="ogDashModal" tabindex="-1" aria-labelledby="ogDashModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="ogDashModalTitle">Workspace Record</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="ogDashModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="modal fade og-modal" id="ogLogoutModal" tabindex="-1" aria-labelledby="ogLogoutModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="ogLogoutModalTitle">Leave Research Dashboard</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Are you sure you want to leave the Research Dashboard?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="og-btn og-btn--outline-light" data-bs-dismiss="modal">Cancel</button>
+          <a href="index.html" id="ogExitDashboardBtn" class="og-btn og-btn--white">Exit Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <!-- Dashboard Interactivity (No Website Navbar or Footer) -->
+  <script src="js/main.js"></script>
+  <script src="js/user-dashboard.js"></script>
+</body>
+
+</html>

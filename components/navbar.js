@@ -89,8 +89,18 @@
     var isBluePlanetPage =
       path.endsWith('/blue-planet.html') || path.endsWith('\\blue-planet.html') || path === 'blue-planet.html';
     var isContactPage = path.endsWith('/contact.html') || path.endsWith('\\contact.html') || path === 'contact.html';
+    var isUserDashboardPage =
+      path.endsWith('/user-dashboard.html') ||
+      path.endsWith('\\user-dashboard.html') ||
+      path === 'user-dashboard.html';
     var isHomePage =
-      !isAboutPage && !isInitiativesPage && !isImpactPage && !isResearchPage && !isBluePlanetPage && !isContactPage;
+      !isAboutPage &&
+      !isInitiativesPage &&
+      !isImpactPage &&
+      !isResearchPage &&
+      !isBluePlanetPage &&
+      !isContactPage &&
+      !isUserDashboardPage;
     var homePrefix = isHomePage ? '' : 'index.html';
 
     mount.innerHTML = `
@@ -133,6 +143,25 @@
               <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
             </button>
             <a href="${homePrefix}#contact" class="og-nav-cta">Get Involved</a>
+            <div class="dropdown">
+              <button
+                type="button"
+                class="og-theme-toggle dropdown-toggle og-profile-toggle"
+                id="ogProfileDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Profile Menu"
+                title="Workspace & Account Menu"
+              >
+                <i class="bi bi-person-circle" aria-hidden="true"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end og-profile-menu" aria-labelledby="ogProfileDropdown">
+                <li><a class="dropdown-item" href="login.html">Login</a></li>
+                <li><a class="dropdown-item" href="signup.html">Sign Up</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item ${isUserDashboardPage ? 'active' : ''}" href="user-dashboard.html">Research Dashboard</a></li>
+              </ul>
+            </div>
           </div>
 
           <div class="d-flex d-lg-none align-items-center gap-2">
@@ -186,6 +215,11 @@
             <span class="js-theme-label">Dark Mode</span>
           </button>
           <a href="${homePrefix}#contact" class="og-nav-cta w-100">Get Involved</a>
+          <a href="user-dashboard.html" class="og-nav-cta w-100 ${isUserDashboardPage ? 'active' : ''}">Research Dashboard</a>
+          <div class="d-flex gap-2">
+            <a href="login.html" class="og-nav-cta w-50">Login</a>
+            <a href="signup.html" class="og-nav-cta w-50">Sign Up</a>
+          </div>
         </div>
       </div>
     `;

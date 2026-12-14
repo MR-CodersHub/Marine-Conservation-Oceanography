@@ -192,6 +192,56 @@ img {
   display: block;
 }
 
+.og-profile-toggle::after {
+  display: none;
+}
+
+.og-profile-menu {
+  background: rgba(6, 21, 41, 0.96);
+  border: 1px solid rgba(86, 204, 242, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 190px;
+}
+
+.og-profile-menu .dropdown-item {
+  color: rgba(255, 255, 255, 0.86);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  padding: 8px 12px;
+}
+
+.og-profile-menu .dropdown-item:hover,
+.og-profile-menu .dropdown-item.active {
+  background: rgba(86, 204, 242, 0.16);
+  color: var(--og-aqua);
+}
+
+.og-profile-menu .dropdown-divider {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] .og-profile-menu {
+  background: #ffffff;
+  border-color: rgba(13, 67, 119, 0.18);
+}
+
+[data-theme="light"] .og-profile-menu .dropdown-item {
+  color: var(--og-text-dark);
+}
+
+[data-theme="light"] .og-profile-menu .dropdown-item:hover,
+[data-theme="light"] .og-profile-menu .dropdown-item.active {
+  background: rgba(13, 67, 119, 0.1);
+  color: var(--og-blue-ocean);
+}
+
+[data-theme="light"] .og-profile-menu .dropdown-divider {
+  border-top-color: rgba(13, 67, 119, 0.12);
+}
+
 .og-nav-links {
   display: flex;
   align-items: center;

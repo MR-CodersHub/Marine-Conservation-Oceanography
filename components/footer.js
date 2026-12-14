@@ -19,8 +19,18 @@
     const isBluePlanetPage =
       path.endsWith('/blue-planet.html') || path.endsWith('\\blue-planet.html') || path === 'blue-planet.html';
     const isContactPage = path.endsWith('/contact.html') || path.endsWith('\\contact.html') || path === 'contact.html';
+    const isUserDashboardPage =
+      path.endsWith('/user-dashboard.html') ||
+      path.endsWith('\\user-dashboard.html') ||
+      path === 'user-dashboard.html';
     const isHomePage =
-      !isAboutPage && !isInitiativesPage && !isImpactPage && !isResearchPage && !isBluePlanetPage && !isContactPage;
+      !isAboutPage &&
+      !isInitiativesPage &&
+      !isImpactPage &&
+      !isResearchPage &&
+      !isBluePlanetPage &&
+      !isContactPage &&
+      !isUserDashboardPage;
     const homePrefix = isHomePage ? '' : 'index.html';
 
     mount.innerHTML = `
